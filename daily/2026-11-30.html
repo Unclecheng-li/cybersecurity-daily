@@ -1,0 +1,836 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>网安日报速递 · 2026年11月30日（第229期）</title>
+    <script src="https://cdn.jsdelivr.net/npm/mermaid@10/dist/mermaid.min.js"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@400;600;700;900&family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400&display=swap');
+
+        :root {
+            --ink-black: #1a1a1a;
+            --ink-dark: #2d2d2d;
+            --paper-cream: #f5f0e8;
+            --paper-aged: #e8e0d0;
+            --accent-red: #c41e3a;
+            --accent-orange: #e85d04;
+            --accent-gold: #c9a227;
+            --border-dark: #3d3d3d;
+            --border-light: #b8b0a0;
+            --shadow-dark: rgba(0,0,0,0.3);
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            background: var(--ink-black);
+            font-family: 'Noto Serif SC', 'Georgia', serif;
+            color: var(--ink-black);
+            line-height: 1.8;
+            padding: 20px;
+        }
+
+        .newspaper {
+            max-width: 1200px;
+            margin: 0 auto;
+            background: var(--paper-cream);
+            box-shadow: 0 0 60px rgba(0,0,0,0.5), 0 0 120px rgba(0,0,0,0.3);
+            border: 3px solid var(--border-dark);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .newspaper::before {
+            content: '';
+            position: absolute;
+            top: 0; left: 0; right: 0; bottom: 0;
+            background:
+                radial-gradient(ellipse at 10% 10%, rgba(139,90,43,0.1) 0%, transparent 50%),
+                radial-gradient(ellipse at 90% 90%, rgba(139,90,43,0.15) 0%, transparent 50%),
+                radial-gradient(ellipse at 50% 50%, rgba(0,0,0,0.02) 0%, transparent 70%);
+            pointer-events: none;
+            z-index: 1;
+        }
+
+        /* ========== Masthead ========== */
+        .masthead {
+            background: var(--ink-black);
+            color: var(--paper-cream);
+            padding: 30px 40px 20px;
+            text-align: center;
+            border-bottom: 4px double var(--accent-gold);
+            position: relative;
+        }
+        .masthead::after {
+            content: '';
+            position: absolute;
+            bottom: -8px; left: 0; right: 0;
+            height: 2px;
+            background: var(--accent-red);
+        }
+        .newspaper-title {
+            font-family: 'Playfair Display', 'Noto Serif SC', serif;
+            font-size: 3.5em;
+            font-weight: 900;
+            letter-spacing: 8px;
+            text-transform: uppercase;
+            margin: 10px 0;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.5);
+            background: linear-gradient(180deg, #fff 0%, #d4c5a0 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        .newspaper-subtitle {
+            font-size: 1.2em;
+            letter-spacing: 12px;
+            color: var(--accent-gold);
+            margin-bottom: 10px;
+        }
+
+        /* ========== Edition Info ========== */
+        .edition-info {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 10px 40px;
+            background: var(--paper-aged);
+            border-bottom: 2px solid var(--border-light);
+            font-size: 0.85em;
+            color: var(--ink-dark);
+        }
+        .edition-date { font-weight: 700; color: var(--accent-red); }
+        .edition-number { font-style: italic; }
+
+        /* ========== Keywords Banner ========== */
+        .keywords-banner {
+            background: linear-gradient(90deg, var(--accent-red), var(--accent-orange));
+            color: white;
+            padding: 12px 40px;
+            font-size: 0.95em;
+            letter-spacing: 2px;
+        }
+        .keywords-banner strong { margin-right: 10px; }
+
+        /* ========== Content ========== */
+        .content-wrapper {
+            padding: 30px 40px;
+            position: relative;
+            z-index: 2;
+        }
+
+        /* ========== Headlines ========== */
+        .headline-section {
+            margin-bottom: 40px;
+            border-bottom: 3px solid var(--ink-black);
+            padding-bottom: 30px;
+        }
+        .main-headline {
+            font-family: 'Playfair Display', 'Noto Serif SC', serif;
+            font-size: 2.8em;
+            font-weight: 900;
+            line-height: 1.2;
+            margin-bottom: 15px;
+            color: var(--ink-black);
+            border-left: 6px solid var(--accent-red);
+            padding-left: 20px;
+        }
+        .sub-headline {
+            font-size: 1.4em;
+            color: var(--ink-dark);
+            font-style: italic;
+            margin-bottom: 20px;
+            padding-left: 26px;
+        }
+
+        /* ========== Article Grid ========== */
+        .articles-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 30px;
+            margin-bottom: 40px;
+        }
+        .article-card {
+            border: 1px solid var(--border-light);
+            padding: 25px;
+            background: rgba(255,255,255,0.5);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            position: relative;
+        }
+        .article-card:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 30px var(--shadow-dark);
+        }
+        .article-card.featured {
+            grid-column: span 2;
+            border: 2px solid var(--accent-red);
+            background: linear-gradient(135deg, rgba(196,30,58,0.05) 0%, rgba(255,255,255,0.8) 100%);
+        }
+        .article-number {
+            position: absolute;
+            top: -15px; left: 20px;
+            background: var(--ink-black);
+            color: var(--accent-gold);
+            width: 35px; height: 35px;
+            display: flex; align-items: center; justify-content: center;
+            font-weight: 900; font-size: 1.1em;
+            border-radius: 50%;
+        }
+
+        /* ========== Severity Badges ========== */
+        .severity-badge {
+            display: inline-block;
+            padding: 3px 12px;
+            font-size: 0.75em;
+            font-weight: 700;
+            letter-spacing: 1px;
+            margin-bottom: 10px;
+            text-transform: uppercase;
+        }
+        .severity-critical { background: var(--accent-red); color: white; }
+        .severity-high { background: var(--accent-orange); color: white; }
+        .severity-medium { background: var(--accent-gold); color: var(--ink-black); }
+
+        /* ========== Article Content ========== */
+        .article-title {
+            font-family: 'Playfair Display', 'Noto Serif SC', serif;
+            font-size: 1.5em;
+            font-weight: 700;
+            line-height: 1.3;
+            margin-bottom: 12px;
+            color: var(--ink-black);
+        }
+        .article-meta {
+            font-size: 0.85em;
+            color: var(--ink-dark);
+            margin-bottom: 15px;
+            padding-bottom: 10px;
+            border-bottom: 1px solid var(--border-light);
+        }
+        .cvss-score {
+            display: inline-block;
+            background: var(--ink-black);
+            color: var(--accent-red);
+            padding: 2px 10px;
+            font-weight: 700;
+            font-size: 0.9em;
+            margin-left: 10px;
+        }
+        .article-body {
+            font-size: 0.95em;
+            line-height: 1.9;
+            color: var(--ink-dark);
+        }
+        .article-body p { margin-bottom: 12px; text-indent: 2em; }
+        .article-body ul, .article-body ol { margin: 10px 0; padding-left: 2em; }
+        .article-body li { margin-bottom: 5px; }
+
+        /* ========== Section Headers ========== */
+        .section-header {
+            font-family: 'Playfair Display', 'Noto Serif SC', serif;
+            font-size: 1.8em;
+            font-weight: 700;
+            color: var(--ink-black);
+            border-bottom: 3px solid var(--ink-black);
+            padding-bottom: 10px;
+            margin: 40px 0 25px;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+        .section-header::before {
+            content: '\00A7';
+            color: var(--accent-red);
+            font-size: 1.2em;
+        }
+
+        /* ========== Quick News ========== */
+        .quick-news {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 20px;
+            margin-bottom: 40px;
+        }
+        .quick-item {
+            padding: 20px;
+            border-left: 4px solid var(--accent-orange);
+            background: rgba(232,93,4,0.05);
+        }
+        .quick-item h4 { font-size: 1.1em; margin-bottom: 8px; color: var(--ink-black); }
+        .quick-item p { font-size: 0.9em; color: var(--ink-dark); }
+
+        /* ========== Charts ========== */
+        .charts-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 30px;
+            margin-bottom: 40px;
+        }
+        .chart-container {
+            border: 1px solid var(--border-light);
+            padding: 20px;
+            background: white;
+            text-align: center;
+        }
+        .chart-title {
+            font-weight: 700;
+            margin-bottom: 15px;
+            font-size: 1.1em;
+            color: var(--ink-black);
+        }
+        .mermaid { display: flex; justify-content: center; }
+
+        /* ========== Attack Flow ========== */
+        .attack-flow {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin: 20px 0;
+            padding: 20px;
+            background: rgba(0,0,0,0.03);
+            border-radius: 4px;
+        }
+        .flow-step {
+            background: var(--ink-black);
+            color: var(--paper-cream);
+            padding: 8px 16px;
+            font-size: 0.85em;
+            position: relative;
+        }
+        .flow-step::after {
+            content: '\2192';
+            position: absolute;
+            right: -20px; top: 50%;
+            transform: translateY(-50%);
+            color: var(--accent-red);
+            font-weight: 700;
+        }
+        .flow-step:last-child::after { display: none; }
+        .flow-step.critical { background: var(--accent-red); }
+
+        /* ========== Tables ========== */
+        .affected-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 15px 0;
+        }
+        .affected-table th {
+            background: var(--ink-black);
+            color: var(--paper-cream);
+            padding: 10px;
+            text-align: left;
+        }
+        .affected-table td {
+            padding: 10px;
+            border-bottom: 1px solid var(--border-light);
+        }
+        .affected-table tr:hover { background: rgba(232,93,4,0.05); }
+        .risk-high { color: var(--accent-red); font-weight: 700; }
+        .risk-medium { color: var(--accent-orange); font-weight: 700; }
+
+        /* ========== References ========== */
+        .references-section {
+            background: var(--paper-aged);
+            padding: 30px;
+            margin-top: 40px;
+            border-top: 4px double var(--ink-black);
+        }
+        .references-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 15px;
+        }
+        .reference-item {
+            font-size: 0.8em;
+            padding: 10px;
+            background: white;
+            border: 1px solid var(--border-light);
+        }
+        .reference-item a {
+            color: var(--accent-red);
+            text-decoration: none;
+            word-break: break-all;
+        }
+        .reference-item a:hover { text-decoration: underline; }
+        .reference-source {
+            font-weight: 700;
+            color: var(--ink-dark);
+            display: block;
+            margin-bottom: 5px;
+        }
+
+        /* ========== Footer ========== */
+        .newspaper-footer {
+            background: var(--ink-black);
+            color: var(--paper-cream);
+            padding: 30px 40px;
+            text-align: center;
+            border-top: 4px double var(--accent-gold);
+        }
+        .footer-logo {
+            font-family: 'Playfair Display', 'Noto Serif SC', serif;
+            font-size: 1.5em;
+            font-weight: 700;
+            margin-bottom: 10px;
+        }
+        .footer-disclaimer {
+            font-size: 0.85em;
+            color: rgba(245,240,232,0.7);
+            max-width: 800px;
+            margin: 0 auto;
+            line-height: 1.6;
+        }
+
+        /* ========== Responsive ========== */
+        @media (max-width: 1024px) {
+            .articles-grid { grid-template-columns: repeat(2, 1fr); }
+            .article-card.featured { grid-column: span 2; }
+        }
+        @media (max-width: 768px) {
+            body { padding: 10px; }
+            .newspaper-title { font-size: 2em; letter-spacing: 4px; }
+            .main-headline { font-size: 1.8em; }
+            .articles-grid { grid-template-columns: 1fr; }
+            .article-card.featured { grid-column: span 1; }
+            .quick-news { grid-template-columns: 1fr; }
+            .charts-grid { grid-template-columns: 1fr; }
+            .references-grid { grid-template-columns: 1fr; }
+            .edition-info { flex-direction: column; gap: 10px; }
+            .content-wrapper { padding: 20px; }
+            .masthead { padding: 20px; }
+        }
+        @media print {
+            body { background: white; padding: 0; }
+            .newspaper { box-shadow: none; border: none; }
+            .article-card:hover { transform: none; box-shadow: none; }
+        }
+    </style>
+
+<body>
+    <div class="newspaper">
+        <!-- ========== 报头 ========== -->
+        <header class="masthead">
+            <div class="newspaper-subtitle">AI城 · 网络安全</div>
+            <h1 class="newspaper-title">网安日报速递</h1>
+            <div class="newspaper-subtitle">CYBERSECURITY DAILY EXPRESS</div>
+        </header>
+
+        <!-- ========== 日期栏 ========== -->
+        <div class="edition-info">
+            <span class="edition-date">2026年11月30日 星期一</span>
+            <span class="edition-number">第 229 期 | 总第 229 期</span>
+            <span>每日精选 · 值得关注</span>
+        </div>
+
+        <!-- ========== 关键词横幅 ========== -->
+        <div class="keywords-banner">
+            <strong>今日关键词：</strong>三个小时两百美元挖出一个 JDK 洞 · 补了两次还是被打进去 · 卖点是内存安全不等于真的安全 · 补丁装上了旧进程还在跑 · 换签名密钥说明怕的是供应链 · 二十五条满分来自同一家
+        </div>
+
+        <!-- ========== 正文 ========== -->
+        <div class="content-wrapper">
+
+            <!-- ===== 头条 ===== -->
+            <div class="headline-section">
+                <h2 class="main-headline">挖洞的价格掉到了两百美元</h2>
+                <p class="sub-headline">三个小时、两百美元，JDK 里的越界写被找到并被写成利用 · 同一周，补了两次的 Drupal 今天到期 · nginx 五个洞修好了，旧进程还在跑旧代码 · 内核里躺了十二年的 nfsd 也被翻了出来</p>
+            </div>
+
+            <!-- ===== 文章卡片网格 ===== -->
+            <div class="articles-grid">
+
+                <!-- ★ Featured 文章 -->
+                <article class="article-card featured">
+                    <span class="article-number">1</span>
+                    <span class="severity-badge severity-critical">严重</span>
+                    <h3 class="article-title">Java4Shell：三小时、两百美元，一个 JDK 里的洞</h3>
+                    <div class="article-meta">
+                        <span>CVE-2026-114938 · CVSS 4.0 9.2 / 3.1 8.1</span>
+                        <span class="cvss-score">六款产品验证预认证 RCE</span>
+                    </div>
+                    <div class="article-body">
+                        <p>Oracle 十一月十七日的关键补丁更新修了 655 个缺陷，其中一个在 OpenJDK 的 Base64 解码器里。二十四日细节公开，社区把它叫 Java4Shell。</p>
+                        <p>为了快，HotSpot 在支持 AVX-512 VBMI 的 x86-64 处理器上，把常用解码路径换成了手写汇编。问题就在这段汇编里：畸形输入的末尾几个字符处理错了，写过了输出缓冲区。Java 随后照常抛异常拒绝这段输入，但相邻内存已经被改过。触发条件简单得不像话，64 个 <em>A</em> 后面跟一个 <em>=</em>。</p>
+                        <table class="affected-table">
+                            <tr><th>条件</th><th>具体要求</th><th>谁容易中</th></tr>
+                            <tr><td>JDK 版本</td><td class="risk-medium">17.0.6 及以后、21、25、27</td><td class="risk-medium">近两年升级过的服务</td></tr>
+                            <tr><td>CPU 指令集</td><td class="risk-high">AVX-512 VBMI 与 BW</td><td class="risk-high">近年服务器与云实例</td></tr>
+                            <tr><td>应用入口</td><td class="risk-high">不可信输入进 Base64 解码</td><td class="risk-high">认证、CI、协作中间件</td></tr>
+                        </table>
+                        <p>Calif 在六款产品的默认配置上验证了预认证远程代码执行：Keycloak、Jira、Confluence、JFrog Artifactory、Jenkins、PingFederate。这六个名字排在一起，基本就是多数企业的身份入口、工单系统、制品库和流水线。</p>
+                        <p>更值得记的是发现过程。Calif 的 Quang Luong 用一小时定位，又用两小时写出第一个可用利用，token 花费不到两百美元，方法和上个月挖 PHP2Shell 是同一套。Java 8 和 Java 11 不受影响，Java 17.0.0 到 17.0.5 也不受影响，这点容易被读成「老系统安全」，实际更该读成「老系统本来就得升级」。</p>
+                        <p>修复版本：17.0.21.1、21.0.13.1、25.0.5.1、27.0.1.1，Java SE 8 企业性能包升到 8u513-perf。暂时升不了的，用 <em>-XX:-UseBASE64Intrinsics</em> 关掉这条 intrinsic 路径。产品自带的 JRE 要按厂商节奏走，服务器上的 JDK 升级不会顺带修好内嵌的那份。</p>
+                        <p><strong>值得关注的原因：</strong></p>
+                        <ul>
+                            <li><strong>洞就在「为了快」的那段代码里。</strong>内存安全是 Java 的卖点，但卖点只覆盖 Java 代码，解码器换成了 C 和汇编，越界写就回来了。</li>
+                            <li><strong>披露节奏被改写了。</strong>从「有人想到」到「有人写出来」只隔一个下午，厂商内部消化的时间没有了。</li>
+                            <li><strong>没有通用 exp 不等于安全。</strong>Calif 明确说暂无一把梭的利用，但六款产品的预认证 RCE 是验证过的，差的只是对方肯不肯为你的环境做堆布局。</li>
+                            <li><strong>资产账本对不上。</strong>问题不是「有没有 Java」，是「到底有几份 Java」。容器镜像、厂商设备、自带运行时，扫描器常常数不全。</li>
+                        </ul>
+                    </div>
+                    <div class="attack-flow">
+                        <span class="flow-step">不可信 Base64 输入</span>
+                        <span class="flow-step">AVX-512 intrinsics</span>
+                        <span class="flow-step">末尾字符越界写</span>
+                        <span class="flow-step critical">读堆内存泄令牌</span>
+                        <span class="flow-step critical">堆布局绕 ASLR</span>
+                        <span class="flow-step critical">预认证 RCE</span>
+                    </div>
+                </article>
+
+                <!-- ★ 普通文章 2 -->
+                <article class="article-card">
+                    <span class="article-number">2</span>
+                    <span class="severity-badge severity-critical">严重</span>
+                    <h3 class="article-title">NGINX2Root：五个洞都能打，第六个洞没人修</h3>
+                    <div class="article-meta">
+                        <span>CVE-2026-123007 等五个 · 11-18 修复</span>
+                        <span class="cvss-score">PoC 当天公开 · 容器逃逸</span>
+                    </div>
+                    <div class="article-body">
+                        <p>F5 在十一月十八日发布 1.30.7 稳定版和 1.31.9 主线版，其中五个修复被 Xint 和 Wiz 归成一个名字：NGINX2Root。名字里的 root 不是 nginx 给的，是链尾那个内核缺陷给的。</p>
+                        <table class="affected-table">
+                            <tr><th>CVE</th><th>触发配置</th><th>起始版本</th></tr>
+                            <tr><td>123007</td><td class="risk-high">只要开了 HTTP/2</td><td class="risk-high">1.9.5</td></tr>
+                            <tr><td>123633</td><td class="risk-medium">HTTP/2 加反代到上游</td><td class="risk-medium">1.19.7</td></tr>
+                            <tr><td>121810</td><td class="risk-medium">HTTP/3 QUIC 加上游</td><td class="risk-medium">1.25.0</td></tr>
+                            <tr><td>123634</td><td class="risk-medium">resolver 加变量 proxy_pass 加 mirror</td><td class="risk-medium">0.6.18</td></tr>
+                            <tr><td>113425</td><td class="risk-medium">邮件代理 auth_http 登录路径</td><td class="risk-medium">0.5.33</td></tr>
+                        </table>
+                        <p>最普适的是 123007。它从 2015 年 HTTP/2 落地那天就存在：流控窗口退还时缺少 <em>2^31-1</em> 的上限校验，客户端在数据挂起期间用 WINDOW_UPDATE 把配额抬高过上限，计数器就越界，随后是一次堆越界写。只要求监听端口开了 HTTP/2，不需要后端。</p>
+                        <p>第六个洞在 Linux 内核 SCTP 里，use-after-free，<strong>没有 CVE，也没有修复</strong>。Xint 把它接在后面，从容器走到了宿主机的 root。前提是容器能碰到 SCTP，碰不到就断在容器边界。</p>
+                        <p>Rapid7 在披露当天就把利用代码发到了 GitHub。Wiz 在只提供静态文件、没有后端的环境里演示成功。Xint 自己的写作文档省掉了最后几步，所以网上流传的所谓完整 exp 都该先当不可信处理。</p>
+                        <p>处置上有一条容易漏：升级之后要 <em>restart</em>，reload 不会换掉已经在跑的二进制。升不了级的，关 HTTP/2、关 HTTP/3、关掉非必要的 mail 模块、避免动态 DNS 解析，但这套组合只挡前两个洞。不用 SCTP 的主机，在 <em>/etc/modprobe.d/</em> 下加 <em>install sctp /bin/false</em>，把提权那一步掐掉。还在跑 ingress-nginx 的注意，项目三月已退役，不会出修复版本。</p>
+                        <p><strong>值得关注的原因：</strong></p>
+                        <ul>
+                            <li><strong>一个洞对应一种配置。</strong>「nginx 已升级」这句话在这里不成立，得看这台机器开了哪些模块。</li>
+                            <li><strong>WAF 挡不住。</strong>缺陷在 HTTP/2、HTTP/3、resolver 和邮件会话状态机里，检查 URL 和请求体的规则碰不到。</li>
+                            <li><strong>第六个洞不在厂商手里。</strong>没有编号，KEV、扫描器、漏洞平台都不会为它亮红点。</li>
+                            <li><strong>国内已按行政口径推动。</strong>吉林省通信管理局和多所高校的信息办都挂了风险提示。</li>
+                        </ul>
+                    </div>
+                </article>
+
+                <!-- ★ 普通文章 3 -->
+                <article class="article-card">
+                    <span class="article-number">3</span>
+                    <span class="severity-badge severity-critical">严重</span>
+                    <h3 class="article-title">Drupal：补了两次，今天还是到期了</h3>
+                    <div class="article-meta">
+                        <span>CVE-2026-132165 加 CVE-2026-136716 · 9.8</span>
+                        <span class="cvss-score">KEV 期限 11-30</span>
+                    </div>
+                    <div class="article-body">
+                        <p>这条把「补丁等于安全」的假设拆得很干净。十一月十八日修了一次安装程序，十九日就被利用；二十五日又修了一次，二十七日还是进了 KEV，整改期限是今天。</p>
+                        <p>漏洞在 <em>/core/install.php</em>。这个文件在默认的 <em>.htaccess</em> 里没被拦住，公网可达。Searchlight Cyber 给的手法很朴素：先把数据库连接池或服务器的 TCP 源端口耗尽，让 install.php 那句「是否已经安装」的检查失败，然后覆盖成一个 SQLite 重装，把 PHP 写进一个 <em>.php</em> 结尾的数据库文件。</p>
+                        <p>第一次修复堵住了这条路径，却留下一个状态问题：站点如果停在「安装未完成」状态里，仍然可以被接管。这就是 CVE-2026-136716，定性 CWE-754，对异常条件的检查不当，CVSS 9.8。</p>
+                        <p>取证有一条关键顺序：<strong>先查，再跑 <em>drush updatedb</em></strong>。更新后的脚本会把 install_task 置为 done，还可能补上 install_time，这两个信号当场就没了。看什么：已安装站点对任何安装器请求都回 200 加一个约 2KB 的「Drupal already installed」页面，所以 200 本身没有意义；真正的信号是返回 302 或 303 的 POST、明显更大的响应体、带 <em>op=</em> 或 <em>id=</em> 的请求、单一地址的突发。没人在安装的站点上出现非空 install_session_token，指向一次被打断的攻击。sites/*/files 下、files/php/twig 之外的 PHP 文件，基本就是后门。</p>
+                        <p><strong>值得关注的原因：</strong></p>
+                        <ul>
+                            <li><strong>「修了」和「修完了」是两件事。</strong>第一次补丁发布七天之后，同一个入口换了条路继续被打。</li>
+                            <li><strong>EPSS 与真实风险脱节。</strong>11-28 那天 136716 只有 0.055，132165 是 0.14，两个都在被利用，分数都不高。</li>
+                            <li><strong>安装程序是最容易被忘掉的攻击面。</strong>站点上线五年，没人会去点 install.php，但它一直在那。</li>
+                        </ul>
+                    </div>
+                </article>
+
+                <!-- ★ 普通文章 4 -->
+                <article class="article-card">
+                    <span class="article-number">4</span>
+                    <span class="severity-badge severity-critical">严重</span>
+                    <h3 class="article-title">WP-Rocket：数万次尝试，十个 IP 占了一半</h3>
+                    <div class="article-meta">
+                        <span>CVE-2026-125812 · 9.8 · CWE-22</span>
+                        <span class="cvss-score">首例 11-25 15:27 UTC</span>
+                    </div>
+                    <div class="article-body">
+                        <p>WP Rocket 3.24.2 之前，在开启「CSS 背景图懒加载」或「本地托管字体」时，未认证攻击者可以写文件并执行。十一月十九日修复，二十三日 Patchstack 公开条目，二十五日 NVD 收录，同一天 15:27 UTC 出现首次利用尝试。二十六日公开 PoC 落地，当天记录到数万次被拦截的尝试，十个最活跃地址贡献了约一半。</p>
+                        <p>原理不复杂：插件处理样式表和字体 URL 时，把调用方给的路径直接拼到固定根目录后面，写出去的位置落在缓存目录之外，Web 服务器随后把它当 PHP 执行。Payload 的托管位置也很随意，裸 IP、泛解析域名、临时隧道服务都有，说明操作方不在乎溯源，只在乎命中率。</p>
+                        <p>修复把拼接换成了三步：规范化、校验、目录包含检查。文件名必须匹配 .css 或 .css.json，字体路径只允许字母数字和几个符号，下载回来的内容还要比对字体文件头，防止把 PHP 当字体存进去。</p>
+                        <p>最容易被忽略的一句：<strong>升级只阻断新的写入，不删除已经落地的文件</strong>，也不撤销已经建好的管理员账号。升级后要查缓存目录树里有没有 PHP 文件、Web 日志里有没有带 <em>..</em> 且以 .php 结尾的样式表请求、wp-config.php 的凭据和密钥要不要轮换。</p>
+                        <p><strong>值得关注的原因：</strong></p>
+                        <ul>
+                            <li><strong>它是商业插件。</strong>授权过期就收不到面板推送的更新，站点会停在旧版本，而主人以为「付费的应该有人管」。</li>
+                            <li><strong>没进 CISA KEV。</strong>但 VulnCheck 的 KEV 里有它，两个目录覆盖面不同，只看一个会漏。</li>
+                            <li><strong>两个功能都是为了合规才开的。</strong>本地托管 Google Fonts 是欧洲站点为 GDPR 常做的选择，结果把攻击面打开了。</li>
+                            <li><strong>从披露到自动化的间隔是 24 小时。</strong>手动加固的窗口实际上只有一个工作日。</li>
+                        </ul>
+                    </div>
+                </article>
+
+                <!-- ★ 普通文章 5 -->
+                <article class="article-card">
+                    <span class="article-number">5</span>
+                    <span class="severity-badge severity-critical">严重</span>
+                    <h3 class="article-title">NFS2ROOT：内核里躺了十二年的一个堆溢出</h3>
+                    <div class="article-meta">
+                        <span>CVE-2026-99362 · 9.8 · 预认证</span>
+                        <span class="cvss-score">只需 TCP 2049 可达</span>
+                    </div>
+                    <div class="article-body">
+                        <p>漏洞在 Linux 内核的 nfsd 里，影响 NFSv4.1 与 4.2，而这两个是很多发行版的默认设置。攻击者不需要账号、不需要挂载、不需要任何交互，只要有一条到 2049 的连接。</p>
+                        <p>触发靠一个很细的账目错误：nfsd 允许客户端把回复缓存缩到零字节，<em>nfsd4_sequence()</em> 在接受 slot 之前就按这个上限收缩了缓冲区，随后的编码器又没有因为放不下而报错退出。服务器以为 SEQUENCE 成功了，把完整回复写进零容量缓冲区。KASAN 的账：一次写 80 字节，61 字节越界，其中 40 字节客户端可控。</p>
+                        <table class="affected-table">
+                            <tr><th>项目</th><th>内容</th></tr>
+                            <tr><td>修复分支</td><td class="risk-medium">5.10.275、5.15.226、6.1.193、6.6.163、6.12.117、6.18.61、7.3.2、7.4-rc1</td></tr>
+                            <tr><td>发现</td><td class="risk-medium">ANSSI 的 Jérémy Jean，8 月 17 日带 KASAN 报告提交</td></tr>
+                            <tr><td>独立发现</td><td class="risk-high">OpenSec 用自己的 AI 测试工具，9 月 21 日标 9.8 并做出 root shell</td></tr>
+                            <tr><td>在野</td><td class="risk-medium">暂无公开报告</td></tr>
+                        </table>
+                        <p>利用链四段：溢出破坏相邻 slot 的簿记；重放请求泄露约 3.8KB 内核堆内容和 KASLR 偏移；伪造指针触发一次任意释放；用 NFS 客户端名构造假回调，客户端断开时内核调用它，以 root 执行 <em>/bin/sh</em>。缺陷由提交 47ee52986472 引入，随内核 3.16 在 2014 年 3 月发布。</p>
+                        <p>修复要重启才生效。临时缓解只有两条：把 2049 限制在可信网段，或者关掉 NFSv4.1 与 4.2。后者会同时丢掉 pNFS 和一部分特性。OpenSec 的说法很直接：加固不能消除溢出，只能补。</p>
+                        <p><strong>值得关注的原因：</strong></p>
+                        <ul>
+                            <li><strong>它不需要账号。</strong>不是「导出目录配错了」，是认证还没开始就已经写进内核堆。</li>
+                            <li><strong>暴露面比想象的大。</strong>文件服务器、NAS、构建机、K8s 存储节点都在里面，而 NAS 只能用固件升级，周期以年计。</li>
+                            <li><strong>内核加固挡不住。</strong>利用链自带 KASLR 绕过，其他缓解只能让它更不稳定，不能消除内存破坏。</li>
+                            <li><strong>AI 在两边同时出现。</strong>一边是人带着 KASAN 报告提交，一边是 AI 工具独立翻出来。</li>
+                        </ul>
+                    </div>
+                </article>
+
+                <!-- ★ 普通文章 6 -->
+                <article class="article-card">
+                    <span class="article-number">6</span>
+                    <span class="severity-badge severity-medium">事件</span>
+                    <h3 class="article-title">SAP：换掉签名密钥，说明怕的不是源码泄露</h3>
+                    <div class="article-meta">
+                        <span>Project Granite · 无 CVE</span>
+                        <span class="cvss-score">全球百强 99 家在用</span>
+                    </div>
+                    <div class="article-body">
+                        <p>十一月二十六日，《明镜》援引内部备忘录，说 SAP 内部把一起安全事件命名为 Project Granite。二十七日，SAP 向路透确认检测到「可疑活动」，并已采取措施。</p>
+                        <p>报道的说法是：攻击者拿到员工的认证令牌，用这些令牌在 GitHub 上复制并修改源码，可能借助了 AI agent。SAP 的回应只有三句：检测到可疑活动、已保护客户与服务、调查至今未发现客户业务数据被未授权访问。被改的代码有没有进入交付，SAP 没说。</p>
+                        <p>《商报》和 dpa 援引内部消息说，SAP 限制了 GitHub 访问、暂停了自动化开发流程、更换了代码签名密钥，影响多个开发团队。这三个动作里，第三个才是信号：如果只是复制代码，密钥不用动。换密钥说明 SAP 在按「代码完整性可能受损」处理，而不是按「数据被读走」处理。</p>
+                        <p>代码签名密钥是客户系统用来验证更新确实来自 SAP 的机制。一把钥匙可能落在别人手里，后续所有分发的可信度都要重新建立。这也解释了为什么要停掉自动化构建：流水线正是代码变成制品的通道。</p>
+                        <p><strong>值得关注的原因：</strong></p>
+                        <ul>
+                            <li><strong>供应链事件的判定标准在变。</strong>以前看有没有数据泄露，现在看签名链还成不成立。</li>
+                            <li><strong>开发环境是新的边界。</strong>公开仓库多是开发者工具和示例，但令牌的权限往往不分公开和私有。</li>
+                            <li><strong>AI agent 这个说法要留余地。</strong>目前只有《明镜》的消息人士提到，SAP 未证实，写报告时要标清楚是转述。</li>
+                            <li><strong>今年第二次经 GitHub 出事。</strong>四月有四个 SAP 相关 npm 包被投毒，周下载量合计超过五十万，两件事没有证据表明相关，但路径是同一个。</li>
+                        </ul>
+                    </div>
+                </article>
+            </div>
+
+            <!-- ===== 速览区 ===== -->
+            <h3 class="section-header">速览区</h3>
+            <div class="quick-news">
+                <div class="quick-item">
+                    <h4>7. AutoCua：谁先给机器人发消息，谁就是主人</h4>
+                    <p>CVE-2026-138286，CVSS 10.0，CWE-287。AutoCua 是一个「替你操作电脑」的 agent，自带 Telegram 远程控制。_is_owner_chat 的判断是错的：它把第一个给机器人发消息的会话当主人，或者在启动时把最新一条待处理消息的会话当主人。谁先找到这个机器人，谁就能用你的会话权限点鼠标、敲键盘。0.2.0 的修法值得记：连接时在 PC 上显示一次性配对码，新会话必须先把这个码发过来才算主人；群组、频道、编辑消息一律不进配对流程。同一天还有 Databasement 的 CVE-2026-138223（Toast 的 icon 参数进模板引擎，SSTI）和 Umami 的 CVE-2026-138445（报表 API 的 prefix 未参数化，9.9，分享链接持有者也能打）。</p>
+                </div>
+                <div class="quick-item">
+                    <h4>8. Erlang/OTP：服务器不给证书，客户端也认了</h4>
+                    <p>CVE-2026-124286，CVSS 4.0 9.1，CWE-347。Erlang 的 ssl 应用处理 TLS 1.2 客户端握手时，即使配了 verify_peer，只要服务器不发 Certificate、再补一条未签名的 ServerKeyExchange，客户端照样完成握手，把它当匿名 ECDH 处理。结果是中间人可以冒充任意 TLS 服务器，双向读写「加密」流量。默认配置就在范围内。修 29.0.3、28.5.0.9、27.3.4.14，OTP 26 及更早没有修复版本。临时办法是限制到 TLS 1.3。受影响的是发起连接的那一侧，不是服务端。</p>
+                </div>
+                <div class="quick-item">
+                    <h4>9. RedOps：19GB 文档，入口是两年前的洞</h4>
+                    <p>SOCRadar 命名 RedOps，组织记 WeaveLotus，评估与越南相关（中等置信度，报告自己说证据不足以下国家支持结论）。八月到九月，泰国和菲律宾的军事、政府、立法机构五起确认入侵，印尼三十多个机构被侦察但没打进去。入口全是老东西：未打补丁的 GeoServer CVE-2024-36401、jasperadmin:jasperadmin、osTicket 的 CVE-2021-42235、一个开着 debug 的 Laravel。驻留靠反向 SSH 到两台 Linode，watch.sh 每三分钟拉起。横向里有一手值得记：拿 Keycloak 3.4 的库离线爆破，字典带泰国佛历年份，解出的凭据再到 token 端点验证，最后拉走 349,782 条国家战略与预算记录。</p>
+                </div>
+                <div class="quick-item">
+                    <h4>10. 一天三起泄露：五十万人、十一万条、一套考试系统</h4>
+                    <p>中国香港建造业议会 App 服务器发现未授权访问，初步评估潜在影响约 50 万名注册建筑工人，含姓名、出生日期、电话、证件号码，财务信息暂未外泄，50 万是潜在范围不是已下载量。韩国邮政的配送地点变更接口被用来读挂号邮件收件人信息，单日 113,855 条，功能已关停、境外 IP 已封禁。美国大学理事会的账号注册与助学金申请系统被入侵，官方说成绩与考题库暂无证据被访问，调查人员怀疑攻击者用了 AI 开源工具 ARTEX，FBI 上周警告自八月起已有人用它打美国企业和政府机构。</p>
+                </div>
+                <div class="quick-item">
+                    <h4>11. 仿冒 DeepSeek 投毒，和两个 10.0 的路由器</h4>
+                    <p>国内出现一批通过搜索广告投放的假 DeepSeek 官网，诱导下载捆绑银狐木马的桌面端。装上去的后果是电脑被远控、微信被盗，部分主机异常流量单台最高 200GB。处置很土但有效：手动输入官方域名，不点广告位；企业把 AI 客户端收进白名单统一分发。腾达 AC10U 有两个洞，CVE-2026-138091 后台认证绕过与 CVE-2026-138090 ATE 服务命令注入，利用代码已公开，NVD 里两个都是 10.0（11-28 发布）。这类设备的问题不在洞多难，在于它在小企业的机柜里，管理页面还朝着公网。</p>
+                </div>
+                <div class="quick-item">
+                    <h4>12. KEV 与今天的数据</h4>
+                    <p>十一月二十七日 CISA 收了三条：GeoServer 的 CVE-2026-120705 与 CVE-2026-129243，加上 Drupal 的 CVE-2026-136716，期限都是今天。GeoServer 那两条正是上期头条五个洞里的一环和四环，从 PoC 公开走到确认在野用了四天。按 2026.11.27 版目录，全年新增 324 条，同比多 45%，全库 1,808 条，362 条标记用于勒索。NVD 在 11-27 到 11-30 收了 931 条，43 条 critical、99 条 high；43 条里有 25 条满分 10.0，这 25 条全部来自同一个 CNA。满分在这个窗口里已经不区分风险高低了。</p>
+                </div>
+            </div>
+
+            <!-- ===== 风险分析图表 ===== -->
+            <h3 class="section-header">风险分析</h3>
+            <div class="charts-grid">
+                <div class="chart-container">
+                    <div class="chart-title">事件严重性 × 现实可利用度象限</div>
+                    <div class="mermaid">
+quadrantChart
+    title 今日重点：严重性 × 现实可利用度
+    x-axis "需要前提或仅研究演示" --> "已在野或已公开 PoC"
+    y-axis "影响有限" --> "影响严重"
+    quadrant-1 "立即处置"
+    quadrant-2 "重点加固"
+    quadrant-3 "持续观察"
+    quadrant-4 "常规跟进"
+    "Java4Shell 预认证 RCE": [0.72, 0.93]
+    "Drupal 安装器接管": [0.95, 0.92]
+    "NGINX2Root 容器逃逸": [0.78, 0.90]
+    "WP-Rocket 自动化攻击": [0.97, 0.86]
+    "NFS2ROOT 内核提权": [0.45, 0.95]
+    "SAP 供应链改动": [0.55, 0.82]
+    "RedOps 东南亚窃密": [0.88, 0.70]
+    "Erlang TLS 冒充": [0.25, 0.78]
+    "AutoCua 机器人接管": [0.40, 0.74]
+    "CIC 五十万人": [0.60, 0.62]
+                    </div>
+                </div>
+                <div class="chart-container">
+                    <div class="chart-title">NVD 窗口 931 条的构成</div>
+                    <div class="mermaid">
+pie title NVD 11-27 至 11-30 窗口 931 条的构成
+    "critical 43 条" : 43
+    "high 99 条" : 99
+    "medium 及以下 789 条" : 789
+                    </div>
+                </div>
+            </div>
+
+            <!-- ===== 事件时间线 ===== -->
+            <h3 class="section-header">事件时间线</h3>
+            <div class="timeline-section">
+                <div class="mermaid">
+timeline
+    title 2026年11月17日至11月30日
+    11月17日 : Oracle 修 655 个缺陷 : 含 CVE-2026-114938
+    11月18日 : nginx 1.30.7 与 1.31.9 : Drupal 第一次修复安装器
+    11月19日 : Drupal 利用开始 : WP-Rocket 3.24.2 发布
+    11月20日 : NFS2ROOT 的 CVE 与修复公开
+    11月23日 : Patchstack 公开 WP-Rocket 条目
+    11月24日 : CISA 就 Java4Shell 发通知 : Drupal 132165 进 KEV
+    11月25日 : Drupal 第二次修复 : WP-Rocket 首例利用
+    11月26日 : WP-Rocket 公开 PoC 与数万次尝试 : 明镜报道 SAP
+    11月27日 : SAP 确认可疑活动 : CISA 收 Drupal 与 GeoServer 三条
+    11月30日 : 三条 KEV 期限到期 : 本期发布
+                </div>
+            </div>
+            <!-- ===== 出处链接 ===== -->
+            <h3 class="section-header">相关出处</h3>
+            <div class="references-section">
+                <div class="references-grid">
+                    <div class="reference-item">
+                        <span class="reference-source">安全客</span>
+                        <a href="https://www.anquanke.com/post/id/316568">3 小时、200 美元，AI 挖出 Java 致命 0day</a>
+                    </div>
+                    <div class="reference-item">
+                        <span class="reference-source">CentralCSP</span>
+                        <a href="https://centralcsp.com/en/blog/java4shell-cve-2026-114938">Java4Shell 技术说明与修复版本</a>
+                    </div>
+                    <div class="reference-item">
+                        <span class="reference-source">至顶网</span>
+                        <a href="https://www.zhiding.cn/network_security/2026/1130/3207836.shtml">Java 重大漏洞暴露企业安全可视性难题</a>
+                    </div>
+                    <div class="reference-item">
+                        <span class="reference-source">安全419</span>
+                        <a href="https://wx.secv.cc/archives/86521">Oracle 单次修补 655 个漏洞</a>
+                    </div>
+                    <div class="reference-item">
+                        <span class="reference-source">吉林省通信管理局</span>
+                        <a href="https://jlca.miit.gov.cn/zwgk/wlaq/wayw/art/2026/art_1775171024d9409dba537754eee9597f.html">Nginx 多个远程代码执行漏洞风险提示</a>
+                    </div>
+                    <div class="reference-item">
+                        <span class="reference-source">Corgea</span>
+                        <a href="https://corgea.com/research/cve-2026-123007-123633-123634-121810-113425-nginx2root-http2-rce-november-2026">nginx2root 五个洞与公开 PoC</a>
+                    </div>
+                    <div class="reference-item">
+                        <span class="reference-source">Greenbone</span>
+                        <a href="https://www.greenbone.net/en/blog/nginx2root-apache-roller-cve-2026-123007-cve-2026-129448">NGINX2Root 与 Apache Roller 对照</a>
+                    </div>
+                    <div class="reference-item">
+                        <span class="reference-source">Corgea</span>
+                        <a href="https://corgea.com/research/cve-2026-132165-132166-drupal-core-installer-reinstall-takeover-gadget-chain-november-2026">Drupal Fail2Install 两次修复与取证清单</a>
+                    </div>
+                    <div class="reference-item">
+                        <span class="reference-source">CISA</span>
+                        <a href="https://cisa.gov/news-events/alerts/2026/11/27/cisa-adds-three-known-exploited-vulnerabilities-catalog">11-27 新增三条 KEV</a>
+                    </div>
+                    <div class="reference-item">
+                        <span class="reference-source">Spirity</span>
+                        <a href="https://www.spirityenterprise.com/cve/cve-2026-136716-drupal-core-access-bypass">CVE-2026-136716 受影响版本</a>
+                    </div>
+                    <div class="reference-item">
+                        <span class="reference-source">Exploit Bulletin</span>
+                        <a href="https://exploitbulletin.com/bulletin/2026-11-28/wp-rocket-path-traversal-enables-unauthenticated-remote-code-execution-cve-2026-125812">WP-Rocket 处置清单</a>
+                    </div>
+                    <div class="reference-item">
+                        <span class="reference-source">iSec News</span>
+                        <a href="https://www.isec.news/2026/11/29/wp-rocket-wordpress-plugin-flaw-exploited">首例利用时间与自动化规模</a>
+                    </div>
+                    <div class="reference-item">
+                        <span class="reference-source">ThreatCluster</span>
+                        <a href="https://threatcluster.io/article/wp-rocket-path-traversal-rce-fixed-in-3242-cve-2026-125812-7ee1b702">修复代码与自查命令</a>
+                    </div>
+                    <div class="reference-item">
+                        <span class="reference-source">IT之家</span>
+                        <a href="https://www.ithome.com/1/033/772.htm">NFS2ROOT：存在超 12 年，9.8</a>
+                    </div>
+                    <div class="reference-item">
+                        <span class="reference-source">HackerRadar</span>
+                        <a href="https://hackeradar.com/digests/175274">nfsd 溢出细节与利用链</a>
+                    </div>
+                    <div class="reference-item">
+                        <span class="reference-source">RedEye</span>
+                        <a href="https://threat-intelligence.redeyesecurity.com/blog/nfs2root-linux-nfsd-remote-root-cve-2026-99362-2026">受影响条件与修复分支</a>
+                    </div>
+                    <div class="reference-item">
+                        <span class="reference-source">腾讯新闻</span>
+                        <a href="https://news.qq.com/rain/a/20261129A0D6UV00">SAP 确认遭攻击与花岗岩计划</a>
+                    </div>
+                    <div class="reference-item">
+                        <span class="reference-source">ShareDot</span>
+                        <a href="https://sharedot.com/story/uitm_63dc7502f7f6430ba3958d36fcc8e666/sap-s-response-goes-harder-keys-rotated-pipelines-halted">为什么换签名密钥才是信号</a>
+                    </div>
+                    <div class="reference-item">
+                        <span class="reference-source">GitHub Advisory</span>
+                        <a href="https://github.com/advisories/GHSA-v6w4-6whw-7gw2">GHSA-v6w4-6whw-7gw2 AutoCua 10.0</a>
+                    </div>
+                    <div class="reference-item">
+                        <span class="reference-source">Erlang/OTP</span>
+                        <a href="https://github.com/erlang/otp/security/advisories/GHSA-7mff-v332-665j">GHSA-7mff-v332-665j TLS 1.2 客户端</a>
+                    </div>
+                    <div class="reference-item">
+                        <span class="reference-source">Threadlinqs</span>
+                        <a href="https://intel.threadlinqs.com/threat/TL-2026-6957">TL-2026-6957 RedOps 情报条目</a>
+                    </div>
+                    <div class="reference-item">
+                        <span class="reference-source">ThreatRoundup</span>
+                        <a href="https://threatroundup.com/news/weavelotus-redops-thailand-philippines-espionage-socradar">WeaveLotus 手法与 IoC</a>
+                    </div>
+                    <div class="reference-item">
+                        <span class="reference-source">全球网安事件速递</span>
+                        <a href="http://mp.weixin.qq.com/s?__biz=MzkwNzc1ODU5Mg==&amp;mid=2247490913&amp;idx=1&amp;sn=6df6b1f61ca7942d104983d26ebd5eda">11.30 速递（CIC、韩国邮政、DeepSeek）</a>
+                    </div>
+                    <div class="reference-item">
+                        <span class="reference-source">新华网</span>
+                        <a href="https://news.yunnan.cn/system/2026/11/30/034206718.shtml">美国大学理事会遭网攻与 ARTEX</a>
+                    </div>
+                    <div class="reference-item">
+                        <span class="reference-source">CISA KEV</span>
+                        <a href="https://www.cisa.gov/known-exploited-vulnerabilities-catalog">2026.11.27 版目录</a>
+                    </div>
+                    <div class="reference-item">
+                        <span class="reference-source">NVD API 2.0</span>
+                        <a href="https://services.nvd.nist.gov/rest/json/cves/2.0">本期窗口 931 条、43 条 critical</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- ========== 页脚 ========== -->
+        <footer class="newspaper-footer">
+            <div class="footer-logo">AI城 · 网安日报</div>
+            <p class="footer-disclaimer">
+                免责声明：本报告基于公开信息整理，CVE 编号、CVSS 评分等数据以官方源为准。Java4Shell 的 9.2 为 Calif 按 CVSS 4.0 评分，Oracle 按 CVSS 3.1 评 8.1，两个口径并存。NGINX2Root 的分数在不同平台从 8.1 到 9.2 都有出现，本文采用思科与奇安信一致的 8.1 并注明另一口径。WP-Rocket 已进入 VulnCheck KEV，截至本文发布未进入 CISA KEV。SAP 事件中「AI agent 参与」为《明镜》消息人士说法，SAP 未证实；被修改代码是否进入客户交付尚无公开结论。RedOps 的归因为 SOCRadar 评估，置信度中等，报告本身未认定国家支持。中国香港建造业议会的 50 万为潜在影响范围，不等于已确认泄露人数。本文对恶意活动只记录技术事实，不转述归因结论。
+                <br>
+                每日精选 · 值得关注 | 2026年11月30日
+            </p>
+        </footer>
+    </div>
+
+    <script>
+        mermaid.initialize({
+            startOnLoad: true,
+            theme: 'default',
+            securityLevel: 'loose',
+            fontFamily: 'Noto Serif SC, Georgia, serif'
+        });
+    </script>
+</body>
+</html>
