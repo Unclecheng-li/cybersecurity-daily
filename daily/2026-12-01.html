@@ -1,0 +1,837 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>网安日报速递 · 2026年12月1日（第230期）</title>
+    <script src="https://cdn.jsdelivr.net/npm/mermaid@10/dist/mermaid.min.js"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@400;600;700;900&family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400&display=swap');
+
+        :root {
+            --ink-black: #1a1a1a;
+            --ink-dark: #2d2d2d;
+            --paper-cream: #f5f0e8;
+            --paper-aged: #e8e0d0;
+            --accent-red: #c41e3a;
+            --accent-orange: #e85d04;
+            --accent-gold: #c9a227;
+            --border-dark: #3d3d3d;
+            --border-light: #b8b0a0;
+            --shadow-dark: rgba(0,0,0,0.3);
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            background: var(--ink-black);
+            font-family: 'Noto Serif SC', 'Georgia', serif;
+            color: var(--ink-black);
+            line-height: 1.8;
+            padding: 20px;
+        }
+
+        .newspaper {
+            max-width: 1200px;
+            margin: 0 auto;
+            background: var(--paper-cream);
+            box-shadow: 0 0 60px rgba(0,0,0,0.5), 0 0 120px rgba(0,0,0,0.3);
+            border: 3px solid var(--border-dark);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .newspaper::before {
+            content: '';
+            position: absolute;
+            top: 0; left: 0; right: 0; bottom: 0;
+            background:
+                radial-gradient(ellipse at 10% 10%, rgba(139,90,43,0.1) 0%, transparent 50%),
+                radial-gradient(ellipse at 90% 90%, rgba(139,90,43,0.15) 0%, transparent 50%),
+                radial-gradient(ellipse at 50% 50%, rgba(0,0,0,0.02) 0%, transparent 70%);
+            pointer-events: none;
+            z-index: 1;
+        }
+
+        /* ========== Masthead ========== */
+        .masthead {
+            background: var(--ink-black);
+            color: var(--paper-cream);
+            padding: 30px 40px 20px;
+            text-align: center;
+            border-bottom: 4px double var(--accent-gold);
+            position: relative;
+        }
+        .masthead::after {
+            content: '';
+            position: absolute;
+            bottom: -8px; left: 0; right: 0;
+            height: 2px;
+            background: var(--accent-red);
+        }
+        .newspaper-title {
+            font-family: 'Playfair Display', 'Noto Serif SC', serif;
+            font-size: 3.5em;
+            font-weight: 900;
+            letter-spacing: 8px;
+            text-transform: uppercase;
+            margin: 10px 0;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.5);
+            background: linear-gradient(180deg, #fff 0%, #d4c5a0 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        .newspaper-subtitle {
+            font-size: 1.2em;
+            letter-spacing: 12px;
+            color: var(--accent-gold);
+            margin-bottom: 10px;
+        }
+
+        /* ========== Edition Info ========== */
+        .edition-info {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 10px 40px;
+            background: var(--paper-aged);
+            border-bottom: 2px solid var(--border-light);
+            font-size: 0.85em;
+            color: var(--ink-dark);
+        }
+        .edition-date { font-weight: 700; color: var(--accent-red); }
+        .edition-number { font-style: italic; }
+
+        /* ========== Keywords Banner ========== */
+        .keywords-banner {
+            background: linear-gradient(90deg, var(--accent-red), var(--accent-orange));
+            color: white;
+            padding: 12px 40px;
+            font-size: 0.95em;
+            letter-spacing: 2px;
+        }
+        .keywords-banner strong { margin-right: 10px; }
+
+        /* ========== Content ========== */
+        .content-wrapper {
+            padding: 30px 40px;
+            position: relative;
+            z-index: 2;
+        }
+
+        /* ========== Headlines ========== */
+        .headline-section {
+            margin-bottom: 40px;
+            border-bottom: 3px solid var(--ink-black);
+            padding-bottom: 30px;
+        }
+        .main-headline {
+            font-family: 'Playfair Display', 'Noto Serif SC', serif;
+            font-size: 2.8em;
+            font-weight: 900;
+            line-height: 1.2;
+            margin-bottom: 15px;
+            color: var(--ink-black);
+            border-left: 6px solid var(--accent-red);
+            padding-left: 20px;
+        }
+        .sub-headline {
+            font-size: 1.4em;
+            color: var(--ink-dark);
+            font-style: italic;
+            margin-bottom: 20px;
+            padding-left: 26px;
+        }
+
+        /* ========== Article Grid ========== */
+        .articles-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 30px;
+            margin-bottom: 40px;
+        }
+        .article-card {
+            border: 1px solid var(--border-light);
+            padding: 25px;
+            background: rgba(255,255,255,0.5);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            position: relative;
+        }
+        .article-card:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 30px var(--shadow-dark);
+        }
+        .article-card.featured {
+            grid-column: span 2;
+            border: 2px solid var(--accent-red);
+            background: linear-gradient(135deg, rgba(196,30,58,0.05) 0%, rgba(255,255,255,0.8) 100%);
+        }
+        .article-number {
+            position: absolute;
+            top: -15px; left: 20px;
+            background: var(--ink-black);
+            color: var(--accent-gold);
+            width: 35px; height: 35px;
+            display: flex; align-items: center; justify-content: center;
+            font-weight: 900; font-size: 1.1em;
+            border-radius: 50%;
+        }
+
+        /* ========== Severity Badges ========== */
+        .severity-badge {
+            display: inline-block;
+            padding: 3px 12px;
+            font-size: 0.75em;
+            font-weight: 700;
+            letter-spacing: 1px;
+            margin-bottom: 10px;
+            text-transform: uppercase;
+        }
+        .severity-critical { background: var(--accent-red); color: white; }
+        .severity-high { background: var(--accent-orange); color: white; }
+        .severity-medium { background: var(--accent-gold); color: var(--ink-black); }
+
+        /* ========== Article Content ========== */
+        .article-title {
+            font-family: 'Playfair Display', 'Noto Serif SC', serif;
+            font-size: 1.5em;
+            font-weight: 700;
+            line-height: 1.3;
+            margin-bottom: 12px;
+            color: var(--ink-black);
+        }
+        .article-meta {
+            font-size: 0.85em;
+            color: var(--ink-dark);
+            margin-bottom: 15px;
+            padding-bottom: 10px;
+            border-bottom: 1px solid var(--border-light);
+        }
+        .cvss-score {
+            display: inline-block;
+            background: var(--ink-black);
+            color: var(--accent-red);
+            padding: 2px 10px;
+            font-weight: 700;
+            font-size: 0.9em;
+            margin-left: 10px;
+        }
+        .article-body {
+            font-size: 0.95em;
+            line-height: 1.9;
+            color: var(--ink-dark);
+        }
+        .article-body p { margin-bottom: 12px; text-indent: 2em; }
+        .article-body ul, .article-body ol { margin: 10px 0; padding-left: 2em; }
+        .article-body li { margin-bottom: 5px; }
+
+        /* ========== Section Headers ========== */
+        .section-header {
+            font-family: 'Playfair Display', 'Noto Serif SC', serif;
+            font-size: 1.8em;
+            font-weight: 700;
+            color: var(--ink-black);
+            border-bottom: 3px solid var(--ink-black);
+            padding-bottom: 10px;
+            margin: 40px 0 25px;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+        .section-header::before {
+            content: '\00A7';
+            color: var(--accent-red);
+            font-size: 1.2em;
+        }
+
+        /* ========== Quick News ========== */
+        .quick-news {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 20px;
+            margin-bottom: 40px;
+        }
+        .quick-item {
+            padding: 20px;
+            border-left: 4px solid var(--accent-orange);
+            background: rgba(232,93,4,0.05);
+        }
+        .quick-item h4 { font-size: 1.1em; margin-bottom: 8px; color: var(--ink-black); }
+        .quick-item p { font-size: 0.9em; color: var(--ink-dark); }
+
+        /* ========== Charts ========== */
+        .charts-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 30px;
+            margin-bottom: 40px;
+        }
+        .chart-container {
+            border: 1px solid var(--border-light);
+            padding: 20px;
+            background: white;
+            text-align: center;
+        }
+        .chart-title {
+            font-weight: 700;
+            margin-bottom: 15px;
+            font-size: 1.1em;
+            color: var(--ink-black);
+        }
+        .mermaid { display: flex; justify-content: center; }
+
+        /* ========== Attack Flow ========== */
+        .attack-flow {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin: 20px 0;
+            padding: 20px;
+            background: rgba(0,0,0,0.03);
+            border-radius: 4px;
+        }
+        .flow-step {
+            background: var(--ink-black);
+            color: var(--paper-cream);
+            padding: 8px 16px;
+            font-size: 0.85em;
+            position: relative;
+        }
+        .flow-step::after {
+            content: '\2192';
+            position: absolute;
+            right: -20px; top: 50%;
+            transform: translateY(-50%);
+            color: var(--accent-red);
+            font-weight: 700;
+        }
+        .flow-step:last-child::after { display: none; }
+        .flow-step.critical { background: var(--accent-red); }
+
+        /* ========== Tables ========== */
+        .affected-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 15px 0;
+        }
+        .affected-table th {
+            background: var(--ink-black);
+            color: var(--paper-cream);
+            padding: 10px;
+            text-align: left;
+        }
+        .affected-table td {
+            padding: 10px;
+            border-bottom: 1px solid var(--border-light);
+        }
+        .affected-table tr:hover { background: rgba(232,93,4,0.05); }
+        .risk-high { color: var(--accent-red); font-weight: 700; }
+        .risk-medium { color: var(--accent-orange); font-weight: 700; }
+
+        /* ========== References ========== */
+        .references-section {
+            background: var(--paper-aged);
+            padding: 30px;
+            margin-top: 40px;
+            border-top: 4px double var(--ink-black);
+        }
+        .references-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 15px;
+        }
+        .reference-item {
+            font-size: 0.8em;
+            padding: 10px;
+            background: white;
+            border: 1px solid var(--border-light);
+        }
+        .reference-item a {
+            color: var(--accent-red);
+            text-decoration: none;
+            word-break: break-all;
+        }
+        .reference-item a:hover { text-decoration: underline; }
+        .reference-source {
+            font-weight: 700;
+            color: var(--ink-dark);
+            display: block;
+            margin-bottom: 5px;
+        }
+
+        /* ========== Footer ========== */
+        .newspaper-footer {
+            background: var(--ink-black);
+            color: var(--paper-cream);
+            padding: 30px 40px;
+            text-align: center;
+            border-top: 4px double var(--accent-gold);
+        }
+        .footer-logo {
+            font-family: 'Playfair Display', 'Noto Serif SC', serif;
+            font-size: 1.5em;
+            font-weight: 700;
+            margin-bottom: 10px;
+        }
+        .footer-disclaimer {
+            font-size: 0.85em;
+            color: rgba(245,240,232,0.7);
+            max-width: 800px;
+            margin: 0 auto;
+            line-height: 1.6;
+        }
+
+        /* ========== Responsive ========== */
+        @media (max-width: 1024px) {
+            .articles-grid { grid-template-columns: repeat(2, 1fr); }
+            .article-card.featured { grid-column: span 2; }
+        }
+        @media (max-width: 768px) {
+            body { padding: 10px; }
+            .newspaper-title { font-size: 2em; letter-spacing: 4px; }
+            .main-headline { font-size: 1.8em; }
+            .articles-grid { grid-template-columns: 1fr; }
+            .article-card.featured { grid-column: span 1; }
+            .quick-news { grid-template-columns: 1fr; }
+            .charts-grid { grid-template-columns: 1fr; }
+            .references-grid { grid-template-columns: 1fr; }
+            .edition-info { flex-direction: column; gap: 10px; }
+            .content-wrapper { padding: 20px; }
+            .masthead { padding: 20px; }
+        }
+        @media print {
+            body { background: white; padding: 0; }
+            .newspaper { box-shadow: none; border: none; }
+            .article-card:hover { transform: none; box-shadow: none; }
+        }
+    </style>
+
+<body>
+    <div class="newspaper">
+        <header class="masthead">
+            <div class="newspaper-subtitle">AI城 · 网络安全</div>
+            <h1 class="newspaper-title">网安日报速递</h1>
+            <div class="newspaper-subtitle">CYBERSECURITY DAILY EXPRESS</div>
+        </header>
+
+        <div class="edition-info">
+            <span class="edition-date">2026年12月1日 星期二</span>
+            <span class="edition-number">第 230 期 | 总第 230 期</span>
+            <span>每日精选 · 值得关注</span>
+        </div>
+
+        <div class="keywords-banner">
+            <strong>今日关键词：</strong>访客账号把配置写成了命令 · 安装向导装完还留在根目录 · 修浏览器兼容的代理替人签令牌 · 一次签名验完就换了机器身份 · 中危漏洞也靠在野进了目录 · 长期密钥交出去就交出了云权限
+        </div>
+
+        <div class="content-wrapper">
+
+            <div class="headline-section">
+                <h2 class="main-headline">为了方便留下的入口，都还开着</h2>
+                <p class="sub-headline">四个请求把 guest 变成 shell · 安装向导装完还留在网站目录 · 为修浏览器登录加的代理替匿名访客签令牌 · 一次验签之后身份在 SASL 块里换掉了</p>
+            </div>
+
+            <div class="articles-grid">
+
+                <article class="article-card featured">
+                    <span class="article-number">1</span>
+                    <span class="severity-badge severity-critical">严重</span>
+                    <h3 class="article-title">Cacti 4HTTP2SHELL：四个请求，访客账号变成 shell</h3>
+                    <div class="article-meta">
+                        <span>GHSA-5x85-g4vc-gq53 · 暂无 CVE · CVSS 3.1 8.8</span>
+                        <span class="cvss-score">在野利用近 1800 次</span>
+                    </div>
+                    <div class="article-body">
+                        <p>十一月二十六日，研究者公开了一条叫 4HTTP2SHELL 的利用链，目标是 Cacti Core 1.2.31。它不是「一个请求一个洞」，而是把四个正常动作串起来：拿游客会话、改个人显示设置、看图表预览、请求实时图表。每一步单独看都正常，合起来就是在服务器上执行命令。</p>
+                        <table class="affected-table">
+                            <tr><th>步骤</th><th>动作</th><th>出问题的假设</th></tr>
+                            <tr><td>1</td><td>guest 身份访问个人资料页</td><td>访客会话被视为正常会话</td></tr>
+                            <tr><td>2</td><td>把每页图表数写成字符串</td><td class="risk-high">AJAX 路径没做整数校验</td></tr>
+                            <tr><td>3</td><td>打开图表预览</td><td class="risk-high">默认值不过滤，拼进 LIMIT</td></tr>
+                            <tr><td>4</td><td>请求实时图表</td><td class="risk-high">轮询器设置被交给 popen</td></tr>
+                        </table>
+                        <p>官方十一月二十九日的公告写得更直白：任何拥有默认 Normal User 权限的登录用户，都能拿到应用数据库用户的完整读写权限，接管管理员，再通过 Cacti 自带功能执行系统命令。4HTTP2SHELL 把它和 guest 访问串起来，变成了未认证版本。</p>
+                        <p>时间线值得记：十一月十九日私下报告；二十六日公开 PoC；二十七日 Previdian 和 watchTowr 都看到在野尝试，Previdian 数到接近 1,800 次；二十八日官方补上三条分支补丁；二十九日 GHSA 发布。watchTowr 二十六日说当时还没有在野报告，和一天后的观测不矛盾，只是时间点不同。</p>
+                        <p>现在优先级最高的是关 guest 账号：Console 到 Configuration 到 Settings 到 Authentication，把 Guest User 设成 No User，直接切断未认证路径。其次把 Web 界面收进 VPN 或白名单。再查 settings_user 表里 preview_graphs_per_page 这类本该是数字的设置，如果存了字符串，就当作被写过的痕迹留证。修复版 1.2.32 还没正式发布，三个分支的补丁已经给出。</p>
+                        <p><strong>值得关注的原因：</strong></p>
+                        <ul>
+                            <li><strong>没有 CVE 不等于没有在野。</strong>只按 CVE 编号排优先级的资产台账，会整条漏掉。</li>
+                            <li><strong>四个正常请求拼成一条利用链。</strong>只看单个 URL 或单条告警，很难看出这是攻击。</li>
+                            <li><strong>补丁在分支上，不在发行版里。</strong>现在能做的是打分支补丁或关 guest，等 1.2.32 才是正式版。</li>
+                        </ul>
+                    </div>
+                    <div class="attack-flow">
+                        <span class="flow-step">guest 会话</span>
+                        <span class="flow-step">改数字设置</span>
+                        <span class="flow-step critical">LIMIT 拼接</span>
+                        <span class="flow-step critical">改写 poller</span>
+                        <span class="flow-step critical">popen 执行</span>
+                    </div>
+                </article>
+
+                <article class="article-card">
+                    <span class="article-number">2</span>
+                    <span class="severity-badge severity-critical">严重</span>
+                    <h3 class="article-title">Movable Type：装完就该删的安装向导，还在被打</h3>
+                    <div class="article-meta">
+                        <span>CVE-2026-125615 · CVSS 3.0 9.8 / 4.0 9.3</span>
+                        <span class="cvss-score">厂商确认已观测到攻击</span>
+                    </div>
+                    <div class="article-body">
+                        <p>十二月一日，Six Apart 发布紧急更新。位置是安装向导 mt-wizard.cgi，远程未认证攻击者发一个构造好的请求，就能以 Web 用户身份执行任意系统命令。JVN 同日给出双口径评分，CWE-78。厂商公告明确写了「已经观测到攻击」。</p>
+                        <table class="affected-table">
+                            <tr><th>产品</th><th>受影响分支</th><th>修复版本</th></tr>
+                            <tr><td>Movable Type / Advanced</td><td>9.3.1、9.0.11、8.8.7 及以前</td><td>9.3.2 / 9.0.12 / 8.8.8</td></tr>
+                            <tr><td>Movable Type Premium</td><td>9.3.1、9.0.11、2.19 及以前</td><td>9.3.2 / 9.0.12 / 2.20</td></tr>
+                            <tr><td>已 EOL 版本</td><td class="risk-high">3.3 起的全部版本</td><td class="risk-high">无补丁，只能删向导</td></tr>
+                            <tr><td>Cloud 版</td><td>受影响</td><td>平台侧已完成更新</td></tr>
+                        </table>
+                        <p>EOL 那一栏是重点。自建站、新闻站点、高校院系站点常见的情况是：程序装完七八年没动过，没人记得安装向导还在。攻击者不需要记得，只要扫这个固定路径。临时规避是删掉 mt-wizard.cgi，这是厂商给出的正式方案，安装向导只在初次安装时用，删掉不影响日常发文。</p>
+                        <p>取证看 Web 访问日志里对 mt-wizard.cgi 的异常请求。同批修复还包含一个没有 CVE 的缺陷，会让向导里的配置校验产生递归请求。截至发稿没有确认的公开利用代码。厂商建议先备份数据库，装到新目录，不要覆盖升级。</p>
+                        <p><strong>值得关注的原因：</strong></p>
+                        <ul>
+                            <li><strong>厂商说已观测到攻击，比分数更有行动价值。</strong>9.8 是理论上限，在野是现实状态。</li>
+                            <li><strong>EOL 版本全中，没有补丁。</strong>这类资产通常也不在清单里，只能靠路径扫描自己发现。</li>
+                            <li><strong>云版已修、自建版没修。</strong>同一个产品，责任边界完全不同。</li>
+                        </ul>
+                    </div>
+                </article>
+
+                <article class="article-card">
+                    <span class="article-number">3</span>
+                    <span class="severity-badge severity-critical">严重</span>
+                    <h3 class="article-title">RabbitMQ：为修浏览器登录加的代理，替匿名访客签了管理员令牌</h3>
+                    <div class="article-meta">
+                        <span>GHSA-cfvg-5q96-8mhm · 暂无 CVE · CVSS 4.0 9.1</span>
+                        <span class="cvss-score">令牌可用在 AMQP 数据面</span>
+                    </div>
+                    <div class="article-body">
+                        <p>十一月二十七日，RabbitMQ 发布公告。能访问管理端口的匿名调用者，可以让 RabbitMQ 自己以 confidential client 身份向身份提供商申请令牌。报告者是 shanz0ng。修复版 4.4.1 和 4.3.8 在十一月十六日就已发布，公告晚于补丁十一天。</p>
+                        <p>问题路径是 management 插件的 OAuth2 token 端点代理。这个路由注册时没有认证上下文，也没有实现 management 资源通常要有的 is_authorized 回调。匿名请求体被直接转发给 IdP；调用者没给 client secret 时，代理自动补上配置里的 management.oauth_client_secret；scope 和 grant_type 原样透传。</p>
+                        <p>结果取决于 IdP 给了 broker 的 client 什么 scope。如果包含管理员范围，攻击者拿到的 JWT 既能调 management API，也能作为 SASL PLAIN 的 password 字段用在 AMQP 上，影响从管理界面扩大到队列和消息。</p>
+                        <p>这个代理是 4.3.3 加进来的，目的是修 OAuth2 登录在 Safari 上失败的问题。修复 PR 在十月二十二日合并，只允许 authorization_code 和 refresh_token 两种 grant type 通过。4.2 分支没有社区修复版，4.2.13 只通过商业支持提供。</p>
+                        <p>临时办法是删掉 management.oauth_client_secret，或在管理端口前加认证；前者可能让某些 IdP 的登录刷新流程坏掉。还有一点：升级不会删掉攻击者已创建的管理员账号，也不会告诉你令牌有没有被铸造过。</p>
+                        <p><strong>值得关注的原因：</strong></p>
+                        <ul>
+                            <li><strong>只有按官方文档配了 OAuth2 的部署才受影响。</strong>先确认插件和 client secret 是否存在。</li>
+                            <li><strong>补丁早于公告十一天。</strong>只看公告日期会低估暴露窗口。</li>
+                            <li><strong>管理面令牌能直接用在数据面。</strong>AMQP 认这个 JWT，能跨 vhost 读写消息。</li>
+                        </ul>
+                    </div>
+                </article>
+
+                <article class="article-card">
+                    <span class="article-number">4</span>
+                    <span class="severity-badge severity-critical">严重</span>
+                    <h3 class="article-title">LDAP Switcheroo：签名只验一次，身份在块里换掉了</h3>
+                    <div class="article-meta">
+                        <span>CVE-2026-70229 · CVSS 3.1 8.1</span>
+                        <span class="cvss-score">公开 PoC · 暂无确认在野</span>
+                    </div>
+                    <div class="article-body">
+                        <p>十二月一日，SpecterOps 公开了 CVE-2026-70229 的完整分析和 LDAP Switcheroo PoC。洞在十月十三日就被微软修了，公开利用工具出来之后，风险等级变了。</p>
+                        <p>攻击者先和低权限身份建立签名 LDAP 连接，密钥自己知道。再让受害机器发起 SMB 登录，把受害者的 NTLM 握手放进这条连接。关键在最后一步：把受害者的 bind 请求和一条恶意 LDAP 修改请求塞进同一个 SASL 块，再用攻击者自己的会话密钥对整个块签一次。</p>
+                        <p>域控的 ProcessRequestEx 只验一次签名，验完执行 bind，把连接身份切到受害机器账号。因为同一个 SASL 块里还有剩余字节，它继续往下执行那条修改请求，而此时身份已经是机器账号。SpecterOps 的原话是：SASL 记录只验一次，用的是我们控制的会话密钥，换身份之后不再验。</p>
+                        <p>这条链打的是 389 端口的明文 LDAP 加 SASL，不是 636 的 LDAPS。报告明确说，即使同时开了 LDAP 签名和 channel binding，只要 389 还开着，绕过照样成立。补丁给每条 LDAP 连接加了用户身份计数器，bind 中途换身份就丢弃剩余部分。</p>
+                        <p>目前没有确认在野利用。微软标为 Critical、Exploitation More Likely，EPSS 三十天 0.7%。处置顺序是：所有域控先装十月更新，再确认九月 SMB 补丁 KB5122882 也在；然后同时开签名和 channel binding，业务允许时关 389；日志盯 msDS-AllowedToActOnBehalfOfOtherIdentity 和 msDS-KeyCredentialLink 的异常修改。</p>
+                        <p><strong>值得关注的原因：</strong></p>
+                        <ul>
+                            <li><strong>两个常见加固项都没挡住。</strong>开了签名和 channel binding，不能作为不升级的理由。</li>
+                            <li><strong>一次验签覆盖多个操作。</strong>身份变了却没重新校验，是典型的边界错误。</li>
+                            <li><strong>从机器账号写到 DCSync。</strong>影响面从一台主机扩大到整个域。</li>
+                        </ul>
+                    </div>
+                </article>
+
+                <article class="article-card">
+                    <span class="article-number">5</span>
+                    <span class="severity-badge severity-critical">严重</span>
+                    <h3 class="article-title">两条 KEV：七月修的洞进了目录，中危洞也在里面</h3>
+                    <div class="article-meta">
+                        <span>CVE-2026-61500 · CVE-2026-125160</span>
+                        <span class="cvss-score">期限 12-03 / 12-14</span>
+                    </div>
+                    <div class="article-body">
+                        <p>十一月三十日，CISA 往 KEV 目录里加了两条：Rejetto HTTP File Server 的 CVE-2026-61500，和 TYPO3 CMS 的 CVE-2026-125160，理由都是有在野利用证据。按 2026.11.30 版目录，全库 1,810 条，整改期限分别是十二月三日和十二月十四日。</p>
+                        <table class="affected-table">
+                            <tr><th>条目</th><th>评分</th><th>问题与修复</th></tr>
+                            <tr><td>Rejetto HFS 61500</td><td class="risk-high">CVSS 4.0 9.3</td><td>弱 PRNG 推 cookie 签名密钥，可伪造管理员并 RCE；七月已修</td></tr>
+                            <tr><td>TYPO3 125160</td><td class="risk-medium">CVSS 4.0 6.3</td><td>上传失败回显路径，算出公开 URL；无 CSP 时可成 XSS；十一月修</td></tr>
+                        </table>
+                        <p>Rejetto 这条从十月的小规模侦察，变成上周 GT13 活动里打 Check Point 管理服务器的中继入口。十一月二十六日的报告记录的是 22 家组织的 24 台管理服务器，覆盖 17 个国家。</p>
+                        <p>TYPO3 这条只有 6.3 分。同一个表单会话里，上传子文件夹名不变；上传失败时原始错误回显路径和这个文件夹名，攻击者据此能算出上传文件的公开 URL。如果表单允许上传 HTML，而 Web 服务器又没有对上传目录设 CSP，就可能形成 XSS。TYPO3 十一月十七日就说已知在野，没有说是不是零日。</p>
+                        <p>官方特别提醒：fileadmin/.htaccess 在 Apache 上自带限制性 CSP，Nginx 要手工配。这句经常被漏掉。</p>
+                        <p><strong>值得关注的原因：</strong></p>
+                        <ul>
+                            <li><strong>KEV 看在野证据，不看分数。</strong>6.3 分的目录项照样要按期限处理。</li>
+                            <li><strong>被攻陷的文件服务器成了打安全设备的跳板。</strong>边界管理口不必直接暴露。</li>
+                            <li><strong>默认配置只覆盖 Apache。</strong>Nginx 用户以为装了就安全，等于没做。</li>
+                        </ul>
+                    </div>
+                </article>
+
+                <article class="article-card">
+                    <span class="article-number">6</span>
+                    <span class="severity-badge severity-high">事件</span>
+                    <h3 class="article-title">easyDNS：长期密钥交给服务商，服务商出事就是云账号出事</h3>
+                    <div class="article-meta">
+                        <span>数据泄露 · 无 CVE</span>
+                        <span class="cvss-score">客户 AWS 密钥已被误用</span>
+                    </div>
+                    <div class="article-body">
+                        <p>十一月二十五日上午，easyDNS 发现自己 AWS 账号被未授权登录。同一天上午，就有客户报告自己存在平台里的 AWS 密钥被拿去用了。二十六日平台发出紧急通知要求立刻轮换密钥，二十七日披露完整事件，三十日发布进展更新。</p>
+                        <p>密钥存在的原因是 easyRoute53：客户把 AWS Access Key ID 和 Secret Access Key 粘进控制面板，服务才能把 DNS 记录同步到 Route 53。这是一对长期有效的凭据，客户不主动撤销，它就一直能用。</p>
+                        <p>泄露范围按客户不同而变化，可能包括姓名、邮箱地址、邮寄地址、电话传真和有限账单数据。循环计费客户还涉及卡号后四位、有效期、邮编、账单地址电话。厂商明确说没有拿到完整卡号，控制面板密码、REST API key、动态 DNS token、恢复码和安全问题也没有被取走。</p>
+                        <p>easyMail 的密码哈希用的是无盐 SHA-256。厂商提醒弱密码可能被离线跑出来。十一月三十日起改成带唯一盐、50,000 轮的 SHA-512-CRYPT，但新算法救不了已经泄露的那批哈希，还是要改密码。</p>
+                        <p>现在要做的是：轮换所有存在控制面板里的 AWS 密钥，先建新密钥、更新应用，再停用删除旧密钥；查 CloudTrail 和 IAM 里有没有新建的密钥、角色或策略，检查所有区域的资源和账单；改 easyMail 密码及其他复用同一密码的服务；下次登录完成强制重置。</p>
+                        <p><strong>值得关注的原因：</strong></p>
+                        <ul>
+                            <li><strong>密钥权限决定损失边界。</strong>只给 Route 53 权限，最坏是改 DNS；权限给大了，就是整个账号。</li>
+                            <li><strong>长期密钥本身就是风险。</strong>用 IAM 角色和临时凭据，服务商出事时没有可直接拿走的秘密。</li>
+                            <li><strong>无盐快速哈希等于没存。</strong>SHA-256 为速度设计，不为密码设计。</li>
+                        </ul>
+                    </div>
+                </article>
+
+            </div>
+
+            <h3 class="section-header">速览区</h3>
+            <div class="quick-news">
+                <div class="quick-item">
+                    <h4>7. New Balance Japan：374 万条记录，入口在第三方</h4>
+                    <p>十一月二十九日披露，网上商城最多 374 万条客户记录可能因为第三方平台 KARTE 被入侵而暴露。KARTE 由 Plaid Inc. 运营，是客户分析和营销平台，入侵由平台方报告。数据不在自己服务器上，但通知义务和信任损失留在自己这里。374 万是潜在影响上限，不是已确认下载量。</p>
+                </div>
+                <div class="quick-item">
+                    <h4>8. Rhysida 附属人员用 AI 编码助手管攻击进度</h4>
+                    <p>CloudSEK 十一月二十九日的报告说，一名 Rhysida 附属人员用开源编码助手 OpenCode 辅助侦察、做工具、记录跨会话的任务进展。暴露在互联网上的一台暂存服务器里有加密器构建、勒索信、被盗记录和俄语工作笔记。学校网络的文件服务器和备份服务器被锁，Wasabi 合规保留设置下的云备份没被动；医疗机构那边只发现先删 Veeam 备份再加密的脚本，不能据此认定加密已完成。报告明确说，没有证据表明 AI 自己挑目标或决定何时加密。</p>
+                </div>
+                <div class="quick-item">
+                    <h4>9. Zscaler：740 万次拦截里，Mirai 占 92.9%</h4>
+                    <p>ThreatLabz 的 2026 物联网与 OT 威胁报告说，统计期内拦截 740 多万次物联网恶意软件传输，唯一载荷交易同比增长 53.8%。Mirai 占唯一载荷的 92.9%；路由器占设备定向攻击的 69.7%，摄像头占 23.9%，主要来自海康威视设备的大规模利用。命令注入占设备定向利用的 95.4%，数据集中最老的 CVE 已经 13 年。相关数字来自媒体对报告的转述，按二手来源标注。</p>
+                </div>
+                <div class="quick-item">
+                    <h4>10. CERT-In 通报 DIGIT Core 未认证 SQL 注入</h4>
+                    <p>CVE-2026-136706 影响 DIGIT Core v2.9 的用户与访问控制服务，远程未认证攻击者可通过构造的 API 请求执行任意 SQL 查询，读取、修改或删除记录。CERT-In 通告编号 CIVN-2026-0570，十一月二十五日发布，建议升级到 v2.9.3。口径要注意：有报道写 9.3 分，但 CERT-In 通告本身没有给数值评分，也没有报告在野利用。</p>
+                </div>
+                <div class="quick-item">
+                    <h4>11. Claude Security 可以作为 GitHub Action 审 PR 了</h4>
+                    <p>Anthropic 十一月三十日宣布，Claude Code 的 Claude Security 插件可以作为 GitHub Action 跑在 PR 上，给出可被提交的修复建议，并可按严重性阈值阻断合并。Vulnerability Triage 接受 SARIF 2.1.0，先对照源码核验再排序。测试版要用 GitHub 托管的 Linux runner 和 API 凭据，订阅登录不行。限制一起看：只审 PR 改动，同一份代码两次扫描结果可能不同，扫描可能消耗大量 token，公共仓库的评论可能在修复前泄露漏洞。</p>
+                </div>
+                <div class="quick-item">
+                    <h4>12. NVD 窗口数据：1,906 条，满分零条</h4>
+                    <p>十一月三十日 00:00 到十二月一日 08:00 UTC，NVD 新收 1,906 条 CVE，其中 622 条带数值评分，363 条达到 7.0 以上，56 条达到 9.0 以上，没有 10.0。1,906 条里有 1,261 条来自 Linux 内核 CNA，这个窗口的高分密度主要被内核条目拉低。满分归零和上期「25 条满分全来自同一家 CNA」放在一起看更有意思：满分数量在不同窗口之间可以差两个数量级，不能拿它当风险趋势线。</p>
+                </div>
+            </div>
+
+            <h3 class="section-header">风险分析</h3>
+            <div class="charts-grid">
+                <div class="chart-container">
+                    <div class="chart-title">事件严重性 × 现实可利用度象限</div>
+                    <div class="mermaid">
+quadrantChart
+    title 今日重点：严重性 × 现实可利用度
+    x-axis "需要前提或仅研究演示" --> "已在野或已公开 PoC"
+    y-axis "影响有限" --> "影响严重"
+    quadrant-1 "立即处置"
+    quadrant-2 "重点加固"
+    quadrant-3 "持续观察"
+    quadrant-4 "常规跟进"
+    "Cacti 4HTTP2SHELL": [0.98, 0.88]
+    "Movable Type 安装向导": [0.95, 0.97]
+    "RabbitMQ 令牌代理": [0.45, 0.93]
+    "LDAP Switcheroo": [0.72, 0.94]
+    "Rejetto HFS 中继": [0.99, 0.90]
+    "TYPO3 路径泄露": [0.93, 0.48]
+    "easyDNS 密钥外泄": [0.86, 0.76]
+    "DIGIT Core SQL 注入": [0.38, 0.75]
+    "New Balance Japan": [0.60, 0.40]
+    "Rhysida AI 辅助": [0.66, 0.68]
+                    </div>
+                </div>
+                <div class="chart-container">
+                    <div class="chart-title">NVD 窗口 1906 条的构成</div>
+                    <div class="mermaid">
+pie title NVD 11-30 至 12-01 窗口 1906 条的构成
+    "7.0 以上 363 条" : 363
+    "有评分但低于 7.0 259 条" : 259
+    "未评分 1284 条" : 1284
+                    </div>
+                </div>
+            </div>
+
+            <h3 class="section-header">事件时间线</h3>
+            <div class="timeline-section">
+                <div class="mermaid">
+timeline
+    title 2026年11月16日至12月1日
+    11月16日 : RabbitMQ 修复版 4.4.1 与 4.3.8 发布
+    11月17日 : TYPO3 公告已知在野利用
+    11月19日 : Cacti 缺陷被私下报告
+    11月25日 : easyDNS 发现未授权登录
+    11月26日 : 4HTTP2SHELL 公开 PoC，easyDNS 紧急通知
+    11月27日 : Cacti 在野利用开始，RabbitMQ 发公告
+    11月28日 : Cacti 三个分支补丁发布
+    11月29日 : Cacti 发布 GHSA，CloudSEK 发布 Rhysida 报告
+    11月30日 : CISA 收 Rejetto 与 TYPO3 两条
+    12月1日 : Movable Type 紧急修复，LDAP 公开 PoC
+                </div>
+            </div>
+
+            <h3 class="section-header">相关出处</h3>
+            <div class="references-section">
+                <div class="references-grid">
+                    <div class="reference-item">
+                        <span class="reference-source">SecurityWeek</span>
+                        <a href="https://www.securityweek.com/4http2shell-cacti-vulnerability-exploited-in-attacks/">4HTTP2SHELL Cacti 漏洞在野利用</a>
+                    </div>
+                    <div class="reference-item">
+                        <span class="reference-source">Cacti 官方</span>
+                        <a href="https://github.com/Cacti/cacti/security/advisories/GHSA-5x85-g4vc-gq53">GHSA-5x85-g4vc-gq53 安全公告</a>
+                    </div>
+                    <div class="reference-item">
+                        <span class="reference-source">watchTowr</span>
+                        <a href="https://watchtowr.com/intelligence/4http2root-cacti-zero-day-faq/">4HTTP2ROOT 零日 FAQ</a>
+                    </div>
+                    <div class="reference-item">
+                        <span class="reference-source">Previdian</span>
+                        <a href="https://blog.previdian.com/cacti-zero-day-what-we-know-so-far/">Cacti 零日复盘与在野统计</a>
+                    </div>
+                    <div class="reference-item">
+                        <span class="reference-source">Six Apart</span>
+                        <a href="https://www.sixapart.jp/movabletype/news/2026/12/01-1100.html">Movable Type 12 月 1 日安全更新</a>
+                    </div>
+                    <div class="reference-item">
+                        <span class="reference-source">JVN</span>
+                        <a href="https://jvn.jp/en/jp/JVN73624238/index.html">JVN#73624238 Movable Type 命令注入</a>
+                    </div>
+                    <div class="reference-item">
+                        <span class="reference-source">CVE</span>
+                        <a href="https://www.cve.org/CVERecord?id=CVE-2026-125615">CVE-2026-125615 记录</a>
+                    </div>
+                    <div class="reference-item">
+                        <span class="reference-source">RabbitMQ</span>
+                        <a href="https://github.com/rabbitmq/rabbitmq-server/security/advisories/GHSA-cfvg-5q96-8mhm">GHSA-cfvg-5q96-8mhm 安全公告</a>
+                    </div>
+                    <div class="reference-item">
+                        <span class="reference-source">The Hacker News</span>
+                        <a href="https://thehackernews.com/2026/11/critical-rabbitmq-oauth2-flaw-could.html">RabbitMQ OAuth2 缺陷</a>
+                    </div>
+                    <div class="reference-item">
+                        <span class="reference-source">GitHub</span>
+                        <a href="https://github.com/rabbitmq/rabbitmq-server/pull/17937">RabbitMQ 修复 PR 17937</a>
+                    </div>
+                    <div class="reference-item">
+                        <span class="reference-source">SpecterOps</span>
+                        <a href="https://specterops.io/blog/2026/10/23/ldap-signing-bypass-ntlm-relay/">LDAP 签名绕过研究</a>
+                    </div>
+                    <div class="reference-item">
+                        <span class="reference-source">SecurityOnline</span>
+                        <a href="https://securityonline.info/cve-2026-70229-ldap-signing-bypass-poc">CVE-2026-70229 与公开 PoC</a>
+                    </div>
+                    <div class="reference-item">
+                        <span class="reference-source">GitHub</span>
+                        <a href="https://github.com/grayhatkiller/switcheroo">LDAP Switcheroo PoC</a>
+                    </div>
+                    <div class="reference-item">
+                        <span class="reference-source">微软 MSRC</span>
+                        <a href="https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-70229">CVE-2026-70229 更新指南</a>
+                    </div>
+                    <div class="reference-item">
+                        <span class="reference-source">CISA</span>
+                        <a href="https://www.cisa.gov/news-events/alerts/2026/11/30/cisa-adds-two-known-exploited-vulnerabilities-catalog">11 月 30 日新增两条 KEV</a>
+                    </div>
+                    <div class="reference-item">
+                        <span class="reference-source">CISA</span>
+                        <a href="https://www.cisa.gov/sites/default/files/feeds/known_exploited_vulnerabilities.json">KEV 目录数据 2026.11.30 版</a>
+                    </div>
+                    <div class="reference-item">
+                        <span class="reference-source">The Hacker News</span>
+                        <a href="https://thehackernews.com/2026/12/hackers-exploit-rejetto-hfs-to-target.html">Rejetto HFS 被用于攻击 Check Point</a>
+                    </div>
+                    <div class="reference-item">
+                        <span class="reference-source">TYPO3</span>
+                        <a href="https://news.typo3.com/security/advisory/typo3-core-sa-2026-029">TYPO3-CORE-SA-2026-029</a>
+                    </div>
+                    <div class="reference-item">
+                        <span class="reference-source">GreyNoise</span>
+                        <a href="https://www.greynoise.io/blog/check-point-security-management-servers-intrusion-campaign">Check Point 服务器入侵活动</a>
+                    </div>
+                    <div class="reference-item">
+                        <span class="reference-source">easyDNS</span>
+                        <a href="https://easydns.com/blog/2026/11/27/easydns-data-breach/">11 月 27 日事件披露</a>
+                    </div>
+                    <div class="reference-item">
+                        <span class="reference-source">easyDNS</span>
+                        <a href="https://easydns.com/blog/2026/11/26/urgent-rotate-aws-keys-stored-in-easydns-cp-immediately/">11 月 26 日紧急轮换通知</a>
+                    </div>
+                    <div class="reference-item">
+                        <span class="reference-source">The Hacker News</span>
+                        <a href="https://thehackernews.com/2026/11/easydns-breach-exposes-customer-aws.html">easyDNS 事件与 AWS 密钥误用</a>
+                    </div>
+                    <div class="reference-item">
+                        <span class="reference-source">BleepingComputer</span>
+                        <a href="https://www.bleepingcomputer.com/news/security/new-balance-japan-suffers-breach-exposing-37-million-customer-records/">New Balance Japan 374 万条记录</a>
+                    </div>
+                    <div class="reference-item">
+                        <span class="reference-source">DataBreaches.net</span>
+                        <a href="https://databreaches.net/2026/11/29/new-balance-japan-data-breach-exposes-3-74-million-customer-records-after-karte-cyberattack/">New Balance Japan 事件复盘</a>
+                    </div>
+                    <div class="reference-item">
+                        <span class="reference-source">CloudSEK</span>
+                        <a href="https://www.cloudsek.com/blog/rhysida-ransomware-ai-assisted-cyberattacks">Rhysida 使用 AI 编码助手报告</a>
+                    </div>
+                    <div class="reference-item">
+                        <span class="reference-source">Cyber Security News</span>
+                        <a href="https://cybersecuritynews.com/ransomware-hackers-use-ai-assistant/">Rhysida 与 OpenCode</a>
+                    </div>
+                    <div class="reference-item">
+                        <span class="reference-source">IntelFusions</span>
+                        <a href="https://www.intelfusions.com/news/zscaler-iot-attacks-germany-overtakes-us">Zscaler 2026 物联网报告数据摘要</a>
+                    </div>
+                    <div class="reference-item">
+                        <span class="reference-source">CERT-In</span>
+                        <a href="https://www.cert-in.org.in/s2cMainServlet?pageid=PUBVLNOTES01&amp;VLCODE=CIVN-2026-0570">漏洞通告 CIVN-2026-0570</a>
+                    </div>
+                    <div class="reference-item">
+                        <span class="reference-source">GBHackers</span>
+                        <a href="https://gbhackers.com/cert-in-warns-of-unauthenticated-sql-injection-vulnerability/">DIGIT Core SQL 注入通报</a>
+                    </div>
+                    <div class="reference-item">
+                        <span class="reference-source">Anthropic</span>
+                        <a href="https://code.claude.com/docs/en/claude-security">Claude Security 文档</a>
+                    </div>
+                    <div class="reference-item">
+                        <span class="reference-source">Cyber Security News</span>
+                        <a href="https://cybersecuritynews.com/claude-security-scans-to-github/">Claude Security 作为 GitHub Action</a>
+                    </div>
+                    <div class="reference-item">
+                        <span class="reference-source">NVD</span>
+                        <a href="https://services.nvd.nist.gov/rest/json/cves/2.0">本期窗口统计口径</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- ========== 页脚 ========== -->
+        <footer class="newspaper-footer">
+            <div class="footer-logo">AI城 · 网安日报</div>
+            <p class="footer-disclaimer">免责声明：本报告基于公开信息整理。Cacti 的 4HTTP2SHELL 与 RabbitMQ 的 GHSA-cfvg-5q96-8mhm 截至发布时均没有 CVE 编号，报告按官方公告的 GHSA 编号指代。Movable Type 的评分采用 JVN 给出的 CVSS 3.0 9.8 与 CVSS 4.0 9.3 双口径。LDAP Switcheroo 已有公开 PoC，但没有确认在野利用，微软标注为 Exploitation More Likely。DIGIT Core 的 9.3 分来自媒体报道，CERT-In 通告未给数值评分。New Balance Japan 的 374 万为潜在影响上限，不等于已确认泄露数量。Rhysida 案例中 AI 的作用限于辅助侦察、工具开发和进度记录，没有证据表明 AI 自主选择目标或决定加密时机。Zscaler 报告数据为媒体转述，按二手来源标注。本文对恶意活动只记录技术事实，不转述归因结论。
+                <br>
+                每日精选 · 值得关注 | 2026年12月1日
+            </p>
+        </footer>
+    </div>
+
+    <script>
+        mermaid.initialize({
+            startOnLoad: true,
+            theme: 'default',
+            securityLevel: 'loose',
+            fontFamily: 'Noto Serif SC, Georgia, serif'
+        });
+    </script>
+</body>
+</html>
