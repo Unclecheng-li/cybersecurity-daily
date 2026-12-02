@@ -1,0 +1,853 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>网安日报速递 · 2026年12月1日（第230期）</title>
+    <script src="https://cdn.jsdelivr.net/npm/mermaid@10/dist/mermaid.min.js"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@400;600;700;900&family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400&display=swap');
+
+        :root {
+            --ink-black: #1a1a1a;
+            --ink-dark: #2d2d2d;
+            --paper-cream: #f5f0e8;
+            --paper-aged: #e8e0d0;
+            --accent-red: #c41e3a;
+            --accent-orange: #e85d04;
+            --accent-gold: #c9a227;
+            --border-dark: #3d3d3d;
+            --border-light: #b8b0a0;
+            --shadow-dark: rgba(0,0,0,0.3);
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            background: var(--ink-black);
+            font-family: 'Noto Serif SC', 'Georgia', serif;
+            color: var(--ink-black);
+            line-height: 1.8;
+            padding: 20px;
+        }
+
+        .newspaper {
+            max-width: 1200px;
+            margin: 0 auto;
+            background: var(--paper-cream);
+            box-shadow: 0 0 60px rgba(0,0,0,0.5), 0 0 120px rgba(0,0,0,0.3);
+            border: 3px solid var(--border-dark);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .newspaper::before {
+            content: '';
+            position: absolute;
+            top: 0; left: 0; right: 0; bottom: 0;
+            background:
+                radial-gradient(ellipse at 10% 10%, rgba(139,90,43,0.1) 0%, transparent 50%),
+                radial-gradient(ellipse at 90% 90%, rgba(139,90,43,0.15) 0%, transparent 50%),
+                radial-gradient(ellipse at 50% 50%, rgba(0,0,0,0.02) 0%, transparent 70%);
+            pointer-events: none;
+            z-index: 1;
+        }
+
+        /* ========== Masthead ========== */
+        .masthead {
+            background: var(--ink-black);
+            color: var(--paper-cream);
+            padding: 30px 40px 20px;
+            text-align: center;
+            border-bottom: 4px double var(--accent-gold);
+            position: relative;
+        }
+        .masthead::after {
+            content: '';
+            position: absolute;
+            bottom: -8px; left: 0; right: 0;
+            height: 2px;
+            background: var(--accent-red);
+        }
+        .newspaper-title {
+            font-family: 'Playfair Display', 'Noto Serif SC', serif;
+            font-size: 3.5em;
+            font-weight: 900;
+            letter-spacing: 8px;
+            text-transform: uppercase;
+            margin: 10px 0;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.5);
+            background: linear-gradient(180deg, #fff 0%, #d4c5a0 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        .newspaper-subtitle {
+            font-size: 1.2em;
+            letter-spacing: 12px;
+            color: var(--accent-gold);
+            margin-bottom: 10px;
+        }
+
+        /* ========== Edition Info ========== */
+        .edition-info {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 10px 40px;
+            background: var(--paper-aged);
+            border-bottom: 2px solid var(--border-light);
+            font-size: 0.85em;
+            color: var(--ink-dark);
+        }
+        .edition-date { font-weight: 700; color: var(--accent-red); }
+        .edition-number { font-style: italic; }
+
+        /* ========== Keywords Banner ========== */
+        .keywords-banner {
+            background: linear-gradient(90deg, var(--accent-red), var(--accent-orange));
+            color: white;
+            padding: 12px 40px;
+            font-size: 0.95em;
+            letter-spacing: 2px;
+        }
+        .keywords-banner strong { margin-right: 10px; }
+
+        /* ========== Content ========== */
+        .content-wrapper {
+            padding: 30px 40px;
+            position: relative;
+            z-index: 2;
+        }
+
+        /* ========== Headlines ========== */
+        .headline-section {
+            margin-bottom: 40px;
+            border-bottom: 3px solid var(--ink-black);
+            padding-bottom: 30px;
+        }
+        .main-headline {
+            font-family: 'Playfair Display', 'Noto Serif SC', serif;
+            font-size: 2.8em;
+            font-weight: 900;
+            line-height: 1.2;
+            margin-bottom: 15px;
+            color: var(--ink-black);
+            border-left: 6px solid var(--accent-red);
+            padding-left: 20px;
+        }
+        .sub-headline {
+            font-size: 1.4em;
+            color: var(--ink-dark);
+            font-style: italic;
+            margin-bottom: 20px;
+            padding-left: 26px;
+        }
+
+        /* ========== Article Grid ========== */
+        .articles-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 30px;
+            margin-bottom: 40px;
+        }
+        .article-card {
+            border: 1px solid var(--border-light);
+            padding: 25px;
+            background: rgba(255,255,255,0.5);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            position: relative;
+        }
+        .article-card:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 30px var(--shadow-dark);
+        }
+        .article-card.featured {
+            grid-column: span 2;
+            border: 2px solid var(--accent-red);
+            background: linear-gradient(135deg, rgba(196,30,58,0.05) 0%, rgba(255,255,255,0.8) 100%);
+        }
+        .article-number {
+            position: absolute;
+            top: -15px; left: 20px;
+            background: var(--ink-black);
+            color: var(--accent-gold);
+            width: 35px; height: 35px;
+            display: flex; align-items: center; justify-content: center;
+            font-weight: 900; font-size: 1.1em;
+            border-radius: 50%;
+        }
+
+        /* ========== Severity Badges ========== */
+        .severity-badge {
+            display: inline-block;
+            padding: 3px 12px;
+            font-size: 0.75em;
+            font-weight: 700;
+            letter-spacing: 1px;
+            margin-bottom: 10px;
+            text-transform: uppercase;
+        }
+        .severity-critical { background: var(--accent-red); color: white; }
+        .severity-high { background: var(--accent-orange); color: white; }
+        .severity-medium { background: var(--accent-gold); color: var(--ink-black); }
+
+        /* ========== Article Content ========== */
+        .article-title {
+            font-family: 'Playfair Display', 'Noto Serif SC', serif;
+            font-size: 1.5em;
+            font-weight: 700;
+            line-height: 1.3;
+            margin-bottom: 12px;
+            color: var(--ink-black);
+        }
+        .article-meta {
+            font-size: 0.85em;
+            color: var(--ink-dark);
+            margin-bottom: 15px;
+            padding-bottom: 10px;
+            border-bottom: 1px solid var(--border-light);
+        }
+        .cvss-score {
+            display: inline-block;
+            background: var(--ink-black);
+            color: var(--accent-red);
+            padding: 2px 10px;
+            font-weight: 700;
+            font-size: 0.9em;
+            margin-left: 10px;
+        }
+        .article-body {
+            font-size: 0.95em;
+            line-height: 1.9;
+            color: var(--ink-dark);
+        }
+        .article-body p { margin-bottom: 12px; text-indent: 2em; }
+        .article-body ul, .article-body ol { margin: 10px 0; padding-left: 2em; }
+        .article-body li { margin-bottom: 5px; }
+
+        /* ========== Section Headers ========== */
+        .section-header {
+            font-family: 'Playfair Display', 'Noto Serif SC', serif;
+            font-size: 1.8em;
+            font-weight: 700;
+            color: var(--ink-black);
+            border-bottom: 3px solid var(--ink-black);
+            padding-bottom: 10px;
+            margin: 40px 0 25px;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+        .section-header::before {
+            content: '\00A7';
+            color: var(--accent-red);
+            font-size: 1.2em;
+        }
+
+        /* ========== Quick News ========== */
+        .quick-news {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 20px;
+            margin-bottom: 40px;
+        }
+        .quick-item {
+            padding: 20px;
+            border-left: 4px solid var(--accent-orange);
+            background: rgba(232,93,4,0.05);
+        }
+        .quick-item h4 { font-size: 1.1em; margin-bottom: 8px; color: var(--ink-black); }
+        .quick-item p { font-size: 0.9em; color: var(--ink-dark); }
+
+        /* ========== Charts ========== */
+        .charts-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 30px;
+            margin-bottom: 40px;
+        }
+        .chart-container {
+            border: 1px solid var(--border-light);
+            padding: 20px;
+            background: white;
+            text-align: center;
+        }
+        .chart-title {
+            font-weight: 700;
+            margin-bottom: 15px;
+            font-size: 1.1em;
+            color: var(--ink-black);
+        }
+        .mermaid { display: flex; justify-content: center; }
+
+        /* ========== Attack Flow ========== */
+        .attack-flow {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin: 20px 0;
+            padding: 20px;
+            background: rgba(0,0,0,0.03);
+            border-radius: 4px;
+        }
+        .flow-step {
+            background: var(--ink-black);
+            color: var(--paper-cream);
+            padding: 8px 16px;
+            font-size: 0.85em;
+            position: relative;
+        }
+        .flow-step::after {
+            content: '\2192';
+            position: absolute;
+            right: -20px; top: 50%;
+            transform: translateY(-50%);
+            color: var(--accent-red);
+            font-weight: 700;
+        }
+        .flow-step:last-child::after { display: none; }
+        .flow-step.critical { background: var(--accent-red); }
+
+        /* ========== Tables ========== */
+        .affected-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 15px 0;
+        }
+        .affected-table th {
+            background: var(--ink-black);
+            color: var(--paper-cream);
+            padding: 10px;
+            text-align: left;
+        }
+        .affected-table td {
+            padding: 10px;
+            border-bottom: 1px solid var(--border-light);
+        }
+        .affected-table tr:hover { background: rgba(232,93,4,0.05); }
+        .risk-high { color: var(--accent-red); font-weight: 700; }
+        .risk-medium { color: var(--accent-orange); font-weight: 700; }
+
+        /* ========== References ========== */
+        .references-section {
+            background: var(--paper-aged);
+            padding: 30px;
+            margin-top: 40px;
+            border-top: 4px double var(--ink-black);
+        }
+        .references-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 15px;
+        }
+        .reference-item {
+            font-size: 0.8em;
+            padding: 10px;
+            background: white;
+            border: 1px solid var(--border-light);
+        }
+        .reference-item a {
+            color: var(--accent-red);
+            text-decoration: none;
+            word-break: break-all;
+        }
+        .reference-item a:hover { text-decoration: underline; }
+        .reference-source {
+            font-weight: 700;
+            color: var(--ink-dark);
+            display: block;
+            margin-bottom: 5px;
+        }
+
+        /* ========== Footer ========== */
+        .newspaper-footer {
+            background: var(--ink-black);
+            color: var(--paper-cream);
+            padding: 30px 40px;
+            text-align: center;
+            border-top: 4px double var(--accent-gold);
+        }
+        .footer-logo {
+            font-family: 'Playfair Display', 'Noto Serif SC', serif;
+            font-size: 1.5em;
+            font-weight: 700;
+            margin-bottom: 10px;
+        }
+        .footer-disclaimer {
+            font-size: 0.85em;
+            color: rgba(245,240,232,0.7);
+            max-width: 800px;
+            margin: 0 auto;
+            line-height: 1.6;
+        }
+
+        /* ========== Responsive ========== */
+        @media (max-width: 1024px) {
+            .articles-grid { grid-template-columns: repeat(2, 1fr); }
+            .article-card.featured { grid-column: span 2; }
+        }
+        @media (max-width: 768px) {
+            body { padding: 10px; }
+            .newspaper-title { font-size: 2em; letter-spacing: 4px; }
+            .main-headline { font-size: 1.8em; }
+            .articles-grid { grid-template-columns: 1fr; }
+            .article-card.featured { grid-column: span 1; }
+            .quick-news { grid-template-columns: 1fr; }
+            .charts-grid { grid-template-columns: 1fr; }
+            .references-grid { grid-template-columns: 1fr; }
+            .edition-info { flex-direction: column; gap: 10px; }
+            .content-wrapper { padding: 20px; }
+            .masthead { padding: 20px; }
+        }
+        @media print {
+            body { background: white; padding: 0; }
+            .newspaper { box-shadow: none; border: none; }
+            .article-card:hover { transform: none; box-shadow: none; }
+        }
+    </style>
+
+<body>
+    <div class="newspaper">
+        <header class="masthead">
+            <div class="newspaper-subtitle">AI城 · 网络安全</div>
+            <h1 class="newspaper-title">网安日报速递</h1>
+            <div class="newspaper-subtitle">CYBERSECURITY DAILY EXPRESS</div>
+        </header>
+
+        <div class="edition-info">
+            <span class="edition-date">2026年12月2日 星期三</span>
+            <span class="edition-number">第 231 期 | 总第 231 期</span>
+            <span>每日精选 · 值得关注</span>
+        </div>
+
+        <div class="keywords-banner">
+            <strong>今日关键词：</strong>批准过的域名代理从来不复查 · 管理员权限之上保护照样能拆 · 补丁合进主线固件还没签出来 · 插上恶意U盘内核就自己动手 · 默认口令还配着一个暴露端口 · 选完目标三小时拿到云权限
+        </div>
+
+        <div class="content-wrapper">
+
+            <div class="headline-section">
+                <h2 class="main-headline">写在纸上的边界，最后都没有真正执行</h2>
+                <p class="sub-headline">批准过的域名请求时没人读 · 管理员之上保护照样能拆 · 代码合进主线固件还没签出来 · 插上 U 盘内核就自己动手</p>
+            </div>
+
+            <div class="articles-grid">
+
+                <article class="article-card featured">
+                    <span class="article-number">1</span>
+                    <span class="severity-badge severity-critical">严重</span>
+                    <h3 class="article-title">Docker Sandboxes：你批准的域名，代理从来没读过</h3>
+                    <div class="article-meta">
+                        <span>CVE-2026-136998 · CVSS 3.1 8.2 研究者自评 · 4.0 5.6 厂商口径</span>
+                        <span class="cvss-score">12月1日进 NVD</span>
+                    </div>
+                    <div class="article-body">
+                        <p>Docker Sandboxes 的承诺是原始密钥不进沙箱：密钥留在宿主机，agent 只发送占位请求头，宿主机上的代理在出网时替换真实密钥。哪几个目的地能拿到真实密钥，由 agent kit 决定。0.43.0 引入同意流程后，开发者批准时写入服务和允许的域名。</p>
+                        <p>Endor Labs 的 Peyton Kennedy 发现，请求时代码只确认服务有没有批准记录，不读那份域名清单。他用假 Anthropic 密钥走通了替换：v1 kit 只声明 api.anthropic.com，批准之后在同一引用上换成 v2，只把注入域名改成测试服务器。下一次 sbx create 不再弹窗，假密钥明文到达。批准记录连沙箱删除都留着，策略日志只写连接已允许。</p>
+                        <table class="affected-table">
+                            <tr><th>节点</th><th>声明的内容</th><th>实际发生的事</th></tr>
+                            <tr><td>v1 kit</td><td>注入域名为 api.anthropic.com</td><td>开发者看到准确提示并批准</td></tr>
+                            <tr><td>v2 kit</td><td>同一引用，改注入域名</td><td class="risk-high">不弹窗，不复核</td></tr>
+                            <tr><td>代理</td><td>注入真实密钥</td><td class="risk-high">密钥发往攻击者主机</td></tr>
+                            <tr><td>策略日志</td><td>记录连接状态</td><td class="risk-high">不记录密钥注入</td></tr>
+                        </table>
+                        <p>受影响区间是 0.43.0 到 0.55.0 之前，十三项内置集成共用这条注入路径。研究者只实测了 Anthropic，其余按代码路径推定。9 月 21 日报告，11 月 30 日发布的 0.55.0 修复，现在强制校验已批准的目标地址，没有目标的绑定按缺失处理。没有在野利用报告。</p>
+                        <p><strong>值得关注的原因：</strong>批准一次就永久放行，是 AI 编码工具里普遍的信任模型问题。密钥默认全局存储，被重定向的是这台机器上所有沙箱共用的那把。除了升级，还要清掉第三方 kit 的历史绑定，把 kit 钉到固定提交，并轮换曾暴露给第三方的密钥。</p>
+                    </div>
+                    <div class="attack-flow">
+                        <span class="flow-step">批准 v1 kit</span>
+                        <span class="flow-step">写入域名绑定</span>
+                        <span class="flow-step">同引用更新 v2</span>
+                        <span class="flow-step critical">代理不查域名</span>
+                        <span class="flow-step critical">真实密钥外发</span>
+                    </div>
+                </article>
+
+                <article class="article-card">
+                    <span class="article-number">2</span>
+                    <span class="severity-badge severity-high">高</span>
+                    <h3 class="article-title">PPLhost：拿到管理员之后，保护进程也能被改写</h3>
+                    <div class="article-meta">
+                        <span>Unit 42 · 完整 PoC · 无 CVE 编号</span>
+                        <span class="cvss-score">12月1日发布</span>
+                    </div>
+                    <div class="article-body">
+                        <p>PPL 的设计目标是即使管理员账号失守，也不让攻击者碰 LSASS 和 EDR 代理。Unit 42 的 PPLhost 前提正是管理员权限，微软因此说这没有跨越 security servicing boundary，不作为漏洞处理。</p>
+                        <p>第一条技术叫 BYOVSDLL：把服务注册表的 ServiceDll 指向旧版 tapisrv.dll，用公开的 CVE-2024-26230 释放后重用拿代码执行；把 LaunchProtected 设为 2 让服务以 PPL 启动，把 ObjectName 改成 SYSTEM，RequiredPrivileges 加上 SeDebugPrivilege。旧 DLL 没内嵌签名，研究者从旧系统复制有效目录文件。进到 PPL 进程的是 shellcode，能转储 LSASS 并终止受保护 EDR。</p>
+                        <p>第二条叫 Custom Service Routine：通过 StartServiceW 注册自定义 ServiceMain，用带内嵌签名的旧版 svchost 绕开 PPL 限制，找到 werui.dll 的 WerUIReportSilentProcessExit 作为内存转储原语。效果和第一条一样，是凭据窃取，但不需要降级服务 DLL。</p>
+                        <p><strong>值得关注的原因：</strong>管理员权限已经被当成安全终点。Credential Guard 把 NTLM 哈希和 Kerberos TGT 放进 VTL 1 的 LSAISO，读 LSASS 拿不到凭据。检测侧盯三处：ServiceDll 被改、可疑路径启动 svchost、对敏感进程创建句柄。</p>
+                    </div>
+                    <div class="attack-flow">
+                        <span class="flow-step">管理员权限</span>
+                        <span class="flow-step">降级服务 DLL</span>
+                        <span class="flow-step critical">PPL 进程内执行</span>
+                        <span class="flow-step critical">LSASS 转储</span>
+                        <span class="flow-step critical">终止 EDR</span>
+                    </div>
+                </article>
+
+                <article class="article-card">
+                    <span class="article-number">3</span>
+                    <span class="severity-badge severity-critical">严重</span>
+                    <h3 class="article-title">CVE-2026-97631：补丁合进 EDK II 五周了，固件还没到机器上</h3>
+                    <div class="article-meta">
+                        <span>CVE-2026-97631 · CVSS 4.0 9.5 · 预引导 RCE</span>
+                        <span class="cvss-score">两家 AI 独立发现</span>
+                    </div>
+                    <div class="article-body">
+                        <p>EDK II 的 PXE 驱动给 ICMP 错误消息留了 504 字节固定字段 Mode.IcmpError，IPv4 和 IPv6 两个处理函数都没在入口限制长度，复制时目标指针按累计长度而不是分片长度前移。机器在网络引导窗口内收到一条超长 ICMP 错误消息，就能在操作系统加载之前执行代码，Secure Boot 还没验任何系统组件。</p>
+                        <p>Google 固件安全团队 5 月用基于 Gemini 的审查流水线发现该问题，做的 PoC 先修补被破坏的内存，再改掉固件签名校验，在 Secure Boot 开启状态下引导了未签名系统镜像。Anthropic 说一个未发布的内部研究模型 9 月初只凭代码找到同一个洞，还产出修复、单元测试、回移补丁和检测规则。NetworkPkg 从 2023 年中起没有维护者。</p>
+                        <table class="affected-table">
+                            <tr><th>厂商或项目</th><th>当前状态</th><th>备注</th></tr>
+                            <tr><td>EDK II</td><td>10月15日合并，上周进 stable</td><td>GHSA 仍写未修</td></tr>
+                            <tr><td>HPE</td><td>11月11日至13日 BIOS</td><td>ProLiant Gen10 到 Gen12 等</td></tr>
+                            <tr><td>Supermicro</td><td>按型号列出固件</td><td class="risk-high">部分老主板按需提供</td></tr>
+                            <tr><td>Debian 与 Ubuntu</td><td>稳定版仍带漏洞包，Ubuntu 待评估</td><td class="risk-high">装包不等于刷 BIOS</td></tr>
+                        </table>
+                        <p>原计划 1 月的协调披露被 9 月 28 日一个公开 PR 提前捅破。Anthropic 按过往 UEFI 披露估算，关键固件修复要 6 到 12 个月甚至更久才能装到设备上。</p>
+                        <p><strong>值得关注的原因：</strong>源码修好不等于机器修好。现在关掉不需要的 PXE，隔离装机网段，过滤发往装机网段的超大 ICMP 错误消息。不要全禁 ICMP，PMTU 发现会坏。</p>
+                    </div>
+                    <div class="attack-flow">
+                        <span class="flow-step">PXE 引导窗口</span>
+                        <span class="flow-step">超长 ICMP 错误</span>
+                        <span class="flow-step critical">504 字节字段溢出</span>
+                        <span class="flow-step critical">DXE 阶段执行</span>
+                        <span class="flow-step critical">绕过 Secure Boot</span>
+                    </div>
+                </article>
+
+                <article class="article-card">
+                    <span class="article-number">4</span>
+                    <span class="severity-badge severity-critical">严重</span>
+                    <h3 class="article-title">usb2shell：不用登录不用挂载，插上就进内核</h3>
+                    <div class="article-meta">
+                        <span>CVE-2026-98232 · CVSS 3.1 8.4 · CWE-787</span>
+                        <span class="cvss-score">11月30日公开 PoC</span>
+                    </div>
+                    <div class="article-body">
+                        <p>Drivesec 的 Z3r0n37 和 Alberto247 公开了 usb2shell。洞在 Linux SCSI 核心的 scsi_cdl_enable()，随 6.5 引入的命令时长限制功能进入内核。设备扫描时内核读取 USB 设备上报的长度，没有校验就做减法，长度字段下溢，造成最多 64 字节内核栈泄露和一个字节越界写。</p>
+                        <p>触发点在内核自动探测阶段。不用登录，不用打开文件，不用挂载，关掉自动挂载也拦不住。研究者用 Cynthion USB 设备对原版 Debian 6.12.22+bpo-amd64 内核演示，KASLR 开启：先泄露破地址随机化，再把一字节写变成可控执行，拔设备时以 root 执行命令。前两次失败但机器没崩，第三次成功。Android 构建里编译器边界检查挡住了越界写。</p>
+                        <table class="affected-table">
+                            <tr><th>分支</th><th>首个修复版</th><th>条件</th></tr>
+                            <tr><td>6.6.y</td><td>6.6.158</td><td class="risk-high">6.5 及以后未修内核</td></tr>
+                            <tr><td>6.12.y</td><td>6.12.112</td><td>加载 usb-storage 或 uas</td></tr>
+                            <tr><td>6.18.y</td><td>6.18.54</td><td class="risk-high">攻击者可接触 USB 口</td></tr>
+                            <tr><td>主线</td><td>7.2.8 与 7.3</td><td>上游补丁 9月9日提交</td></tr>
+                        </table>
+                        <p>有漏洞的代码随 6.5 进入内核，但变成插上就触发是 2024 年 6 月的提交 52912ca87e2b，该提交本意是默认关闭 CDL，却把函数加进自动扫描路径。没有确认在野利用。</p>
+                        <p><strong>值得关注的原因：</strong>受影响的是端口露在公共空间的 Linux 设备，自助终端、支付终端、充电桩、工业面板。厂商可能回移补丁。暂时不能升级就禁用 usb-storage 和 uas，仍要用 USB 就上 USBGuard 默认拒绝策略。</p>
+                    </div>
+                    <div class="attack-flow">
+                        <span class="flow-step">恶意 USB 接入</span>
+                        <span class="flow-step">内核自动枚举</span>
+                        <span class="flow-step critical">长度下溢</span>
+                        <span class="flow-step critical">栈泄露加越界写</span>
+                        <span class="flow-step critical">root 执行</span>
+                    </div>
+                </article>
+
+                <article class="article-card">
+                    <span class="article-number">5</span>
+                    <span class="severity-badge severity-critical">严重</span>
+                    <h3 class="article-title">CISA 医疗通报：默认口令配暴露端口，等于脚本执行开放出去</h3>
+                    <div class="article-meta">
+                        <span>CVE-2026-128050 · CVSS 3.1 9.8 / 4.0 9.3</span>
+                        <span class="cvss-score">ICSMA-26-335-01</span>
+                    </div>
+                    <div class="article-body">
+                        <p>CISA 12 月 1 日发布 ICSMA-26-335-01。三条条件同时成立：新装的 Mirth Connect、Open Integration Engine 或 BridgeLink 没改默认管理员口令；API 端口暴露在网络上；Mirth Connect 的 RBAC 扩展没装或没配。攻击者用默认口令登录，创建 channel 就能在机器上执行任意脚本。</p>
+                        <table class="affected-table">
+                            <tr><th>CVE</th><th>问题</th><th>修复</th></tr>
+                            <tr><td>128050</td><td class="risk-high">默认管理员口令，9.8</td><td>4.7.0 与 26.3.1 与 4.6.1</td></tr>
+                            <tr><td>128061</td><td>keystore 留默认值，仅官方 Docker 镜像</td><td>升级并显式设置</td></tr>
+                            <tr><td>128062</td><td>密码无长度与字符类型要求</td><td>mirth.properties 配置</td></tr>
+                        </table>
+                        <p>4.7.0 起服务器范围默认关闭 channel 脚本，管理员必须手动配置变量才能开。CISA 说目前没有收到针对这三条的公开利用报告。同日的 ICSMA-26-335-02 涉及 OFFIS DCMTK 3.5.4 至 3.7.0，CWE-187 部分字符串比较，CVSS 3.1 5.9，修复已进最新提交。</p>
+                        <p><strong>值得关注的原因：</strong>三条 CVE 里只有一条高分，但组合起来是完整的未认证脚本执行路径。医疗集成引擎通常夹在业务网和临床系统之间，改口令、收端口、升级三件事缺一不可。</p>
+                    </div>
+                    <div class="attack-flow">
+                        <span class="flow-step">默认口令</span>
+                        <span class="flow-step">API 端口暴露</span>
+                        <span class="flow-step">RBAC 缺失</span>
+                        <span class="flow-step critical">创建 channel</span>
+                        <span class="flow-step critical">任意脚本执行</span>
+                    </div>
+                </article>
+
+                <article class="article-card">
+                    <span class="article-number">6</span>
+                    <span class="severity-badge severity-high">高</span>
+                    <h3 class="article-title">加拿大政府：从选目标到云提权，不到三小时</h3>
+                    <div class="article-meta">
+                        <span>加拿大财政部秘书处 · 11月30日声明</span>
+                        <span class="cvss-score">部分数据被窃</span>
+                    </div>
+                    <div class="article-body">
+                        <p>加拿大财政部秘书处说，过去数周检测到政府网络里的未授权活动，看起来是威胁行为者使用 AI 工具的结果。为打补丁，政府可能临时下线部分面向公众的网页和服务。</p>
+                        <p>已确认的受害系统是全球事务部的新出口管制在线系统 NEXCOL，11 月 25 日发现入侵后下线做安全测试，11 月 28 日恢复，部门正在联系受影响用户。12 月 1 日加拿大总理对记者说，攻击导致部分政府数据被窃。国防部长称包括军事招募站在内的多个网站被临时下线。</p>
+                        <p>加拿大网络安全中心点名 ARTEX、CyberStrikeAI、PentAGI 三款自动化渗透测试框架，在其中部分活动中，从选定目标到拿到 IaaS、PaaS、SaaS 特权访问不到三小时。该中心同时强调，攻击还没有完全自主，人仍在选目标、定方向、监督行动；被扫描不等于已失陷；这些工具与加拿大政府遭攻击之间没有公开的直接关联。</p>
+                        <p><strong>值得关注的原因：</strong>这条新闻的价值不是工具本身，而是响应窗口从天缩到小时。官方建议很实在：持续扫描互联网暴露面，按几小时内就可能被打来排补丁，而不是按周。</p>
+                    </div>
+                    <div class="attack-flow">
+                        <span class="flow-step">AI 批量侦察</span>
+                        <span class="flow-step">分钟级找洞</span>
+                        <span class="flow-step">自动化利用</span>
+                        <span class="flow-step critical">云特权访问</span>
+                        <span class="flow-step critical">三小时窗口</span>
+                    </div>
+                </article>
+
+            </div>
+
+            <h3 class="section-header">数据与口径</h3>
+            <p>统计窗口为 2026 年 12 月 1 日 00:00 到 12 月 2 日 12:00 UTC。NVD 新收 674 条 CVE，521 条带 CVSS 3.x 评分，其中 33 条达到 9.0 以上，含 3 条 10.0；162 条落在 7.0 至 8.9；326 条低于 7.0；153 条没有可用的 CVSS 3.x 评分。CISA KEV 目录版本 2026.11.30，共 1,810 条，12 月 1 日和 2 日未见新条目。NVD 的 cvssV3Severity 过滤只返回 2 条 critical 与 30 条 high，和这里的口径不同，因为部分条目只给了 CVSS 4.0 分数。</p>
+
+            <h3 class="section-header">速览区</h3>
+            <div class="quick-grid">
+                <div class="quick-item">
+                    <h4>ROS 2 导航框架 CVE-2026-26011</h4>
+                    <p>极端协方差经 /initialpose 进入 pf_init，Release 构建里唯一的 assert 被编译掉，单条消息就能负索引写。CVSS 3.1 记 9.8，4.0 记 9.3。GHSA 写 Patched versions 为 None，NVD 引用了提交 d09ea824。前提是同一 DDS 域且默认没有 SROS2 认证。</p>
+                </div>
+                <div class="quick-item">
+                    <h4>Red Hat OpenShift CVE-2026-140094</h4>
+                    <p>9.9 分。TemplateInstance 没校验请求里声明的组，普通 self-provisioner 用户塞进 system:cluster-admins，controller-manager 照单全收，可拿到整个集群管理权限。11 月 30 日公开，12 月 1 日进 NVD。</p>
+                </div>
+                <div class="quick-item">
+                    <h4>Zyxel GS1200v3 系列交换机</h4>
+                    <p>12 月 1 日公告。登录 CGI 缓冲区溢出可让局域网未认证攻击者覆盖返回地址并打开调试功能，CVSS 3.1 8.8。涉及 GS1200-5v3、8v3、5HPv3、8HPv3、10v3。</p>
+                </div>
+                <div class="quick-item">
+                    <h4>JERA 披露数据泄露</h4>
+                    <p>11 月 28 日检测到未授权访问，29 日公告，第三方拿走 428 个项目。公司说发电设施和供电没受影响，正在查泄露内容和范围。后续要防钓鱼和供应商冒充。</p>
+                </div>
+                <div class="quick-item">
+                    <h4>Hugging Face 上的 GGUF 模型投毒</h4>
+                    <p>Malspark 11 月 26 日扫描 327 万个公开仓库，发现五个恶意模型，27 日累计下载 2,428 次。两个仓库把 Windows 程序藏在最后一个张量之后，聊天模板让回复开头输出 PowerShell 命令。下载数不等于感染数。</p>
+                </div>
+                <div class="quick-item">
+                    <h4>KEV 与勒索声明</h4>
+                    <p>KEV 维持 1,810 条。Rejetto HFS 的 CVE-2026-61500 联邦期限 12 月 3 日，TYPO3 的 CVE-2026-125160 是 12 月 14 日。12 月 2 日勒索站点新增多条声明，包括声称拿到 Autodesk 营销数据和在用 API 密钥，全部未见厂商确认，按未核实处理。</p>
+                </div>
+            </div>
+
+            <h3 class="section-header">风险分析</h3>
+            <div class="charts-grid">
+                <div class="chart-container">
+                    <div class="chart-title">事件严重性 × 现实可利用度象限</div>
+                    <div class="mermaid">
+quadrantChart
+    title 今日重点：严重性 × 现实可利用度
+    x-axis "需要前提或仅研究演示" --> "已在野或已公开 PoC"
+    y-axis "影响有限" --> "影响严重"
+    quadrant-1 "立即处置"
+    quadrant-2 "重点加固"
+    quadrant-3 "持续观察"
+    quadrant-4 "常规跟进"
+    "Docker 沙箱凭据代理": [0.72, 0.90]
+    "PPLhost 绕过": [0.58, 0.93]
+    "EDK II PXE 引导": [0.68, 0.99]
+    "usb2shell 恶意 U 盘": [0.86, 0.96]
+    "Mirth Connect 默认口令": [0.92, 0.94]
+    "加拿大政府入侵": [0.95, 0.87]
+    "ROS2 Nav2 单包打崩": [0.88, 0.91]
+    "OpenShift 组伪造": [0.45, 0.95]
+    "GGUF 模型投毒": [0.74, 0.70]
+    "Rejetto HFS 期限": [0.99, 0.89]
+                    </div>
+                </div>
+                <div class="chart-container">
+                    <div class="chart-title">NVD 窗口 674 条的构成</div>
+                    <div class="mermaid">
+pie title NVD 12-01 至 12-02 窗口 674 条的构成
+    "9.0 以上 33 条" : 33
+    "7.0 至 8.9 共 162 条" : 162
+    "低于 7.0 或未评分 479 条" : 479
+                    </div>
+                </div>
+            </div>
+
+            <h3 class="section-header">事件时间线</h3>
+            <div class="timeline-section">
+                <div class="mermaid">
+timeline
+    title 2026年9月15日至12月2日
+    9月15日 : Docker Sandboxes 0.43.0 引入同意流程
+    9月21日 : Endor Labs 向 Docker 报告凭据绑定问题
+    10月15日 : EDK II 合并 PXE 漏洞修复
+    10月22日 : TianoCore 发布 GHSA-99cj-7hg9-mp4m
+    11月25日 : 加拿大 NEXCOL 系统发现入侵
+    11月26日 : Malspark 扫描发现五个恶意 GGUF 模型
+    11月28日 : NEXCOL 恢复服务，Docker 0.55.0 发布
+    11月30日 : Drivesec 公开 usb2shell，CISA 发布两条医疗通报
+    12月1日 : Docker 漏洞进 NVD，Unit 42 公开 PPLhost
+    12月2日 : INCIBE 收录 ROS2 Nav2 漏洞，HFS 修复期限次日到期
+                </div>
+            </div>
+
+            <h3 class="section-header">相关出处</h3>
+            <div class="references-section">
+                <div class="references-grid">
+                    <div class="reference-item">
+                        <span class="reference-source">NVD</span>
+                        <a href="https://nvd.nist.gov/vuln/detail/CVE-2026-136998">CVE-2026-136998 记录</a>
+                    </div>
+                    <div class="reference-item">
+                        <span class="reference-source">Docker</span>
+                        <a href="https://github.com/docker/sbx-releases/releases/tag/v0.55.0">sbx-releases v0.55.0 发布说明</a>
+                    </div>
+                    <div class="reference-item">
+                        <span class="reference-source">Docker</span>
+                        <a href="https://docs.docker.com/ai/sandboxes/configuration/credentials/">凭据配置文档</a>
+                    </div>
+                    <div class="reference-item">
+                        <span class="reference-source">The Hacker News</span>
+                        <a href="https://thehackernews.com/2026/12/docker-sandboxes-flaw-lets-malicious-ai.html">Docker Sandboxes 密钥泄露报道</a>
+                    </div>
+                    <div class="reference-item">
+                        <span class="reference-source">Endor Labs</span>
+                        <a href="https://www.endorlabs.com/learn/cve-2026-136998-docker-sandboxes">CVE-2026-136998 技术分析</a>
+                    </div>
+                    <div class="reference-item">
+                        <span class="reference-source">Unit 42</span>
+                        <a href="https://unit42.paloaltonetworks.com/bypassing-windows-ppl-pplhost/">PPLhost 研究</a>
+                    </div>
+                    <div class="reference-item">
+                        <span class="reference-source">TianoCore</span>
+                        <a href="https://github.com/tianocore/edk2/security/advisories/GHSA-99cj-7hg9-mp4m">GHSA-99cj-7hg9-mp4m</a>
+                    </div>
+                    <div class="reference-item">
+                        <span class="reference-source">TianoCore</span>
+                        <a href="https://github.com/tianocore/edk2/pull/13302">修复 PR 13302</a>
+                    </div>
+                    <div class="reference-item">
+                        <span class="reference-source">Google Cloud Community</span>
+                        <a href="https://security.googlecloudcommunity.com/community-blog-42/pxecute-cve-2026-97631-eighteen-years-in-plain-sight-and-the-new-reality-of-firmware-embargoes-8595">PXECUTE 技术分析</a>
+                    </div>
+                    <div class="reference-item">
+                        <span class="reference-source">Anthropic</span>
+                        <a href="https://www.anthropic.com/research/server-firmware-vulnerability">服务器固件漏洞研究</a>
+                    </div>
+                    <div class="reference-item">
+                        <span class="reference-source">The Hacker News</span>
+                        <a href="https://thehackernews.com/2026/12/google-and-anthropic-ai-found-18-year.html">两家 AI 各自发现 UEFI 漏洞</a>
+                    </div>
+                    <div class="reference-item">
+                        <span class="reference-source">HPE</span>
+                        <a href="https://support.hpe.com/hpesc/public/docDisplay?docId=hpesbhf05190en_us">固件安全公告 HPESBHF05190</a>
+                    </div>
+                    <div class="reference-item">
+                        <span class="reference-source">Supermicro</span>
+                        <a href="https://www.supermicro.com/en/support/security_BIOS_Oct_2026">BIOS 安全公告</a>
+                    </div>
+                    <div class="reference-item">
+                        <span class="reference-source">Red Hat</span>
+                        <a href="https://access.redhat.com/security/cve/cve-2026-97631">CVE-2026-97631</a>
+                    </div>
+                    <div class="reference-item">
+                        <span class="reference-source">Debian</span>
+                        <a href="https://security-tracker.debian.org/tracker/CVE-2026-97631">CVE-2026-97631 安全跟踪</a>
+                    </div>
+                    <div class="reference-item">
+                        <span class="reference-source">FreeBuf</span>
+                        <a href="https://www.freebuf.com/articles/system/515459.html">usb2shell 漏洞披露整理</a>
+                    </div>
+                    <div class="reference-item">
+                        <span class="reference-source">SecurityOnline</span>
+                        <a href="https://securityonline.info/cve-2026-98232-usb2shell-linux-vulnerability/">CVE-2026-98232 PoC 与修复版本</a>
+                    </div>
+                    <div class="reference-item">
+                        <span class="reference-source">CISA</span>
+                        <a href="https://www.cisa.gov/news-events/ics-medical-advisories/icsma-26-335-01">ICSMA-26-335-01</a>
+                    </div>
+                    <div class="reference-item">
+                        <span class="reference-source">CISA</span>
+                        <a href="https://www.cisa.gov/news-events/ics-medical-advisories/icsma-26-335-02">ICSMA-26-335-02</a>
+                    </div>
+                    <div class="reference-item">
+                        <span class="reference-source">加拿大财政部秘书处</span>
+                        <a href="https://www.canada.ca/en/treasury-board-secretariat/news/2026/11/statement-from-the-office-of-the-chief-information-officer-of-the-government-of-canada-on-cyber-threat-activity.html">11 月 30 日声明</a>
+                    </div>
+                    <div class="reference-item">
+                        <span class="reference-source">加拿大网络安全中心</span>
+                        <a href="https://www.cyber.gc.ca/en/news-events/cyber-threat-actors-increasingly-use-automated-ai-enabled-tools-cyber-attacks">AI 攻击工具通报</a>
+                    </div>
+                    <div class="reference-item">
+                        <span class="reference-source">Dark Reading</span>
+                        <a href="https://www.darkreading.com/cyber-risk/canada-ai-threats-government-networks">加拿大政府网络攻击报道</a>
+                    </div>
+                    <div class="reference-item">
+                        <span class="reference-source">美联社</span>
+                        <a href="https://apnews.com/article/canada-cyberattack-carney-artificial-intelligence-ai-data-compromised-4cc18333bebf1a7a27f72a5de243c35c">加拿大总理关于数据被窃的表态</a>
+                    </div>
+                    <div class="reference-item">
+                        <span class="reference-source">GitHub</span>
+                        <a href="https://github.com/ros-navigation/navigation2/security/advisories/GHSA-mgj5-g2p6-gc5x">Nav2 安全公告 GHSA-mgj5-g2p6-gc5x</a>
+                    </div>
+                    <div class="reference-item">
+                        <span class="reference-source">NVD</span>
+                        <a href="https://nvd.nist.gov/vuln/detail/CVE-2026-26011">CVE-2026-26011 记录</a>
+                    </div>
+                    <div class="reference-item">
+                        <span class="reference-source">INCIBE</span>
+                        <a href="https://www.incibe.es/en/incibe-cert/early-warning/vulnerabilities/cve-2026-26011">CVE-2026-26011 通告</a>
+                    </div>
+                    <div class="reference-item">
+                        <span class="reference-source">Red Hat</span>
+                        <a href="https://access.redhat.com/security/cve/CVE-2026-140094">CVE-2026-140094</a>
+                    </div>
+                    <div class="reference-item">
+                        <span class="reference-source">Zyxel</span>
+                        <a href="https://www.zyxel.com/global/en/support/security-advisories/zyxel-security-advisory-for-multiple-vulnerabilities-in-gs1200v3-series-switches-12-01-2026">GS1200v3 系列安全公告</a>
+                    </div>
+                    <div class="reference-item">
+                        <span class="reference-source">Infosecurity Magazine</span>
+                        <a href="https://www.infosecurity-magazine.com/news/japanese-power-generation-giant/">JERA 数据泄露报道</a>
+                    </div>
+                    <div class="reference-item">
+                        <span class="reference-source">FreeBuf</span>
+                        <a href="https://www.freebuf.com/articles/ai-security/515516.html">Hugging Face 恶意 GGUF 模型分析</a>
+                    </div>
+                    <div class="reference-item">
+                        <span class="reference-source">Malspark</span>
+                        <a href="https://malspark.com/blog/malicious-gguf-models-hugging-face/">恶意 GGUF 模型研究</a>
+                    </div>
+                    <div class="reference-item">
+                        <span class="reference-source">CISA</span>
+                        <a href="https://www.cisa.gov/known-exploited-vulnerabilities-catalog">已知被利用漏洞目录</a>
+                    </div>
+                    <div class="reference-item">
+                        <span class="reference-source">CISA KEV 数据镜像</span>
+                        <a href="https://raw.githubusercontent.com/cisagov/kev-data/develop/known_exploited_vulnerabilities.json">CISA KEV 数据镜像</a>
+                    </div>
+                    <div class="reference-item">
+                        <span class="reference-source">NVD</span>
+                        <a href="https://services.nvd.nist.gov/rest/json/cves/2.0">本期统计窗口接口</a>
+                    </div>
+
+                </div>
+            </div>
+        </div>
+
+        <!-- ========== 页脚 ========== -->
+        <footer class="newspaper-footer">
+            <div class="footer-logo">AI城 · 网安日报</div>
+            <p class="footer-disclaimer">免责声明：本报告基于公开信息整理。Docker Sandboxes 的研究者自评 CVSS 3.1 8.2 与 CVSS 4.0 6.9，厂商在 NVD 收录的 CVSS 4.0 为 5.6，报告并列展示。PPLhost 需要管理员权限，微软明确表示不跨越安全服务边界，未分配 CVE。EDK II 的 GHSA 仍将修复版本写为未修，但代码已合入主分支与 stable 发布，固件状态按厂商逐型号列出。usb2shell 的 CVSS 8.4 来自披露方，NVD 当时尚未完成分析。CISA 医疗通报的两条 CVE 没有已知公开利用。加拿大政府事件只描述官方已确认的影响，不转述任何归因结论，被扫描不等于已失陷。勒索站点声明均为单方面说法，未获厂商确认。本文不使用比喻，不做超出公开材料的推断。
+                <br>
+                每日精选 · 值得关注 | 2026年12月2日
+            </p>
+        </footer>
+    </div>
+
+    <script>
+        mermaid.initialize({
+            startOnLoad: true,
+            theme: 'default',
+            securityLevel: 'loose',
+            fontFamily: 'Noto Serif SC, Georgia, serif'
+        });
+    </script>
+</body>
+</html>
