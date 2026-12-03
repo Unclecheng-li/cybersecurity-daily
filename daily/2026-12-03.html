@@ -1,0 +1,890 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>网安日报速递 · 2026年12月3日（第232期）</title>
+    <script src="https://cdn.jsdelivr.net/npm/mermaid@10/dist/mermaid.min.js"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@400;600;700;900&family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400&display=swap');
+
+        :root {
+            --ink-black: #1a1a1a;
+            --ink-dark: #2d2d2d;
+            --paper-cream: #f5f0e8;
+            --paper-aged: #e8e0d0;
+            --accent-red: #c41e3a;
+            --accent-orange: #e85d04;
+            --accent-gold: #c9a227;
+            --border-dark: #3d3d3d;
+            --border-light: #b8b0a0;
+            --shadow-dark: rgba(0,0,0,0.3);
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            background: var(--ink-black);
+            font-family: 'Noto Serif SC', 'Georgia', serif;
+            color: var(--ink-black);
+            line-height: 1.8;
+            padding: 20px;
+        }
+
+        .newspaper {
+            max-width: 1200px;
+            margin: 0 auto;
+            background: var(--paper-cream);
+            box-shadow: 0 0 60px rgba(0,0,0,0.5), 0 0 120px rgba(0,0,0,0.3);
+            border: 3px solid var(--border-dark);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .newspaper::before {
+            content: '';
+            position: absolute;
+            top: 0; left: 0; right: 0; bottom: 0;
+            background:
+                radial-gradient(ellipse at 10% 10%, rgba(139,90,43,0.1) 0%, transparent 50%),
+                radial-gradient(ellipse at 90% 90%, rgba(139,90,43,0.15) 0%, transparent 50%),
+                radial-gradient(ellipse at 50% 50%, rgba(0,0,0,0.02) 0%, transparent 70%);
+            pointer-events: none;
+            z-index: 1;
+        }
+
+        /* ========== Masthead ========== */
+        .masthead {
+            background: var(--ink-black);
+            color: var(--paper-cream);
+            padding: 30px 40px 20px;
+            text-align: center;
+            border-bottom: 4px double var(--accent-gold);
+            position: relative;
+        }
+        .masthead::after {
+            content: '';
+            position: absolute;
+            bottom: -8px; left: 0; right: 0;
+            height: 2px;
+            background: var(--accent-red);
+        }
+        .newspaper-title {
+            font-family: 'Playfair Display', 'Noto Serif SC', serif;
+            font-size: 3.5em;
+            font-weight: 900;
+            letter-spacing: 8px;
+            text-transform: uppercase;
+            margin: 10px 0;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.5);
+            background: linear-gradient(180deg, #fff 0%, #d4c5a0 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        .newspaper-subtitle {
+            font-size: 1.2em;
+            letter-spacing: 12px;
+            color: var(--accent-gold);
+            margin-bottom: 10px;
+        }
+
+        /* ========== Edition Info ========== */
+        .edition-info {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 10px 40px;
+            background: var(--paper-aged);
+            border-bottom: 2px solid var(--border-light);
+            font-size: 0.85em;
+            color: var(--ink-dark);
+        }
+        .edition-date { font-weight: 700; color: var(--accent-red); }
+        .edition-number { font-style: italic; }
+
+        /* ========== Keywords Banner ========== */
+        .keywords-banner {
+            background: linear-gradient(90deg, var(--accent-red), var(--accent-orange));
+            color: white;
+            padding: 12px 40px;
+            font-size: 0.95em;
+            letter-spacing: 2px;
+        }
+        .keywords-banner strong { margin-right: 10px; }
+
+        /* ========== Content ========== */
+        .content-wrapper {
+            padding: 30px 40px;
+            position: relative;
+            z-index: 2;
+        }
+
+        /* ========== Headlines ========== */
+        .headline-section {
+            margin-bottom: 40px;
+            border-bottom: 3px solid var(--ink-black);
+            padding-bottom: 30px;
+        }
+        .main-headline {
+            font-family: 'Playfair Display', 'Noto Serif SC', serif;
+            font-size: 2.8em;
+            font-weight: 900;
+            line-height: 1.2;
+            margin-bottom: 15px;
+            color: var(--ink-black);
+            border-left: 6px solid var(--accent-red);
+            padding-left: 20px;
+        }
+        .sub-headline {
+            font-size: 1.4em;
+            color: var(--ink-dark);
+            font-style: italic;
+            margin-bottom: 20px;
+            padding-left: 26px;
+        }
+
+        /* ========== Article Grid ========== */
+        .articles-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 30px;
+            margin-bottom: 40px;
+        }
+        .article-card {
+            border: 1px solid var(--border-light);
+            padding: 25px;
+            background: rgba(255,255,255,0.5);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            position: relative;
+        }
+        .article-card:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 30px var(--shadow-dark);
+        }
+        .article-card.featured {
+            grid-column: span 2;
+            border: 2px solid var(--accent-red);
+            background: linear-gradient(135deg, rgba(196,30,58,0.05) 0%, rgba(255,255,255,0.8) 100%);
+        }
+        .article-number {
+            position: absolute;
+            top: -15px; left: 20px;
+            background: var(--ink-black);
+            color: var(--accent-gold);
+            width: 35px; height: 35px;
+            display: flex; align-items: center; justify-content: center;
+            font-weight: 900; font-size: 1.1em;
+            border-radius: 50%;
+        }
+
+        /* ========== Severity Badges ========== */
+        .severity-badge {
+            display: inline-block;
+            padding: 3px 12px;
+            font-size: 0.75em;
+            font-weight: 700;
+            letter-spacing: 1px;
+            margin-bottom: 10px;
+            text-transform: uppercase;
+        }
+        .severity-critical { background: var(--accent-red); color: white; }
+        .severity-high { background: var(--accent-orange); color: white; }
+        .severity-medium { background: var(--accent-gold); color: var(--ink-black); }
+
+        /* ========== Article Content ========== */
+        .article-title {
+            font-family: 'Playfair Display', 'Noto Serif SC', serif;
+            font-size: 1.5em;
+            font-weight: 700;
+            line-height: 1.3;
+            margin-bottom: 12px;
+            color: var(--ink-black);
+        }
+        .article-meta {
+            font-size: 0.85em;
+            color: var(--ink-dark);
+            margin-bottom: 15px;
+            padding-bottom: 10px;
+            border-bottom: 1px solid var(--border-light);
+        }
+        .cvss-score {
+            display: inline-block;
+            background: var(--ink-black);
+            color: var(--accent-red);
+            padding: 2px 10px;
+            font-weight: 700;
+            font-size: 0.9em;
+            margin-left: 10px;
+        }
+        .article-body {
+            font-size: 0.95em;
+            line-height: 1.9;
+            color: var(--ink-dark);
+        }
+        .article-body p { margin-bottom: 12px; text-indent: 2em; }
+        .article-body ul, .article-body ol { margin: 10px 0; padding-left: 2em; }
+        .article-body li { margin-bottom: 5px; }
+
+        /* ========== Section Headers ========== */
+        .section-header {
+            font-family: 'Playfair Display', 'Noto Serif SC', serif;
+            font-size: 1.8em;
+            font-weight: 700;
+            color: var(--ink-black);
+            border-bottom: 3px solid var(--ink-black);
+            padding-bottom: 10px;
+            margin: 40px 0 25px;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+        .section-header::before {
+            content: '\00A7';
+            color: var(--accent-red);
+            font-size: 1.2em;
+        }
+
+        /* ========== Quick News ========== */
+        .quick-news {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 20px;
+            margin-bottom: 40px;
+        }
+        .quick-item {
+            padding: 20px;
+            border-left: 4px solid var(--accent-orange);
+            background: rgba(232,93,4,0.05);
+        }
+        .quick-item h4 { font-size: 1.1em; margin-bottom: 8px; color: var(--ink-black); }
+        .quick-item p { font-size: 0.9em; color: var(--ink-dark); }
+
+        /* ========== Charts ========== */
+        .charts-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 30px;
+            margin-bottom: 40px;
+        }
+        .chart-container {
+            border: 1px solid var(--border-light);
+            padding: 20px;
+            background: white;
+            text-align: center;
+        }
+        .chart-title {
+            font-weight: 700;
+            margin-bottom: 15px;
+            font-size: 1.1em;
+            color: var(--ink-black);
+        }
+        .mermaid { display: flex; justify-content: center; }
+
+        /* ========== Attack Flow ========== */
+        .attack-flow {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin: 20px 0;
+            padding: 20px;
+            background: rgba(0,0,0,0.03);
+            border-radius: 4px;
+        }
+        .flow-step {
+            background: var(--ink-black);
+            color: var(--paper-cream);
+            padding: 8px 16px;
+            font-size: 0.85em;
+            position: relative;
+        }
+        .flow-step::after {
+            content: '\2192';
+            position: absolute;
+            right: -20px; top: 50%;
+            transform: translateY(-50%);
+            color: var(--accent-red);
+            font-weight: 700;
+        }
+        .flow-step:last-child::after { display: none; }
+        .flow-step.critical { background: var(--accent-red); }
+
+        /* ========== Tables ========== */
+        .affected-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 15px 0;
+        }
+        .affected-table th {
+            background: var(--ink-black);
+            color: var(--paper-cream);
+            padding: 10px;
+            text-align: left;
+        }
+        .affected-table td {
+            padding: 10px;
+            border-bottom: 1px solid var(--border-light);
+        }
+        .affected-table tr:hover { background: rgba(232,93,4,0.05); }
+        .risk-high { color: var(--accent-red); font-weight: 700; }
+        .risk-medium { color: var(--accent-orange); font-weight: 700; }
+
+        /* ========== References ========== */
+        .references-section {
+            background: var(--paper-aged);
+            padding: 30px;
+            margin-top: 40px;
+            border-top: 4px double var(--ink-black);
+        }
+        .references-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 15px;
+        }
+        .reference-item {
+            font-size: 0.8em;
+            padding: 10px;
+            background: white;
+            border: 1px solid var(--border-light);
+        }
+        .reference-item a {
+            color: var(--accent-red);
+            text-decoration: none;
+            word-break: break-all;
+        }
+        .reference-item a:hover { text-decoration: underline; }
+        .reference-source {
+            font-weight: 700;
+            color: var(--ink-dark);
+            display: block;
+            margin-bottom: 5px;
+        }
+
+        /* ========== Footer ========== */
+        .newspaper-footer {
+            background: var(--ink-black);
+            color: var(--paper-cream);
+            padding: 30px 40px;
+            text-align: center;
+            border-top: 4px double var(--accent-gold);
+        }
+        .footer-logo {
+            font-family: 'Playfair Display', 'Noto Serif SC', serif;
+            font-size: 1.5em;
+            font-weight: 700;
+            margin-bottom: 10px;
+        }
+        .footer-disclaimer {
+            font-size: 0.85em;
+            color: rgba(245,240,232,0.7);
+            max-width: 800px;
+            margin: 0 auto;
+            line-height: 1.6;
+        }
+
+        /* ========== Responsive ========== */
+        @media (max-width: 1024px) {
+            .articles-grid { grid-template-columns: repeat(2, 1fr); }
+            .article-card.featured { grid-column: span 2; }
+        }
+        @media (max-width: 768px) {
+            body { padding: 10px; }
+            .newspaper-title { font-size: 2em; letter-spacing: 4px; }
+            .main-headline { font-size: 1.8em; }
+            .articles-grid { grid-template-columns: 1fr; }
+            .article-card.featured { grid-column: span 1; }
+            .quick-news { grid-template-columns: 1fr; }
+            .charts-grid { grid-template-columns: 1fr; }
+            .references-grid { grid-template-columns: 1fr; }
+            .edition-info { flex-direction: column; gap: 10px; }
+            .content-wrapper { padding: 20px; }
+            .masthead { padding: 20px; }
+        }
+        @media print {
+            body { background: white; padding: 0; }
+            .newspaper { box-shadow: none; border: none; }
+            .article-card:hover { transform: none; box-shadow: none; }
+        }
+    </style>
+
+<body>
+    <div class="newspaper">
+        <header class="masthead">
+            <div class="newspaper-subtitle">AI城 · 网络安全</div>
+            <h1 class="newspaper-title">网安日报速递</h1>
+            <div class="newspaper-subtitle">CYBERSECURITY DAILY EXPRESS</div>
+        </header>
+
+                <div class="edition-info">
+            <span class="edition-date">2026年12月3日 星期四</span>
+            <span class="edition-number">第 232 期 | 总第 232 期</span>
+            <span>每日精选 · 值得关注</span>
+        </div>
+
+        <div class="keywords-banner">
+            <strong>今日关键词：</strong>访客一个请求就拿到了shell · 网管设备上内置着SSH账号 · 杀毒软件的解析器崩在内核 · 配置文件里的密码撑了七分钟 · 防守方从攻击者服务器反查 · 泄露规模仍只是勒索方说法
+        </div>
+
+        <div class="content-wrapper">
+
+            <div class="headline-section">
+                <h2 class="main-headline">分数、声明和能力边界，今天得分开看</h2>
+                <p class="sub-headline">一个访客请求就能执行系统命令 · 两个满分藏在离线的管理平台上 · 防护软件的解析器写坏了内核栈 · 七分钟查完用户资料，但微软说这不是全自主攻击</p>
+            </div>
+
+            <div class="articles-grid">
+
+                <article class="article-card featured">
+                    <span class="article-number">1</span>
+                    <span class="severity-badge severity-critical">严重</span>
+                    <h3 class="article-title">vBulletin2Shell：访客发一个 POST，命令就回来了</h3>
+                    <div class="article-meta">
+                        <span>CVE-2026-137330 · CVSS 3.1 9.8 / 4.0 9.3</span>
+                        <span class="cvss-score">公开 PoC · 一个请求拿到 shell</span>
+                    </div>
+                    <div class="article-body">
+                        <p>研究者 Duarte Santos 在 12 月 1 日公开完整分析和可用 PoC，VulnCheck 登记了三个 CVE，NVD 于 12 月 2 日收录。根因是 PHP 对象注入，CWE-502。</p>
+                        <p>入口是 <em>/ajax/render/contententry_editor</em>。访客可以渲染几乎任意模板，POST 字段变成模板变量。请求里的 <em>[ATTACH=CONFIG]n1[/ATTACH]</em> 让 BBCode 解析器去读伪造附件的 <em>settings</em> 字段，这个值随后被交给 <em>unserialize()</em>，没有设置任何类限制。</p>
+                        <table class="affected-table">
+                            <tr><th>环节</th><th>发生的事</th><th>意义</th></tr>
+                            <tr><td>11 月 13 日</td><td class="risk-medium">私下报告给厂商</td><td class="risk-medium">进入修复流程</td></tr>
+                            <tr><td>11 月 19 日</td><td class="risk-medium">Patch Level 1 发布</td><td class="risk-high">公告未提代码执行</td></tr>
+                            <tr><td>12 月 1 日</td><td class="risk-high">细节与 PoC 公开</td><td class="risk-high">利用门槛降到一条 curl</td></tr>
+                        </table>
+                        <p>链子用 vBulletin 自带的 Guzzle 类。第一个对象让自动加载器把 Guzzle 加载进来，第二个对象 <em>FileCookieJar</em> 在析构时经过 <em>PumpStream::__toString()</em> 走到 <em>HandlerStack::resolve()</em>，把攻击者指定的函数依次套在字符串上，执行 <em>constant(base64_encode(shell_exec("id")))</em>。命令输出被 base64 编码后塞进 JSON 错误里回显，解码就是 <em>uid=33(www-data)</em>。</p>
+                        <p>同一个补丁还修了 CVE-2026-137328 和 CVE-2026-137329：前者让访客读私信，后者通过遍历 <em>searchlogid</em> 读别人的搜索缓存。研究者说还有四个问题已私下报告，等修复后才公开。修复版本是 6.2.2、6.2.3、6.2.4 各自的 Patch Level 1，旧版本升到 6.2.4 Patch Level 1，Cloud 由厂商自动修。截至本文发布没有确认在野利用。</p>
+                        <p><strong>值得关注的原因：</strong></p>
+                        <ul>
+                            <li><strong>补丁比 CVE 早十三天。</strong>只按 CVE 日期判断暴露窗口会多算，但没读那封公告的站点确实在裸奔。</li>
+                            <li><strong>回显不需要外带通道。</strong>命令输出直接藏在 JSON 错误里，日志能查到，处置窗口也短。</li>
+                            <li><strong>临时阻断要写全。</strong>除了 POST 路由，查询串和请求体里的 <em>routestring=ajax/render/contententry_editor</em> 也要拦。</li>
+                            <li><strong>三个洞共用一个补丁。</strong>只按 RCE 编号排查，会漏掉私信和搜索缓存的读取痕迹。</li>
+                        </ul>
+                    </div>
+                    <div class="attack-flow">
+                        <span class="flow-step">访客 POST</span>
+                        <span class="flow-step">BBCode 解析附件</span>
+                        <span class="flow-step critical">unserialize 无类限制</span>
+                        <span class="flow-step critical">Guzzle 析构链</span>
+                        <span class="flow-step critical">shell_exec 回显</span>
+                    </div>
+                </article>
+
+                <article class="article-card">
+                    <span class="article-number">2</span>
+                    <span class="severity-badge severity-critical">严重</span>
+                    <h3 class="article-title">HPE Networking COP：管理平台上内置着 SSH 账号</h3>
+                    <div class="article-meta">
+                        <span>HPESBNW05189 · 21 个漏洞</span>
+                        <span class="cvss-score">两条 CVSS 10.0</span>
+                    </div>
+                    <div class="article-body">
+                        <p>HPE 在 12 月 1 日发布安全公告，12 月 2 日更新，一次修掉 Networking Central On-Premises 的 21 个漏洞：12 个严重、8 个高危、1 个中危，编号从 CVE-2026-137285 到 CVE-2026-137304，外加 CVE-2026-95799。</p>
+                        <p>两个满分都是硬编码凭据。CVE-2026-137285 的向量包含 <em>AV:N/AC:L/PR:N/UI:N/S:C</em>，有网络访问但不需要账号的攻击者可以用内置凭据通过 SSH 登录设备，拿到完整管理权限。CVE-2026-137286 同为 10.0，可以读取或修改系统上的敏感信息。两条都由厂商内部发现，HPE 说公告发布时不知道有公开利用代码，也没有看到在野滥用。</p>
+                        <table class="affected-table">
+                            <tr><th>CVE</th><th>分数</th><th>前提与后果</th></tr>
+                            <tr><td>137285 / 137286</td><td class="risk-high">10.0</td><td class="risk-high">无需账号，SSH 管理员或读写敏感信息</td></tr>
+                            <tr><td>137287 / 137288</td><td class="risk-high">9.9</td><td class="risk-medium">低权限账号，提权或命令注入</td></tr>
+                            <tr><td>137289</td><td class="risk-high">9.8</td><td class="risk-high">未认证反序列化，触及相邻主机</td></tr>
+                            <tr><td>137295</td><td class="risk-medium">严重</td><td class="risk-high">可改被管网络设备配置</td></tr>
+                        </table>
+                        <p>聚合公告给出的受影响版本是 2.5.8.12 及更早，修复版本为 2.5.8.13，具体以厂商版本矩阵为准。暂时不能升级的，把命令行和网页管理接口限制在独立二层网段或 VLAN，或者在三层以上用防火墙策略控制，并开启记账。</p>
+                        <p><strong>值得关注的原因：</strong></p>
+                        <ul>
+                            <li><strong>离线不等于安全。</strong>这类平台面向不能或不想用公有云管理的组织，常见于隔离环境。离线挡的是互联网，挡不住已经进到内网的人。</li>
+                            <li><strong>满分不是最难的一步。</strong>只需要能连到 SSH，不需要钓鱼、不需要账号、不需要交互。</li>
+                            <li><strong>无在野利用有保质期。</strong>硬编码凭据写进公告后，复现难度接近零。</li>
+                            <li><strong>管理面按倍数算影响。</strong>一台 COP 管着一批交换机和无线控制器，配置被改掉之后排查的是整个被管网络。</li>
+                        </ul>
+                    </div>
+                </article>
+
+                <article class="article-card">
+                    <span class="article-number">3</span>
+                    <span class="severity-badge severity-critical">严重</span>
+                    <h3 class="article-title">WatchGuard：安全产品的解析器把内核栈写坏了</h3>
+                    <div class="article-meta">
+                        <span>CVE-2026-138716 / 138718</span>
+                        <span class="cvss-score">厂商 9.0 与 7.0，NVD 均为 10.0</span>
+                    </div>
+                    <div class="article-body">
+                        <p>12 月 2 日，NVD 收录了 WatchGuard Endpoint Security 的两条 POP3 解析漏洞。第一条是 POP3 协议解析器里的栈溢出：远程未认证攻击者发一条特制的 <em>RETR</em> 命令，就能执行任意代码或让内核驱动崩溃；同一段逻辑里还有无界读取和空指针解引用。第二条在 POP3 代理检查驱动里，能影响被监控会话的攻击者发一条参数超长的 <em>TOP</em> 命令，覆盖内核工作线程栈内存。</p>
+                        <p>评分出现分歧，这是今天最该留意的一处。NVD 给两条都记了 CVSS 4.0 满分 10.0，厂商 PSIRT 页面上第一条是 Critical 9.0，第二条是 High 7.0。两面页面都在 12 月 2 日发布并更新，都指向同一个修复版本。只取其中一个数字都会出错。</p>
+                        <p>受影响范围是 Windows 版 Endpoint Security 8.00.26.00013 之前的所有版本，修复版本为 8.00.26.00013。公告没有提到在野利用，也没有提到公开 PoC。</p>
+                        <p><strong>值得关注的原因：</strong></p>
+                        <ul>
+                            <li><strong>攻击面在防护产品内部。</strong>为了检查流量，端点安全自己实现了一套 POP3 解析并放在驱动层，这成了新的入口。</li>
+                            <li><strong>不需要用户点任何东西。</strong>第一条明确写了 unauthenticated，第二条只要求能影响一条被监控的 POP3 会话。</li>
+                            <li><strong>评分差异直接影响排期。</strong>工单系统只同步一个源，两个团队会得到不同的紧急程度。</li>
+                            <li><strong>升级路径很短。</strong>这类内核驱动漏洞没有可靠的通用缓解，先把版本拉到修复版。</li>
+                        </ul>
+                    </div>
+                </article>
+
+                <article class="article-card">
+                    <span class="article-number">4</span>
+                    <span class="severity-badge severity-high">事件</span>
+                    <h3 class="article-title">微软：配置文件里的密码，撑了七分钟</h3>
+                    <div class="article-meta">
+                        <span>CyberStrikeAI 关联入侵 · 无 CVE</span>
+                        <span class="cvss-score">约 7 分钟查订户，13 分钟落三台</span>
+                    </div>
+                    <div class="article-body">
+                        <p>微软威胁情报团队在 12 月 1 日发布分析，12 月 2 日经媒体披露后广泛传播。案例是一家未具名互联网服务商的 Linux 服务器。攻击者从定制 PHP 应用进入，读安全配置、读应用解码凭据的例程、读数据库连接设置，再用应用自己的辅助函数向另一台主机上的库发查询。</p>
+                        <p>以调查人员恢复出的第一条命令为起点，约 7 分钟时已经在查订户记录，字段包括姓名、地址、电话、账号标识、接入位置和终端设备标识。13 分钟时，攻击者用相邻应用的上传处理器把 PHP 木马放到另外三台对等服务器上。直接对外连接失败后，把其中一台改成内部中继。采集、横向和中继搭建在时间上重叠。</p>
+                        <table class="affected-table">
+                            <tr><th>时间</th><th>观察到的动作</th><th>防御含义</th></tr>
+                            <tr><td>约 7 分钟</td><td class="risk-high">查询订户记录</td><td class="risk-high">凭据就在应用配置里</td></tr>
+                            <tr><td>约 13 分钟</td><td class="risk-high">三台对端落下 PHP 木马</td><td class="risk-high">上传处理器被复用</td></tr>
+                            <tr><td>对外失败后</td><td class="risk-medium">一台改为内部中继</td><td class="risk-medium">只看外联会漏</td></tr>
+                        </table>
+                        <p>微软把活动和攻击者控制的 CyberStrikeAI 实例关联起来：失陷主机和 <em>2[.]26[.]80[.]51</em> 通信，这个地址与域名 <em>internet-money[.]xyz</em> 当时提供该平台的控制台。一个月后同一基础设施上的控制台换成了改版 ARTEX，改名 Hounded。另有七起入侵任务编号和 shell 命令模式相似，但微软没有找到已知 AI 控制台或共享基础设施，不能判定为同一攻击者。</p>
+                        <p><strong>值得关注的原因：</strong></p>
+                        <ul>
+                            <li><strong>七分钟是留给人的时间。</strong>按小时设计的一线响应流程，这时还没完成告警分派。</li>
+                            <li><strong>用的是应用自己的正常路径。</strong>数据库查询走应用辅助函数，上传走相邻应用处理器，单看一个系统很难拼起来。</li>
+                            <li><strong>删掉木马不等于收回凭据。</strong>微软建议轮换暴露的凭据与令牌、撤销访问令牌、再检查下游数据库和身份系统。</li>
+                            <li><strong>证据边界要照抄。</strong>微软明确说 AI 参与了部分环节，但不足以认定完整自治，也没有显示持续到端的命令控制会话。</li>
+                        </ul>
+                    </div>
+                </article>
+
+                <article class="article-card">
+                    <span class="article-number">5</span>
+                    <span class="severity-badge severity-high">事件</span>
+                    <h3 class="article-title">Perplexity：从攻击者漏出的服务器反查另外两家</h3>
+                    <div class="article-meta">
+                        <span>官方复盘 · 无 CVE</span>
+                        <span class="cvss-score">峰值 13 分钟约 48,000 次请求</span>
+                    </div>
+                    <div class="article-body">
+                        <p>Perplexity 在 12 月 2 日发布复盘，披露 10 月下旬到 11 月初有一款由大语言模型驱动的自主 agent 攻击其基础设施，目标是拿到云和 AI 服务凭据，尤其是通过 Amazon Bedrock 调用前沿模型的权限。</p>
+                        <p>峰值在 11 月 2 日，13 分钟约 48,000 次请求。单个账号看不出全貌，因为一触发限流就换新注册账号。Perplexity Computer 把几十个一次性账号按共享来源 IP、一次性邮箱域名和回调主机关联成同一场行动。交叉核对应用请求和云审计日志后确认，出站 URL 校验和授权检查拦下了所有尝试，攻击者没有访问到内部服务、客户私有数据或平台密钥。</p>
+                        <p>手法有六种：SSRF、对象存储枚举、API 路由发现、权限提升、跨租户访问和规避。SSRF 那一路先直接打云元数据和内网地址，被拒后改成十进制和十六进制写元数据地址，构造畸形 URL，再通过公共隧道服务跳重定向，还用了 DNS 重绑定域名。因为出站校验在连接时重新解析并拦截私网和链路本地地址，这些都没成功。</p>
+                        <p>调查攻击者基础设施时，Perplexity 发现一台暴露在公网的服务器，里面存着仍在运行的活动工作区，其中还有针对另外两家公司的进行中入侵。它在行动进行中通知了两家公司。</p>
+                        <p><strong>值得关注的原因：</strong></p>
+                        <ul>
+                            <li><strong>没有失陷不等于攻击不值一提。</strong>胜负手是出站 URL 校验和授权检查这两项基础控制，加上按 IP、邮箱域名和回调主机做关联的检测。</li>
+                            <li><strong>关联分析比单点告警重要。</strong>每个账号只承担一小部分动作，逐个看都是正常的新用户请求。</li>
+                            <li><strong>防守方也在用 agent。</strong>Computer 连续跑了五天多，每轮用上一轮收集的账号、IP 和域名搜新日志，探测转向敏感区域时就起草加固改动。</li>
+                            <li><strong>攻击者基础设施也是情报源。</strong>暴露的服务器直接给出了另外两家正在被攻击的公司，通知发生在行动期间。</li>
+                        </ul>
+                    </div>
+                </article>
+
+                <article class="article-card">
+                    <span class="article-number">6</span>
+                    <span class="severity-badge severity-medium">事件</span>
+                    <h3 class="article-title">富士康：确认的是遇袭，55GB 仍是勒索方说法</h3>
+                    <div class="article-meta">
+                        <span>WhiteArmor · 无 CVE</span>
+                        <span class="cvss-score">12 月 19 日为勒索方设定的期限</span>
+                    </div>
+                    <div class="article-body">
+                        <p>鸿海精密在 12 月 2 日晚间公告，集团部分信息系统当天遭到网络攻击。资安团队按既定应变流程处置，已完成受侵害服务器的安全防护及相关漏洞修补；目前信息系统服务正常，事件对公司财务及业务没有影响。</p>
+                        <p>具体数字都来自勒索组织 WhiteArmor 在暗网上的单方面声明。该组织 11 月 29 日把富士康列入受害名单，宣称取得 55GB、30,120 份文件，包括 205,512 条带中国居民身份证号的求职者记录、1,546 条完整员工身份信息、19,734 条供应商记录和 236,580 条厂区通行记录，索要 1,500 万美元比特币，并设定 12 月 19 日公开的倒计时。鸿海公告没有确认数据量、文件内容和赎金金额。</p>
+                        <table class="affected-table">
+                            <tr><th>类别</th><th>公司公告确认</th><th>勒索方声明</th></tr>
+                            <tr><td>是否遇袭</td><td class="risk-high">确认部分系统遭攻击</td><td class="risk-medium">列入受害名单</td></tr>
+                            <tr><td>数据规模</td><td class="risk-low">未确认</td><td class="risk-medium">55GB、30,120 份</td></tr>
+                            <tr><td>赎金</td><td class="risk-low">未确认</td><td class="risk-medium">1,500 万美元比特币</td></tr>
+                        </table>
+                        <p><strong>值得关注的原因：</strong></p>
+                        <ul>
+                            <li><strong>确认范围和声明范围必须分开写。</strong>公司确认的是遇袭和已处置，没有确认任何具体数字。</li>
+                            <li><strong>数据型勒索的损害不可逆。</strong>身份证号、住址和供应商报价一旦公开就无法收回。</li>
+                            <li><strong>供应链影响看的是数据面。</strong>客户和供应商需要评估交给这家公司的资料是否落在受影响系统里，这是暴露判断，不是已泄露结论。</li>
+                            <li><strong>12 月 19 日只是勒索方给的日期。</strong>要以公司和监管机构的后续披露为准。</li>
+                        </ul>
+                    </div>
+                </article>
+            </div>
+
+            <h3 class="section-header">速览区</h3>
+            <div class="quick-news">
+                <div class="quick-item">
+                    <h4>7. 今天的 KEV 期限，和一份没更新的目录</h4>
+                    <p>CISA KEV 里 Rejetto HFS 的 CVE-2026-61500 整改期限是今天，并带取证分诊要求。漏洞在 HFS 3.0.0 到 3.2.0，用 Math.random 的输出推导会话签名密钥，伪造管理员 cookie 后通过 server_code 执行代码。修复版本 3.2.1 在 7 月 13 日就发布了。本地下载的 KEV 目录版本为 2026.11.30，共 1,810 条，11 月 25 日之后没有新增。TYPO3 的 CVE-2026-125160 期限是 12 月 14 日，Danfoss 与 Mitel 各有一条 12 月 9 日到期。</p>
+                </div>
+                <div class="quick-item">
+                    <h4>8. NASA Trick：仿真环境默认开着无认证的 Python 入口</h4>
+                    <p>CVE-2026-141353，CVSS 3.1 和 4.0 都是 10.0。NASA Trick 仿真环境 25.1.0 之前默认启用 variable server，不设认证也不做 IP 白名单。能连到仿真机的远程攻击者，可以以启动仿真进程的用户身份执行任意 Python 命令。修复版本是 25.1.0，NVD 引用里同时给了 GitHub release、文档和一份 CISA CSAF 通报。这类工具通常部署在内网科研集群，访问控制和网络分段比打补丁更早要做。</p>
+                </div>
+                <div class="quick-item">
+                    <h4>9. Synology MailPlus：远程服务里的任意文件读写</h4>
+                    <p>CVE-2026-13136，CVSS 3.1 10.0。Synology MailPlus Server 4.0.1-21663 和 4.0.1-31663 之前，远程服务存在不正确的授权，攻击者可以在 DSM 上读写任意文件并造成拒绝服务。NVD 在 12 月 3 日 02:18 UTC 收录。邮件服务器通常持有通讯录、邮件正文和附件缓存，读写任意文件不能只按可用性故障处理，升级后要回头看异常文件访问记录。</p>
+                </div>
+                <div class="quick-item">
+                    <h4>10. IBM 这一批：Langflow 沙箱逃逸和 Aspera 命令执行</h4>
+                    <p>CVE-2026-115550 与 CVE-2026-115555 都是 9.9，影响 IBM Langflow OSS 1.0.0 到 1.13.0：前者通过 AST 过滤器绕过做进程内沙箱逃逸，后者靠导入任意 Python 模块实现代码执行，都需要认证用户。CVE-2026-125618 是 9.8，IBM Aspera HTTP Gateway 1.4.1 到 2.3.5 可被未认证输入触发提权命令执行。AIX 7.2、7.3 和 VIOS 4.1 另有两条 9.8。做 AI 工作流平台的要注意，Langflow 这两条的前提是已认证。</p>
+                </div>
+                <div class="quick-item">
+                    <h4>11. Ruby2Shell 的口径还没对齐</h4>
+                    <p>CVE-2026-132825 在 11 月 19 日就进了 NVD，不是今天的新洞，但仍在多家简报里出现。NVD 描述的是 Ruby 3.3.14、3.4.13、4.0.10 之前做大小写转换时的堆溢出，一个字节写出缓冲区，CVSS 3.1 为 7.4，向量里攻击途径是本地。GitHub 上已有公开项目。部分简报把它写成 Rails 和 Sinatra 默认应用里的预认证远程利用，这与 NVD 的本地向量不一致。按有公开 PoC、远程可达性待核处理更稳。</p>
+                </div>
+                <div class="quick-item">
+                    <h4>12. 两家公司的确认与三家公司的声明</h4>
+                    <p>埃森哲确认了一个环境遭到入侵，此前 INC Ransom 声称拿走 35GB 员工和网络数据，公司没有确认攻击者的说法。Osaic Wealth 正在通知客户，事件影响约 330 万人的个人信息。谷歌被 Inception 勒索组织声称拿走 37.5GB、约 10,800 个文件，公司正在调查，既没有确认也没有否认。确认遇袭、确认数据量、确认攻击者说法，是三件不同的事。</p>
+                </div>
+            </div>
+
+            <h3 class="section-header">风险分析</h3>
+            <div class="charts-grid">
+                <div class="chart-container">
+                    <div class="chart-title">事件严重性 × 现实可利用度象限</div>
+                    <div class="mermaid">
+quadrantChart
+    title 今日重点：严重性 × 现实可利用度
+    x-axis "前提未证实或仅研究演示" --> "已在野或已公开 PoC"
+    y-axis "影响有限" --> "影响严重"
+    quadrant-1 "立即处置"
+    quadrant-2 "重点加固"
+    quadrant-3 "持续观察"
+    quadrant-4 "常规跟进"
+    "vBulletin2Shell 公开 PoC": [0.97, 0.95]
+    "HPE COP 内置 SSH 账号": [0.28, 0.99]
+    "WatchGuard POP3 内核": [0.20, 0.96]
+    "微软 ISP 十三分钟": [0.95, 0.78]
+    "Perplexity 全量拦截": [0.92, 0.42]
+    "富士康勒索声明": [0.58, 0.66]
+    "HFS 今日到期": [0.99, 0.89]
+    "NASA Trick 无认证": [0.34, 0.87]
+    "Synology MailPlus 授权": [0.40, 0.82]
+    "Ruby2Shell 口径分歧": [0.76, 0.55]
+                    </div>
+                </div>
+                <div class="chart-container">
+                    <div class="chart-title">NVD 窗口 1051 条的构成</div>
+                    <div class="mermaid">
+pie title NVD 12-02 至 12-03 窗口 1051 条的构成
+    "9.0 以上 50 条" : 50
+    "7.0 至 8.9 共 274 条" : 274
+    "低于 7.0 或未评分 727 条" : 727
+                    </div>
+                </div>
+            </div>
+
+            <h3 class="section-header">事件时间线</h3>
+            <div class="timeline-section">
+                <div class="mermaid">
+timeline
+    title 2026年11月13日至12月3日
+    11月13日 : vBulletin 收到私下漏洞报告
+    11月19日 : vBulletin 发布 Patch Level 1
+    11月29日 : WhiteArmor 发布富士康勒索声明
+    11月30日 : CISA 收录 HFS 与 TYPO3 两条 KEV
+    12月1日 : HPE 发布 COP 二十一个漏洞公告
+    12月1日 : Perplexity 公开自主攻击复盘
+    12月1日 : vBulletin2Shell 公开完整技术细节
+    12月2日 : WatchGuard 两条 POP3 漏洞进入 NVD
+    12月2日 : 富士康公告确认部分系统遇袭
+    12月3日 : HFS 的 KEV 整改期限到期
+                </div>
+            </div>
+            <h3 class="section-header">相关出处</h3>
+            <div class="references-section">
+                <div class="references-grid">
+                    <div class="reference-item">
+                        <span class="reference-source">NVD</span>
+                        <a href="https://nvd.nist.gov/vuln/detail/CVE-2026-137330">CVE-2026-137330 记录</a>
+                    </div>
+
+                    <div class="reference-item">
+                        <span class="reference-source">vBulletin2Shell</span>
+                        <a href="https://vbulletin2shell.com/">官方技术页与 PoC</a>
+                    </div>
+
+                    <div class="reference-item">
+                        <span class="reference-source">Duarte Santos</span>
+                        <a href="https://duartecsantos.github.io/posts/vbulletin2shell/">完整漏洞分析</a>
+                    </div>
+
+                    <div class="reference-item">
+                        <span class="reference-source">vBulletin</span>
+                        <a href="https://forum.vbulletin.com/forum/vbulletin-announcements/vbulletin-announcements_aa/4513670-security-patch-released-for-self-hosted-vbulletin-6-2-4-6-2-3-and-6-2-2">自托管版本补丁公告</a>
+                    </div>
+
+                    <div class="reference-item">
+                        <span class="reference-source">VulnCheck</span>
+                        <a href="https://www.vulncheck.com/advisories/vbulletin-before-6.2.2-patch-level-1-6.2.3-patch-level-1-and-6.2.4-patch-level-1-unauthenticated-rce-via-php-object-injection-vbulletin2shell">CVE-2026-137330 公告</a>
+                    </div>
+
+                    <div class="reference-item">
+                        <span class="reference-source">NVD</span>
+                        <a href="https://nvd.nist.gov/vuln/detail/CVE-2026-137328">CVE-2026-137328 私信泄露</a>
+                    </div>
+
+                    <div class="reference-item">
+                        <span class="reference-source">NVD</span>
+                        <a href="https://nvd.nist.gov/vuln/detail/CVE-2026-137329">CVE-2026-137329 搜索缓存 IDOR</a>
+                    </div>
+
+                    <div class="reference-item">
+                        <span class="reference-source">HPE</span>
+                        <a href="https://support.hpe.com/hpesc/public/docDisplay?docId=hpesbnw05189en_us&amp;docLocale=en_US">安全公告 HPESBNW05189</a>
+                    </div>
+
+                    <div class="reference-item">
+                        <span class="reference-source">NVD</span>
+                        <a href="https://nvd.nist.gov/vuln/detail/CVE-2026-137285">CVE-2026-137285 硬编码凭据</a>
+                    </div>
+
+                    <div class="reference-item">
+                        <span class="reference-source">NVD</span>
+                        <a href="https://nvd.nist.gov/vuln/detail/CVE-2026-137286">CVE-2026-137286 硬编码凭据</a>
+                    </div>
+
+                    <div class="reference-item">
+                        <span class="reference-source">NVD</span>
+                        <a href="https://nvd.nist.gov/vuln/detail/CVE-2026-137287">CVE-2026-137287 API 提权</a>
+                    </div>
+
+                    <div class="reference-item">
+                        <span class="reference-source">NVD</span>
+                        <a href="https://nvd.nist.gov/vuln/detail/CVE-2026-137288">CVE-2026-137288 命令注入</a>
+                    </div>
+
+                    <div class="reference-item">
+                        <span class="reference-source">NVD</span>
+                        <a href="https://nvd.nist.gov/vuln/detail/CVE-2026-137289">CVE-2026-137289 反序列化</a>
+                    </div>
+
+                    <div class="reference-item">
+                        <span class="reference-source">IT Business Digest</span>
+                        <a href="https://www.itbusinessdigest.com/hpe-networking-central-on-premises-vulnerabilities">HPE COP 版本矩阵汇总</a>
+                    </div>
+
+                    <div class="reference-item">
+                        <span class="reference-source">WatchGuard PSIRT</span>
+                        <a href="https://psirt.watchguard.com/CVE-2026-138716">CVE-2026-138716</a>
+                    </div>
+
+                    <div class="reference-item">
+                        <span class="reference-source">WatchGuard PSIRT</span>
+                        <a href="https://psirt.watchguard.com/CVE-2026-138718">CVE-2026-138718</a>
+                    </div>
+
+                    <div class="reference-item">
+                        <span class="reference-source">NVD</span>
+                        <a href="https://nvd.nist.gov/vuln/detail/CVE-2026-138716">CVE-2026-138716 记录</a>
+                    </div>
+
+                    <div class="reference-item">
+                        <span class="reference-source">NVD</span>
+                        <a href="https://nvd.nist.gov/vuln/detail/CVE-2026-138718">CVE-2026-138718 记录</a>
+                    </div>
+
+                    <div class="reference-item">
+                        <span class="reference-source">Microsoft</span>
+                        <a href="https://www.microsoft.com/en-us/security/blog/2026/12/01/threat-actors-use-ai-assisted-framework-to-target-linux-systems/">AI 辅助框架攻击 Linux 系统</a>
+                    </div>
+
+                    <div class="reference-item">
+                        <span class="reference-source">BleepingComputer</span>
+                        <a href="https://www.bleepingcomputer.com/news/security/ai-pentest-tool-used-to-breach-isps-linux-servers-steal-customer-data/">ISP 服务器入侵报道</a>
+                    </div>
+
+                    <div class="reference-item">
+                        <span class="reference-source">it-sentinel</span>
+                        <a href="https://it-sentinel.com/article/threat-actors-use-ai-assisted-framework-to-target-linux-systems">微软报告全文与 IoC</a>
+                    </div>
+
+                    <div class="reference-item">
+                        <span class="reference-source">kyberkit</span>
+                        <a href="https://kyberkit.com/en/articles/microsoft-ai-assisted-linux-intrusions-cyberstrikeai">微软报告要点与检测建议</a>
+                    </div>
+
+                    <div class="reference-item">
+                        <span class="reference-source">Perplexity</span>
+                        <a href="https://www.perplexity.ai/hub/blog/how-perplexity-defended-against-an-autonomous-ai-attacker">官方复盘报告</a>
+                    </div>
+
+                    <div class="reference-item">
+                        <span class="reference-source">BleepingComputer</span>
+                        <a href="https://www.bleepingcomputer.com/news/security/autonomous-ai-attack-targeted-perplexity-to-steal-cloud-credentials/">自主 AI 攻击报道</a>
+                    </div>
+
+                    <div class="reference-item">
+                        <span class="reference-source">中央社</span>
+                        <a href="https://www.cna.com.tw/news/afe/202612020281.aspx">鸿海公告原文报道</a>
+                    </div>
+
+                    <div class="reference-item">
+                        <span class="reference-source">财联社</span>
+                        <a href="https://so.html5.qq.com/page/real/search_news?docid=70000021_0976b10134339352">鸿海 12 月 2 日公告摘要</a>
+                    </div>
+
+                    <div class="reference-item">
+                        <span class="reference-source">CN-SEC</span>
+                        <a href="https://cn-sec.com/archives/5630402.html">WhiteArmor 泄露页汇总</a>
+                    </div>
+
+                    <div class="reference-item">
+                        <span class="reference-source">NVD</span>
+                        <a href="https://nvd.nist.gov/vuln/detail/CVE-2026-141353">CVE-2026-141353 NASA Trick</a>
+                    </div>
+
+                    <div class="reference-item">
+                        <span class="reference-source">NVD</span>
+                        <a href="https://nvd.nist.gov/vuln/detail/CVE-2026-13136">CVE-2026-13136 Synology MailPlus</a>
+                    </div>
+
+                    <div class="reference-item">
+                        <span class="reference-source">NVD</span>
+                        <a href="https://nvd.nist.gov/vuln/detail/CVE-2026-115550">CVE-2026-115550 Langflow</a>
+                    </div>
+
+                    <div class="reference-item">
+                        <span class="reference-source">NVD</span>
+                        <a href="https://nvd.nist.gov/vuln/detail/CVE-2026-125618">CVE-2026-125618 Aspera</a>
+                    </div>
+
+                    <div class="reference-item">
+                        <span class="reference-source">NVD</span>
+                        <a href="https://nvd.nist.gov/vuln/detail/CVE-2026-61500">CVE-2026-61500 Rejetto HFS</a>
+                    </div>
+
+                    <div class="reference-item">
+                        <span class="reference-source">CISA</span>
+                        <a href="https://www.cisa.gov/known-exploited-vulnerabilities-catalog">已知被利用漏洞目录</a>
+                    </div>
+
+                    <div class="reference-item">
+                        <span class="reference-source">CISA KEV 数据镜像</span>
+                        <a href="https://raw.githubusercontent.com/cisagov/kev-data/develop/known_exploited_vulnerabilities.json">KEV 目录数据</a>
+                    </div>
+
+                    <div class="reference-item">
+                        <span class="reference-source">NVD</span>
+                        <a href="https://nvd.nist.gov/vuln/detail/CVE-2026-132825">CVE-2026-132825 Ruby 堆溢出</a>
+                    </div>
+
+                    <div class="reference-item">
+                        <span class="reference-source">NVD API 2.0</span>
+                        <a href="https://services.nvd.nist.gov/rest/json/cves/2.0?pubStartDate=2026-12-02T00:00:00.000&amp;pubEndDate=2026-12-03T12:00:00.000">本期统计窗口接口</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <footer class="newspaper-footer">
+            <div class="footer-logo">AI城 · 网安日报</div>
+            <p class="footer-disclaimer">免责声明：本报告基于公开信息整理。WatchGuard 两条漏洞的厂商评分与 NVD 评分并列，不合并成一个数字。Ruby2Shell 的远程可达性存在口径分歧，未采用未经证实的说法。富士康事件中被窃数据规模、文件数量与赎金金额均来自勒索组织单方面声明，公司未确认。微软对 CyberStrikeAI 相关入侵明确表示不构成全自主攻击证据，本报告不作超出该结论的推断。勒索组织对其他公司的声明均未获当事企业确认。本文不转述任何归因结论。
+                <br>
+                每日精选 · 值得关注 | 2026年12月3日
+            </p>
+        </footer>
+    </div>
+
+    <script>
+        mermaid.initialize({
+            startOnLoad: true,
+            theme: 'default',
+            securityLevel: 'loose',
+            fontFamily: 'Noto Serif SC, Georgia, serif'
+        });
+    </script>
+</body>
+</html>
