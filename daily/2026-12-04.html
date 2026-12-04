@@ -1,0 +1,909 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>网安日报速递 · 2026年12月3日（第232期）</title>
+    <script src="https://cdn.jsdelivr.net/npm/mermaid@10/dist/mermaid.min.js"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@400;600;700;900&family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400&display=swap');
+
+        :root {
+            --ink-black: #1a1a1a;
+            --ink-dark: #2d2d2d;
+            --paper-cream: #f5f0e8;
+            --paper-aged: #e8e0d0;
+            --accent-red: #c41e3a;
+            --accent-orange: #e85d04;
+            --accent-gold: #c9a227;
+            --border-dark: #3d3d3d;
+            --border-light: #b8b0a0;
+            --shadow-dark: rgba(0,0,0,0.3);
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            background: var(--ink-black);
+            font-family: 'Noto Serif SC', 'Georgia', serif;
+            color: var(--ink-black);
+            line-height: 1.8;
+            padding: 20px;
+        }
+
+        .newspaper {
+            max-width: 1200px;
+            margin: 0 auto;
+            background: var(--paper-cream);
+            box-shadow: 0 0 60px rgba(0,0,0,0.5), 0 0 120px rgba(0,0,0,0.3);
+            border: 3px solid var(--border-dark);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .newspaper::before {
+            content: '';
+            position: absolute;
+            top: 0; left: 0; right: 0; bottom: 0;
+            background:
+                radial-gradient(ellipse at 10% 10%, rgba(139,90,43,0.1) 0%, transparent 50%),
+                radial-gradient(ellipse at 90% 90%, rgba(139,90,43,0.15) 0%, transparent 50%),
+                radial-gradient(ellipse at 50% 50%, rgba(0,0,0,0.02) 0%, transparent 70%);
+            pointer-events: none;
+            z-index: 1;
+        }
+
+        /* ========== Masthead ========== */
+        .masthead {
+            background: var(--ink-black);
+            color: var(--paper-cream);
+            padding: 30px 40px 20px;
+            text-align: center;
+            border-bottom: 4px double var(--accent-gold);
+            position: relative;
+        }
+        .masthead::after {
+            content: '';
+            position: absolute;
+            bottom: -8px; left: 0; right: 0;
+            height: 2px;
+            background: var(--accent-red);
+        }
+        .newspaper-title {
+            font-family: 'Playfair Display', 'Noto Serif SC', serif;
+            font-size: 3.5em;
+            font-weight: 900;
+            letter-spacing: 8px;
+            text-transform: uppercase;
+            margin: 10px 0;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.5);
+            background: linear-gradient(180deg, #fff 0%, #d4c5a0 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        .newspaper-subtitle {
+            font-size: 1.2em;
+            letter-spacing: 12px;
+            color: var(--accent-gold);
+            margin-bottom: 10px;
+        }
+
+        /* ========== Edition Info ========== */
+        .edition-info {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 10px 40px;
+            background: var(--paper-aged);
+            border-bottom: 2px solid var(--border-light);
+            font-size: 0.85em;
+            color: var(--ink-dark);
+        }
+        .edition-date { font-weight: 700; color: var(--accent-red); }
+        .edition-number { font-style: italic; }
+
+        /* ========== Keywords Banner ========== */
+        .keywords-banner {
+            background: linear-gradient(90deg, var(--accent-red), var(--accent-orange));
+            color: white;
+            padding: 12px 40px;
+            font-size: 0.95em;
+            letter-spacing: 2px;
+        }
+        .keywords-banner strong { margin-right: 10px; }
+
+        /* ========== Content ========== */
+        .content-wrapper {
+            padding: 30px 40px;
+            position: relative;
+            z-index: 2;
+        }
+
+        /* ========== Headlines ========== */
+        .headline-section {
+            margin-bottom: 40px;
+            border-bottom: 3px solid var(--ink-black);
+            padding-bottom: 30px;
+        }
+        .main-headline {
+            font-family: 'Playfair Display', 'Noto Serif SC', serif;
+            font-size: 2.8em;
+            font-weight: 900;
+            line-height: 1.2;
+            margin-bottom: 15px;
+            color: var(--ink-black);
+            border-left: 6px solid var(--accent-red);
+            padding-left: 20px;
+        }
+        .sub-headline {
+            font-size: 1.4em;
+            color: var(--ink-dark);
+            font-style: italic;
+            margin-bottom: 20px;
+            padding-left: 26px;
+        }
+
+        /* ========== Article Grid ========== */
+        .articles-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 30px;
+            margin-bottom: 40px;
+        }
+        .article-card {
+            border: 1px solid var(--border-light);
+            padding: 25px;
+            background: rgba(255,255,255,0.5);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            position: relative;
+        }
+        .article-card:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 30px var(--shadow-dark);
+        }
+        .article-card.featured {
+            grid-column: span 2;
+            border: 2px solid var(--accent-red);
+            background: linear-gradient(135deg, rgba(196,30,58,0.05) 0%, rgba(255,255,255,0.8) 100%);
+        }
+        .article-number {
+            position: absolute;
+            top: -15px; left: 20px;
+            background: var(--ink-black);
+            color: var(--accent-gold);
+            width: 35px; height: 35px;
+            display: flex; align-items: center; justify-content: center;
+            font-weight: 900; font-size: 1.1em;
+            border-radius: 50%;
+        }
+
+        /* ========== Severity Badges ========== */
+        .severity-badge {
+            display: inline-block;
+            padding: 3px 12px;
+            font-size: 0.75em;
+            font-weight: 700;
+            letter-spacing: 1px;
+            margin-bottom: 10px;
+            text-transform: uppercase;
+        }
+        .severity-critical { background: var(--accent-red); color: white; }
+        .severity-high { background: var(--accent-orange); color: white; }
+        .severity-medium { background: var(--accent-gold); color: var(--ink-black); }
+
+        /* ========== Article Content ========== */
+        .article-title {
+            font-family: 'Playfair Display', 'Noto Serif SC', serif;
+            font-size: 1.5em;
+            font-weight: 700;
+            line-height: 1.3;
+            margin-bottom: 12px;
+            color: var(--ink-black);
+        }
+        .article-meta {
+            font-size: 0.85em;
+            color: var(--ink-dark);
+            margin-bottom: 15px;
+            padding-bottom: 10px;
+            border-bottom: 1px solid var(--border-light);
+        }
+        .cvss-score {
+            display: inline-block;
+            background: var(--ink-black);
+            color: var(--accent-red);
+            padding: 2px 10px;
+            font-weight: 700;
+            font-size: 0.9em;
+            margin-left: 10px;
+        }
+        .article-body {
+            font-size: 0.95em;
+            line-height: 1.9;
+            color: var(--ink-dark);
+        }
+        .article-body p { margin-bottom: 12px; text-indent: 2em; }
+        .article-body ul, .article-body ol { margin: 10px 0; padding-left: 2em; }
+        .article-body li { margin-bottom: 5px; }
+
+        /* ========== Section Headers ========== */
+        .section-header {
+            font-family: 'Playfair Display', 'Noto Serif SC', serif;
+            font-size: 1.8em;
+            font-weight: 700;
+            color: var(--ink-black);
+            border-bottom: 3px solid var(--ink-black);
+            padding-bottom: 10px;
+            margin: 40px 0 25px;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+        .section-header::before {
+            content: '\00A7';
+            color: var(--accent-red);
+            font-size: 1.2em;
+        }
+
+        /* ========== Quick News ========== */
+        .quick-news {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 20px;
+            margin-bottom: 40px;
+        }
+        .quick-item {
+            padding: 20px;
+            border-left: 4px solid var(--accent-orange);
+            background: rgba(232,93,4,0.05);
+        }
+        .quick-item h4 { font-size: 1.1em; margin-bottom: 8px; color: var(--ink-black); }
+        .quick-item p { font-size: 0.9em; color: var(--ink-dark); }
+
+        /* ========== Charts ========== */
+        .charts-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 30px;
+            margin-bottom: 40px;
+        }
+        .chart-container {
+            border: 1px solid var(--border-light);
+            padding: 20px;
+            background: white;
+            text-align: center;
+        }
+        .chart-title {
+            font-weight: 700;
+            margin-bottom: 15px;
+            font-size: 1.1em;
+            color: var(--ink-black);
+        }
+        .mermaid { display: flex; justify-content: center; }
+
+        /* ========== Attack Flow ========== */
+        .attack-flow {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin: 20px 0;
+            padding: 20px;
+            background: rgba(0,0,0,0.03);
+            border-radius: 4px;
+        }
+        .flow-step {
+            background: var(--ink-black);
+            color: var(--paper-cream);
+            padding: 8px 16px;
+            font-size: 0.85em;
+            position: relative;
+        }
+        .flow-step::after {
+            content: '\2192';
+            position: absolute;
+            right: -20px; top: 50%;
+            transform: translateY(-50%);
+            color: var(--accent-red);
+            font-weight: 700;
+        }
+        .flow-step:last-child::after { display: none; }
+        .flow-step.critical { background: var(--accent-red); }
+
+        /* ========== Tables ========== */
+        .affected-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 15px 0;
+        }
+        .affected-table th {
+            background: var(--ink-black);
+            color: var(--paper-cream);
+            padding: 10px;
+            text-align: left;
+        }
+        .affected-table td {
+            padding: 10px;
+            border-bottom: 1px solid var(--border-light);
+        }
+        .affected-table tr:hover { background: rgba(232,93,4,0.05); }
+        .risk-high { color: var(--accent-red); font-weight: 700; }
+        .risk-medium { color: var(--accent-orange); font-weight: 700; }
+
+        /* ========== References ========== */
+        .references-section {
+            background: var(--paper-aged);
+            padding: 30px;
+            margin-top: 40px;
+            border-top: 4px double var(--ink-black);
+        }
+        .references-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 15px;
+        }
+        .reference-item {
+            font-size: 0.8em;
+            padding: 10px;
+            background: white;
+            border: 1px solid var(--border-light);
+        }
+        .reference-item a {
+            color: var(--accent-red);
+            text-decoration: none;
+            word-break: break-all;
+        }
+        .reference-item a:hover { text-decoration: underline; }
+        .reference-source {
+            font-weight: 700;
+            color: var(--ink-dark);
+            display: block;
+            margin-bottom: 5px;
+        }
+
+        /* ========== Footer ========== */
+        .newspaper-footer {
+            background: var(--ink-black);
+            color: var(--paper-cream);
+            padding: 30px 40px;
+            text-align: center;
+            border-top: 4px double var(--accent-gold);
+        }
+        .footer-logo {
+            font-family: 'Playfair Display', 'Noto Serif SC', serif;
+            font-size: 1.5em;
+            font-weight: 700;
+            margin-bottom: 10px;
+        }
+        .footer-disclaimer {
+            font-size: 0.85em;
+            color: rgba(245,240,232,0.7);
+            max-width: 800px;
+            margin: 0 auto;
+            line-height: 1.6;
+        }
+
+        /* ========== Responsive ========== */
+        @media (max-width: 1024px) {
+            .articles-grid { grid-template-columns: repeat(2, 1fr); }
+            .article-card.featured { grid-column: span 2; }
+        }
+        @media (max-width: 768px) {
+            body { padding: 10px; }
+            .newspaper-title { font-size: 2em; letter-spacing: 4px; }
+            .main-headline { font-size: 1.8em; }
+            .articles-grid { grid-template-columns: 1fr; }
+            .article-card.featured { grid-column: span 1; }
+            .quick-news { grid-template-columns: 1fr; }
+            .charts-grid { grid-template-columns: 1fr; }
+            .references-grid { grid-template-columns: 1fr; }
+            .edition-info { flex-direction: column; gap: 10px; }
+            .content-wrapper { padding: 20px; }
+            .masthead { padding: 20px; }
+        }
+        @media print {
+            body { background: white; padding: 0; }
+            .newspaper { box-shadow: none; border: none; }
+            .article-card:hover { transform: none; box-shadow: none; }
+        }
+    </style>
+
+<body>
+    <div class="newspaper">
+        <header class="masthead">
+            <div class="newspaper-subtitle">AI城 · 网络安全</div>
+            <h1 class="newspaper-title">网安日报速递</h1>
+            <div class="newspaper-subtitle">CYBERSECURITY DAILY EXPRESS</div>
+        </header>
+
+                <div class="edition-info">
+            <span class="edition-date">2026年12月4日 星期五</span>
+            <span class="edition-number">第 233 期 | 总第 233 期</span>
+            <span>每日精选 · 值得关注</span>
+        </div>
+
+        <div class="keywords-banner">
+            <strong>今日关键词：</strong>十三款工控设备还在等一个版本 · 上游改了一行发行版还没跟上 · 同一个模块三次补丁都没补完 · 回退到旧版本才算真正修好 · 改完密码设备还留在租户里 · 没有补丁只能先去把端口关掉
+        </div>
+
+        <div class="content-wrapper">
+
+            <div class="headline-section">
+                <h2 class="main-headline">补丁写好了，离修好还差一截</h2>
+                <p class="sub-headline">十三款 PLC 在等一个还没发布的版本 · 上游改了一行发行版还没跟上 · 同一个模块补了第三次 · 改完密码那台设备还在租户里</p>
+            </div>
+
+            <div class="articles-grid">
+
+                <article class="article-card featured">
+                    <span class="article-number">1</span>
+                    <span class="severity-badge severity-critical">严重</span>
+                    <h3 class="article-title">CODESYS：十三款设备今天能修，另外十三款在等一个不存在的版本</h3>
+                    <div class="article-meta">
+                        <span>CVE-2026-127148 · CVSS 3.1 9.8 / 4.0 9.3</span>
+                        <span class="cvss-score">VDE-2026-169 · 26 款产品</span>
+                    </div>
+                    <div class="article-body">
+                        <p>CERT@VDE 在 11 月 30 日发布 VDE-2026-169 和 VDE-2026-170，NVD 同日 09:17 UTC 收录 CVE-2026-127148。漏洞在 CODESYS Control 运行时的 CmpChannelMgr 与 CmpChannelMgrEmbedded 组件里，处理在线服务数据包时长度检查不当，属于 CWE-787 越界写入。能连到在线服务端口的攻击者不需要账号，就能在控制器上执行任意代码。</p>
+                        <p>12 月 2 日，Limes Security 公开 PLC2SHELL 研究。团队报告约 40 个问题，11 个已有 CVE，约 30 个仍在协调披露。他们在开启 ASLR 的情况下做出稳定利用，并在 Windows、Linux、VxWorks 运行时和一台施耐德 Modicon M241 上演示。研究者暂不公开利用细节，也说目前没有看到在野利用。</p>
+                        <table class="affected-table">
+                            <tr><th>产品组</th><th>受影响范围</th><th>修复版本</th></tr>
+                            <tr><td>Control Win / RTE 等 13 款</td><td class="risk-high">3.0.0.0 至 3.5.22.50 之前</td><td class="risk-low">3.5.22.50 已发布</td></tr>
+                            <tr><td>Linux / ARM / WAGO 等 13 款</td><td class="risk-high">3.5.0.0 至 4.24.0.0 之前</td><td class="risk-high">4.24.0.0 当时未发布</td></tr>
+                        </table>
+                        <p><strong>值得关注的原因：</strong></p>
+                        <ul>
+                            <li><strong>一半产品的修复版本当时还不存在。</strong>照公告里的 Update to 4.24.0.0 做工单，等于什么都没做。</li>
+                            <li><strong>厂商发版不等于设备打上补丁。</strong>运行时烧在固件里，受监管产线还要重新验证。</li>
+                            <li><strong>持久化能扛过重启。</strong>研究者的实验室设备重启后仍在，直到重新刷固件才清除。</li>
+                            <li><strong>工程工作站也在名单里。</strong>Development System 3 被攻下来，它管理的每台 PLC 都多了一条可信通道。</li>
+                            <li><strong>CISA 判定 automatable，利用状态却是 none。</strong>公开细节出现后武器化会很快。</li>
+                        </ul>
+                    </div>
+                    <div class="attack-flow">
+                        <span class="flow-step">连到在线服务端口</span>
+                        <span class="flow-step">数据包长度检查</span>
+                        <span class="flow-step critical">越界写入</span>
+                        <span class="flow-step critical">控制器执行代码</span>
+                        <span class="flow-step critical">持久化写入</span>
+                    </div>
+                </article>
+
+                <article class="article-card">
+                    <span class="article-number">2</span>
+                    <span class="severity-badge severity-critical">严重</span>
+                    <h3 class="article-title">Linux 内核：一行变量类型，藏了 21 年的防火墙绕过</h3>
+                    <div class="article-meta">
+                        <span>CVE-2026-139281 · Red Hat 9.1 / SUSE 7.5 / Canonical 6.9</span>
+                        <span class="cvss-score">2.6.15 起存在 · 2026 年修复</span>
+                    </div>
+                    <div class="article-body">
+                        <p>漏洞在 net/ipv6/netfilter/nf_conntrack_reasm.c。find_prev_fhdr() 把扩展头偏移存在 8 位变量里，超长 IPv6 扩展头链把偏移推过 255 后回绕，重组时覆盖 IPv6 头链里的另一个字节。补丁只有一行：把变量从 u8 改成 int。</p>
+                        <p>后果不是崩溃，而是状态防火墙的判断和实际转发不一致。补丁作者的例子是：一个两分片包在 conntrack 里记为 UDP 53，实际载荷送到 UDP 9999。允许 DNS、拒绝其他的规则因此放行它本该拦的流量。发现者是 ANSSI 的 Jérémy Jean，8 月 22 日提交，主线 10 月 19 日合入。</p>
+                        <table class="affected-table">
+                            <tr><th>来源</th><th>评分或状态</th><th>说明</th></tr>
+                            <tr><td>Red Hat / 内核 CNA</td><td class="risk-high">9.1 Critical</td><td class="risk-medium">AV:N/AC:L/PR:N/UI:N</td></tr>
+                            <tr><td>SUSE</td><td class="risk-medium">7.5 Important</td><td class="risk-medium">只算完整性影响</td></tr>
+                            <tr><td>Canonical</td><td class="risk-low">6.9 Medium</td><td class="risk-medium">受影响版本仍在评估</td></tr>
+                        </table>
+                        <p><strong>值得关注的原因：</strong></p>
+                        <ul>
+                            <li><strong>评分打架，排期会打架。</strong>工单系统只同步一个源，安全与运维会拿到不同紧急程度。</li>
+                            <li><strong>发行版进度差很多。</strong>Red Hat 已发 RHSA-2026:107608，Debian bookworm 与 trixie 仍受影响，Ubuntu 还在评估。</li>
+                            <li><strong>这是绕过，不是代码执行。</strong>影响范围取决于规则后面藏了什么服务，防火墙是唯一屏障的主机风险最高。</li>
+                            <li><strong>没有补丁时的缓解很粗暴。</strong>Red Hat 建议不需要 IPv6 的主机直接关掉 IPv6。</li>
+                            <li><strong>补丁带 Codex:gpt-5 的 Assisted-by 标签。</strong>提交没说明 AI 做了哪一步，别把它当事实链的一环。</li>
+                        </ul>
+                    </div>
+                </article>
+
+                <article class="article-card">
+                    <span class="article-number">3</span>
+                    <span class="severity-badge severity-critical">严重</span>
+                    <h3 class="article-title">Django4Shell：同一个模块，第三次补</h3>
+                    <div class="article-meta">
+                        <span>CVE-2026-124827 · CVSS 9.0</span>
+                        <span class="cvss-score">6.1.4 / 6.0.11 / 5.2.20</span>
+                    </div>
+                    <div class="article-body">
+                        <p>Django 官方 12 月 2 日一次发布三个版本，修了七个问题。被命名为 Django4Shell 的 CVE-2026-124827 是 8 月 CVE-2026-15307 的第二次不完整修复，10 月 CVE-2026-87890 又漏了一处，这是第三次。</p>
+                        <p>这一条走 RasterField 赋值路径。给 RasterField 赋一个带用户可控 name 和非默认 driver 的光栅定义时，GDAL 会按攻击者给的路径写文件。因为 RasterField 回退到 CharField 表单字段，注册到 admin 或使用 ModelForm 的模型默认就能到达。官方明确说这只限制服务端文件写，SSRF 仍有可能。</p>
+                        <p>研究者把 sitecustomize.py 写进 worker 当前工作目录，这个目录通常在 sys.path 上，Python 启动就自动导入，早于任何应用代码。下一次 runserver 重载、gunicorn worker fork、cron 或子进程执行，就拿到 Web 用户权限。四个前提里有三个在默认部署下成立，真正的门槛只有 staff 级认证。</p>
+                        <p><strong>值得关注的原因：</strong></p>
+                        <ul>
+                            <li><strong>补丁不完整本身成了风险模式。</strong>只看这个 CVE 修过了不够，得看修复是否覆盖所有赋值路径。</li>
+                            <li><strong>技术细节在补丁之前已公开。</strong>写文件位置和触发路径都在，staff 账号的门槛变得很便宜。</li>
+                            <li><strong>自查成本很低。</strong>grep -r RasterField 你的项目，就能确定是否在范围内。</li>
+                            <li><strong>同一发行版还有六条。</strong>缓存投毒那条升级后不会自动清缓存，需要手动清。</li>
+                            <li><strong>几何字段不受影响。</strong>RasterField 只在 PostGIS 上实现，别把范围扩到整个 GeoDjango。</li>
+                        </ul>
+                    </div>
+                </article>
+
+                <article class="article-card">
+                    <span class="article-number">4</span>
+                    <span class="severity-badge severity-high">事件</span>
+                    <h3 class="article-title">Acronis Backup：进了 KEV，1.9.4 分支却要往回滚</h3>
+                    <div class="article-meta">
+                        <span>CVE-2026-87887 · CVSS 3.1 7.5 · CWE-863</span>
+                        <span class="cvss-score">KEV 期限 12 月 17 日</span>
+                    </div>
+                    <div class="article-body">
+                        <p>CISA 在 12 月 3 日把 CVE-2026-87887 加进 KEV，理由是有在野利用证据。受影响的是 Acronis Backup 的 cPanel &amp; WHM 插件和 Plesk 扩展，错误授权漏洞，未认证远程可读敏感信息，只影响机密性。Acronis 同日发 SEC-12645，说攻击是有限且针对性的，没有公布攻击者、失陷数量或具体泄露内容。</p>
+                        <p>修复版本分两条线。cPanel &amp; WHM 插件修到 1.9.3.1031，Plesk 扩展修到 1.8.12.659。麻烦的是 1.9.4 到 1.9.4.1022 这段没有直接可升的修复版，官方给的替代方案是回滚到 1.9.3.1031。</p>
+                        <p>公告还要求检查保护计划有没有被未授权改动，检查备份作业前后有没有被人插入未安排的命令，审计服务器访问日志。</p>
+                        <p><strong>值得关注的原因：</strong></p>
+                        <ul>
+                            <li><strong>KEV 是确认在野的最强信号。</strong>VulDB 说没有公开利用代码，和 CISA 的判定不矛盾。</li>
+                            <li><strong>升级不等于保持最新版本。</strong>1.9.4 用户要往回滚，常规版本优先级策略会挡住这个动作。</li>
+                            <li><strong>备份组件同时握着数据和权限。</strong>服务托管商是主要目标画像，一台机器可能覆盖多个客户的快照。</li>
+                            <li><strong>同一插件家族的第二条 KEV。</strong>CVE-2026-87886 在 9 月 16 日已入目录，这类面板插件该单独做资产清单。</li>
+                            <li><strong>先识别暴露面。</strong>CISA 要求评估每台资产的互联网暴露程度，联邦机构 12 月 17 日前按 BOD 26-04 处置。</li>
+                        </ul>
+                    </div>
+                </article>
+
+                <article class="article-card">
+                    <span class="article-number">5</span>
+                    <span class="severity-badge severity-high">事件</span>
+                    <h3 class="article-title">设备码钓鱼：468 台恶意设备，改密码清不掉</h3>
+                    <div class="article-meta">
+                        <span>Huntress 12 月 3 日披露 · 11 月窗口</span>
+                        <span class="cvss-score">305 个组织 · 326 个身份</span>
+                    </div>
+                    <div class="article-body">
+                        <p>Huntress 在 11 月观察到 468 次恶意设备注册，涉及 326 个身份、305 个组织。攻击者把设备登录码发给受害者，让对方在微软官方页面完成登录，拿到令牌后用 ROADtools 在租户里注册自己的 Windows 设备，取得主刷新令牌 PRT。后续访问 OneDrive、SharePoint 和 Exchange。</p>
+                        <p>识别特征很整齐。设备名是 MH- 加 16 位大写十六进制字符，上报的 Windows 版本号全是 10.0.19041.928，这是 ROADtools 的默认值。Huntress 看到 46 个不同设备名，有些在最多 24 个不相关组织里重复使用，单台最长用了 10 天。接入 Defender 的那部分租户里，326 个身份只有 25 个触发事件。</p>
+                        <p><strong>值得关注的原因：</strong></p>
+                        <ul>
+                            <li><strong>处置顺序是关键。</strong>先删设备，再吊销会话，最后重置凭据。只改密码，PRT 还在，访问不会被清掉。</li>
+                            <li><strong>登录发生在真实微软页面。</strong>钓鱼对象是用户主动完成一次设备码授权，看域名这条经验在这里失效。</li>
+                            <li><strong>IP 封禁效果有限。</strong>登录走过五个数据中心 IP 和住宅代理出口，每个出口最多服务两个受害者。</li>
+                            <li><strong>规模可能只是下限。</strong>468 是观察到的注册次数，有多少人输入了设备码，Huntress 没有给出。</li>
+                            <li><strong>没有归因。</strong>手法和 Storm-2372 相似，但 Huntress 明确没有挂到任何已知组织名下。</li>
+                        </ul>
+                    </div>
+                </article>
+
+                <article class="article-card">
+                    <span class="article-number">6</span>
+                    <span class="severity-badge severity-medium">事件</span>
+                    <h3 class="article-title">Netkit telnetd：2015 年的一行 Debian 补丁，至今没有修复版</h3>
+                    <div class="article-meta">
+                        <span>CVE-2026-141380 · CVSS 3.1 9.8 研究者评分</span>
+                        <span class="cvss-score">Debian 缺陷单 #1156205 grave</span>
+                    </div>
+                    <div class="article-body">
+                        <p>Liad Levy 在 12 月 2 日的 oss-security 披露这个漏洞。根因是 Debian 2015 年加的补丁 124-support_uservar.diff，编译时带 ACCEPT_USERVAR。Telnet 选项协商阶段，客户端可以把任意环境变量标记为 USERVAR，跳过 envvarok() 白名单。setuid root 的 telnetlogin 在认证完成前就把变量交给 /bin/login。</p>
+                        <p>两条利用路径都需要攻击者在目标上已能写一个文件。telnetd 以 root 运行时可注入 LD_PRELOAD 加载自己的库；非 root 运行时，util-linux 2.40 以上的 login 仍可被操纵跳过 PAM。Levy 在 Debian 13、Ubuntu 25.04、25.10 和 Kali rolling 上验证了无密码 root。Debian 跟踪器把 netkit-telnet-ssl 在所有当前发行版标为受影响，没有修复版本，不在 CISA KEV 里。</p>
+                        <p><strong>值得关注的原因：</strong></p>
+                        <ul>
+                            <li><strong>开放 23 端口不是唯一前提。</strong>还需要一个可写文件，低危文件写问题可以串成完整控制。</li>
+                            <li><strong>发行版补丁变成上游漏洞。</strong>洞在 Debian 自己的补丁里，一藏就是十一年。</li>
+                            <li><strong>现在没有补丁路径。</strong>研究者只给了两个修复建议，都不是已发布的代码。</li>
+                            <li><strong>别和 GNU Inetutils 混淆。</strong>CVE-2026-28372 是另一个漏洞，修了那个不影响这里的 netkit。</li>
+                            <li><strong>处置就是收窄暴露。</strong>关掉 telnetd、封 TCP 23、改用 SSH，等公告明确点名这个 CVE。</li>
+                        </ul>
+                    </div>
+                </article>
+            </div>
+
+            <h3 class="section-header">速览区</h3>
+            <div class="quick-news">
+                <div class="quick-item">
+                    <h4>7. CubeCart：厂商确认在野的零日，修复版发布当天还没挂上</h4>
+                    <p>12 月 2 日维护者发两条 GHSA。GHSA-86w8-pwv3-4vph 是预认证 PHP 对象注入导致 RCE，影响 6.6.0 到 6.8.6，厂商确认当天一台 6.7.5 店铺被攻击：执行命令、往 images/ 放 Web Shell，把版权文本改了放载荷，事后又改回原文。根因是严格会话解码失败后回退到允许所有 PHP 类的老函数，Referer 头被写进会话，sqlSafe() 的 stripslashes() 破坏序列化长度，刚好推进回退分支。另一条 GHSA-jfqc-r63w-28cp 是前台搜索 SQL 注入，CVSS 3.1 7.5，暂无在野报告。两条都还没有 CVE，6.8.7 已打标签发布但公告正文仍写 Not yet released。</p>
+                </div>
+                <div class="quick-item">
+                    <h4>8. SUSE xrdp：远程桌面网关的预认证 RCE</h4>
+                    <p>CVE-2026-41252，CVSS 3.1 9.8，RFB color map 处理在 vnc-any 模式下有堆溢出，可导致拒绝服务或预认证远程代码执行。SUSE 12 月 1 日发 SUSE-SU-2026:5609-1 覆盖 SLE 15 SP4/SP5，12 月 3 日又发 SUSE-SU-2026:5629-1 覆盖 SP6/SP7 与 openSUSE Leap 15.6，两个公告都指向 xrdp 0.9.13.1-150600.15.9.1。有远程桌面网关的先确认 zypper patch 状态。</p>
+                </div>
+                <div class="quick-item">
+                    <h4>9. NVD 窗口里的两条 10.0，都带着前提</h4>
+                    <p>CVE-2026-133300 是 Azure Center for SAP Solutions 的错误授权，未授权攻击者可经网络执行代码，CVSS 10.0。CVE-2026-13136 是 Synology MailPlus Server 4.0.1-21663 与 4.0.1-31663 之前的远程任意文件读写，同样 10.0。同批还有四条 Synology CMS 的 9.9 SQL 注入，描述里写了需要认证。高分不等于无门槛，排期时把向量一起读。</p>
+                </div>
+                <div class="quick-item">
+                    <h4>10. Inception 一天挂出 Yum、KFC 和 AbbVie</h4>
+                    <p>12 月 4 日 01:51 与 01:52 UTC，勒索组织 Inception 在泄漏站先后列出 Yum! Brands / Taco Bell / KFC 与 AbbVie。对 Yum 与 Taco Bell 的声明是 3.22TB、1,419,788 个完整社保号，其中 77,671 名未成年人；KFC 单条列了 238GB OneDrive 内容和 857,182 个 ServiceNow 用户；AbbVie 是 38GB、193,992 名患者记录。期限统一为 12 月 5 日。这些全部是攻击者单方面声明，企业没有确认，Ransomware.live 明确说上榜不等于失陷。</p>
+                </div>
+                <div class="quick-item">
+                    <h4>11. KEV 目录只动了一条</h4>
+                    <p>本地下载的 KEV 目录版本 2026.12.03，共 1,811 条，其中 362 条标记已知勒索利用。12 月 3 日新增只有 CVE-2026-87887，期限 12 月 17 日，勒索关联 unknown，不要求取证分诊。仍在有效期内的还有 TYPO3 CVE-2026-125160（12 月 14 日）、Mitel 一条（12 月 9 日），HFS CVE-2026-61500 的 12 月 3 日期限已经过去。</p>
+                </div>
+                <div class="quick-item">
+                    <h4>12. NVD 窗口统计：1,393 条里有 579 条还没评分</h4>
+                    <p>窗口取 12 月 3 日 00:00 至 12 月 4 日 08:15 UTC。NVD 共收录 1,393 条，814 条有 CVSS 3.x 或 4.0 分数，其中 419 条 ≥7.0、57 条 ≥9.0、2 条 10.0；579 条没有分数。按 CNA 来源统计，内核 CNA 624 条、VulnCheck 163 条、Apache 95 条、IBM 82 条、GitHub 69 条。内核条目多但评分覆盖率低，是这批数据里最容易误读的地方。</p>
+                </div>
+            </div>
+
+            <h3 class="section-header">风险分析</h3>
+            <div class="charts-grid">
+                <div class="chart-container">
+                    <div class="chart-title">事件严重性 × 现实可利用度象限</div>
+                    <div class="mermaid">
+quadrantChart
+    title 今日重点 严重性 × 现实可利用度
+    x-axis "前提未证实或仅研究演示" --> "已在野或已公开 PoC"
+    y-axis "影响有限" --> "影响严重"
+    quadrant-1 "立即处置"
+    quadrant-2 "重点加固"
+    quadrant-3 "持续观察"
+    quadrant-4 "常规跟进"
+    "CODESYS PLC": [0.36, 0.97]
+    "Linux IPv6": [0.10, 0.86]
+    "Django4Shell": [0.62, 0.96]
+    "Acronis KEV": [0.80, 0.58]
+    "设备码钓鱼": [0.82, 0.88]
+    "Netkit telnetd": [0.08, 0.64]
+    "CubeCart 零日": [0.64, 0.74]
+    "xrdp RCE": [0.26, 0.56]
+    "Azure SAP": [0.34, 0.76]
+    "Inception 声明": [0.55, 0.30]
+                    </div>
+                </div>
+                <div class="chart-container">
+                    <div class="chart-title">NVD 窗口 1393 条的构成</div>
+                    <div class="mermaid">
+pie title NVD 12-03 至 12-04 窗口 1393 条的构成
+    "9.0 以上 57 条" : 57
+    "7.0 至 8.9 共 362 条" : 362
+    "低于 7.0 或未评分 974 条" : 974
+                    </div>
+                </div>
+            </div>
+
+            <h3 class="section-header">事件时间线</h3>
+            <div class="timeline-section">
+                <div class="mermaid">
+timeline
+    title 2026年7月至12月4日
+    7月 : CODESYS 问题经 CERT@VDE 报告厂商
+    8月22日 : Jérémy Jean 提交 IPv6 conntrack 修复
+    10月19日 : IPv6 conntrack 修复合入主线
+    11月30日 : CERT@VDE 发布 CODESYS 两份公告
+    12月1日 : SUSE 发布 xrdp 预认证 RCE 修复
+    12月2日 : Limes Security 公开 PLC2SHELL 研究
+    12月2日 : Django 发布三个安全版本
+    12月2日 : Netkit telnetd 漏洞在 oss-security 披露
+    12月3日 : CISA 将 Acronis Backup 漏洞加入 KEV
+    12月4日 : Inception 列出 Yum 与 AbbVie 等受害者
+                </div>
+            </div>
+
+            <h3 class="section-header">相关出处</h3>
+            <div class="references-section">
+                <div class="references-grid">
+                    <div class="reference-item">
+                        <span class="reference-source">CVE / CERT@VDE</span>
+                        <a href="https://www.cve.org/CVERecord?id=CVE-2026-127148">CODESYS CVE-2026-127148 记录</a>
+                    </div>
+
+                    <div class="reference-item">
+                        <span class="reference-source">CERT@VDE</span>
+                        <a href="https://www.certvde.com/en/news-and-events/security-advisories/">VDE-2026-169 与 VDE-2026-170</a>
+                    </div>
+
+                    <div class="reference-item">
+                        <span class="reference-source">ThreatTicker</span>
+                        <a href="https://threatticker.com/news/cert-vde-discloses-cve-2026-127148-a-cvss-9-8-codesys-control-flaw-that-lets">26 款产品与两个修复版本</a>
+                    </div>
+
+                    <div class="reference-item">
+                        <span class="reference-source">Severity Daily</span>
+                        <a href="https://severitydaily.com/codesys-cve-2026-127148-vde-2026-169-170-november-30-2026-plc2shell-december-2-cmpchannelmgr-9-8-vs-9-3-3-5-22-50-shipped-4-24-0-0-planned-december-thirteen-linux-products-no-cpe-persistence-firmware">公告时间线与持久化</a>
+                    </div>
+
+                    <div class="reference-item">
+                        <span class="reference-source">RedEye Security</span>
+                        <a href="https://threat-intelligence.redeyesecurity.com/blog/codesys-control-cve-2026-127148-unauthenticated-rce-2026">PLC2SHELL 研究整理</a>
+                    </div>
+
+                    <div class="reference-item">
+                        <span class="reference-source">The Hacker News</span>
+                        <a href="https://thehackernews.com/2026/12/critical-codesys-flaw-lets-hackers-take.html">CODESYS 漏洞报道</a>
+                    </div>
+
+                    <div class="reference-item">
+                        <span class="reference-source">CVE 记录</span>
+                        <a href="https://www.cve.org/CVERecord?id=CVE-2026-139281">Linux IPv6 漏洞版本范围</a>
+                    </div>
+
+                    <div class="reference-item">
+                        <span class="reference-source">kernel.org</span>
+                        <a href="https://git.kernel.org/stable/c/c540c1de02e9bc08a9880cee39a4757ef23365c9">一行修复提交</a>
+                    </div>
+
+                    <div class="reference-item">
+                        <span class="reference-source">ThreatTicker</span>
+                        <a href="https://threatticker.com/news/red-hat-ships-patch-for-cve-2026-139281-a-20-year-old-linux-kernel-ipv6">RHSA-2026:107608 与发行版状态</a>
+                    </div>
+
+                    <div class="reference-item">
+                        <span class="reference-source">DugganUSA</span>
+                        <a href="https://www.dugganusa.com/post/linux-cve-2026-139281-crafted-ipv6-fragments-slip-past-conntrack-firewall-rules-fixed-kernels-and">评分差异与修复版本核对</a>
+                    </div>
+
+                    <div class="reference-item">
+                        <span class="reference-source">IT之家</span>
+                        <a href="https://news.qq.com/rain/a/20261204A058C800">21 年高龄漏洞中文报道</a>
+                    </div>
+
+                    <div class="reference-item">
+                        <span class="reference-source">Debian</span>
+                        <a href="https://security-tracker.debian.org/tracker/CVE-2026-139281">Debian 漏洞跟踪</a>
+                    </div>
+
+                    <div class="reference-item">
+                        <span class="reference-source">Django 官方</span>
+                        <a href="https://www.djangoproject.com/weblog/2026/dec/02/security-releases/">12 月 2 日安全公告</a>
+                    </div>
+
+                    <div class="reference-item">
+                        <span class="reference-source">Django4Shell</span>
+                        <a href="https://django4shell.com/">研究者项目页</a>
+                    </div>
+
+                    <div class="reference-item">
+                        <span class="reference-source">The Hacker News</span>
+                        <a href="https://thehackernews.com/2026/12/new-django4shell-vulnerability-enables.html">四个前提与利用链</a>
+                    </div>
+
+                    <div class="reference-item">
+                        <span class="reference-source">Django 文档</span>
+                        <a href="https://docs.djangoproject.com/en/stable/ref/contrib/gis/gdal/#security-considerations">GDAL 光栅安全注意事项</a>
+                    </div>
+
+                    <div class="reference-item">
+                        <span class="reference-source">NVD</span>
+                        <a href="https://nvd.nist.gov/vuln/detail/CVE-2026-124827">CVE-2026-124827 记录</a>
+                    </div>
+
+                    <div class="reference-item">
+                        <span class="reference-source">CISA</span>
+                        <a href="https://www.cisa.gov/known-exploited-vulnerabilities-catalog?search_api_fulltext=CVE-2026-87887">Acronis KEV 目录条目</a>
+                    </div>
+
+                    <div class="reference-item">
+                        <span class="reference-source">Five Nines</span>
+                        <a href="https://www.thefivenines.com/security/cisa-adds-acronis-backup-flaw-to-known-exploited-catalog">KEV 收录与修复构建</a>
+                    </div>
+
+                    <div class="reference-item">
+                        <span class="reference-source">MLQ.ai</span>
+                        <a href="https://mlq.ai/news/acronis-cpanel-and-plesk-backup-bug-cve-2026-87887-hits-kev-list/">SEC-12645 与回滚建议</a>
+                    </div>
+
+                    <div class="reference-item">
+                        <span class="reference-source">NVD</span>
+                        <a href="https://nvd.nist.gov/vuln/detail/CVE-2026-87887">CVE-2026-87887 记录</a>
+                    </div>
+
+                    <div class="reference-item">
+                        <span class="reference-source">Huntress</span>
+                        <a href="https://www.huntress.com/blog/device-code-phishing-m365-registrations">设备码钓鱼原始报告</a>
+                    </div>
+
+                    <div class="reference-item">
+                        <span class="reference-source">cyfar</span>
+                        <a href="https://cyfar.ca/posts/m365-device-code-phishing-campaign-leads-to-hundreds-of-rogue-entra-id-registrations">IOC 与 ATT&amp;CK 映射</a>
+                    </div>
+
+                    <div class="reference-item">
+                        <span class="reference-source">CIO Monitor</span>
+                        <a href="https://ciomonitor.com/articles/rogue-device-wave-hits-305-entra-tenants-survives-password-resets">处置顺序与规模</a>
+                    </div>
+
+                    <div class="reference-item">
+                        <span class="reference-source">Brandefense</span>
+                        <a href="https://brandefense.io/security-news/huntress-entra-device-code-phishing">独立转述与检测建议</a>
+                    </div>
+
+                    <div class="reference-item">
+                        <span class="reference-source">oss-security</span>
+                        <a href="https://www.openwall.com/lists/oss-security/2026/12/02/4">Netkit telnetd 原始披露</a>
+                    </div>
+
+                    <div class="reference-item">
+                        <span class="reference-source">Debian</span>
+                        <a href="https://security-tracker.debian.org/tracker/CVE-2026-141380">netkit-telnet-ssl 跟踪</a>
+                    </div>
+
+                    <div class="reference-item">
+                        <span class="reference-source">Debian</span>
+                        <a href="https://bugs.debian.org/1156205">缺陷单 #1156205</a>
+                    </div>
+
+                    <div class="reference-item">
+                        <span class="reference-source">PlayCISO</span>
+                        <a href="https://playciso.com/blog/netkit-telnetd-cve-2026-141380-root">两条利用路径与发行版范围</a>
+                    </div>
+
+                    <div class="reference-item">
+                        <span class="reference-source">Daily Security Review</span>
+                        <a href="https://dailysecurityreview.com/resources/netkit-telnetd-flaw-cve-2026-141380-gives-remote-root-on-linux">技术机制整理</a>
+                    </div>
+
+                    <div class="reference-item">
+                        <span class="reference-source">GitHub Advisory</span>
+                        <a href="https://github.com/advisories/GHSA-86w8-pwv3-4vph">CubeCart 预认证 RCE</a>
+                    </div>
+
+                    <div class="reference-item">
+                        <span class="reference-source">SECNEWS</span>
+                        <a href="https://secnews.co.uk/2026/12/cubecart-zero-day-ghsa-86w8-pwv3-4vph-web-shells-sql-injection">CubeCart 在野攻击与回退路径</a>
+                    </div>
+
+                    <div class="reference-item">
+                        <span class="reference-source">GitHub Advisory</span>
+                        <a href="https://github.com/advisories/GHSA-jfqc-r63w-28cp">CubeCart 搜索 SQL 注入</a>
+                    </div>
+
+                    <div class="reference-item">
+                        <span class="reference-source">LWN</span>
+                        <a href="https://lwn.net/Articles/1111010">SUSE-SU-2026:5609-1 xrdp 公告</a>
+                    </div>
+
+                    <div class="reference-item">
+                        <span class="reference-source">SUSE</span>
+                        <a href="https://www.suse.com/security/cve/CVE-2026-41252.html">CVE-2026-41252 官方页面</a>
+                    </div>
+
+                    <div class="reference-item">
+                        <span class="reference-source">NVD</span>
+                        <a href="https://nvd.nist.gov/vuln/detail/CVE-2026-133300">Azure SAP 满分漏洞</a>
+                    </div>
+
+                    <div class="reference-item">
+                        <span class="reference-source">NVD</span>
+                        <a href="https://nvd.nist.gov/vuln/detail/CVE-2026-13136">Synology MailPlus 任意文件读写</a>
+                    </div>
+
+                    <div class="reference-item">
+                        <span class="reference-source">QPulse</span>
+                        <a href="https://qpulse.quasarcybertech.com/news/9766/inception-ransomware-group-claims-breach-of-yum-brands-and-taco-bell-corporation">Inception 对 Yum 的声明</a>
+                    </div>
+
+                    <div class="reference-item">
+                        <span class="reference-source">QPulse</span>
+                        <a href="https://qpulse.quasarcybertech.com/news/9767/inception-ransomware-group-claims-data-theft-from-abbvie-inc">Inception 对 AbbVie 的声明</a>
+                    </div>
+
+                    <div class="reference-item">
+                        <span class="reference-source">HackerFeeds</span>
+                        <a href="https://hackerfeeds.com/ransomware/kfc-corporation-by-inception-t01zu">Inception 对 KFC 的声明</a>
+                    </div>
+
+                    <div class="reference-item">
+                        <span class="reference-source">CISA</span>
+                        <a href="https://www.cisa.gov/sites/default/files/feeds/known_exploited_vulnerabilities.json">KEV 目录 JSON 数据源</a>
+                    </div>
+
+                    <div class="reference-item">
+                        <span class="reference-source">NVD API</span>
+                        <a href="https://services.nvd.nist.gov/rest/json/cves/2.0?pubStartDate=2026-12-03T00:00:00.000&amp;pubEndDate=2026-12-04T08:15:00.000">本期统计窗口接口</a>
+                    </div>
+
+                </div>
+            </div>
+        </div>
+
+        <footer class="newspaper-footer">
+            <div class="footer-logo">AI城 · 网安日报</div>
+            <p class="footer-disclaimer">免责声明：本报告基于公开信息整理。CVE-2026-139281 的 CVSS 评分在 Red Hat、SUSE 与 Canonical 之间不一致，各口径并列，不合并成一个数字。Netkit telnetd 的 9.8 为研究者自评，NVD 当时没有记录。CubeCart 两条公告没有 CVE 编号，在野攻击为企业自述。Inception 勒索组织列出的 Yum、KFC 与 AbbVie 数据规模全部是攻击者单方面声明，相关企业均未确认。设备码钓鱼活动 Huntress 没有给出归因结论，本报告不作推断。本文不转述任何涉华涉台归因结论。
+                <br>
+                每日精选 · 值得关注 | 2026年12月4日
+            </p>
+        </footer>
+    </div>
+
+    <script>
+        mermaid.initialize({
+            startOnLoad: true,
+            theme: 'default',
+            securityLevel: 'loose',
+            fontFamily: 'Noto Serif SC, Georgia, serif'
+        });
+    </script>
+</body>
+</html>
