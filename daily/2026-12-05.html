@@ -1,0 +1,1002 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>网安日报速递 · 2026年12月5日（第234期）</title>
+    <script src="https://cdn.jsdelivr.net/npm/mermaid@10/dist/mermaid.min.js"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@400;600;700;900&family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400&display=swap');
+
+        :root {
+            --ink-black: #1a1a1a;
+            --ink-dark: #2d2d2d;
+            --paper-cream: #f5f0e8;
+            --paper-aged: #e8e0d0;
+            --accent-red: #c41e3a;
+            --accent-orange: #e85d04;
+            --accent-gold: #c9a227;
+            --border-dark: #3d3d3d;
+            --border-light: #b8b0a0;
+            --shadow-dark: rgba(0,0,0,0.3);
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            background: var(--ink-black);
+            font-family: 'Noto Serif SC', 'Georgia', serif;
+            color: var(--ink-black);
+            line-height: 1.8;
+            padding: 20px;
+        }
+
+        .newspaper {
+            max-width: 1200px;
+            margin: 0 auto;
+            background: var(--paper-cream);
+            box-shadow: 0 0 60px rgba(0,0,0,0.5), 0 0 120px rgba(0,0,0,0.3);
+            border: 3px solid var(--border-dark);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .newspaper::before {
+            content: '';
+            position: absolute;
+            top: 0; left: 0; right: 0; bottom: 0;
+            background:
+                radial-gradient(ellipse at 10% 10%, rgba(139,90,43,0.1) 0%, transparent 50%),
+                radial-gradient(ellipse at 90% 90%, rgba(139,90,43,0.15) 0%, transparent 50%),
+                radial-gradient(ellipse at 50% 50%, rgba(0,0,0,0.02) 0%, transparent 70%);
+            pointer-events: none;
+            z-index: 1;
+        }
+
+        /* ========== Masthead ========== */
+        .masthead {
+            background: var(--ink-black);
+            color: var(--paper-cream);
+            padding: 30px 40px 20px;
+            text-align: center;
+            border-bottom: 4px double var(--accent-gold);
+            position: relative;
+        }
+        .masthead::after {
+            content: '';
+            position: absolute;
+            bottom: -8px; left: 0; right: 0;
+            height: 2px;
+            background: var(--accent-red);
+        }
+        .newspaper-title {
+            font-family: 'Playfair Display', 'Noto Serif SC', serif;
+            font-size: 3.5em;
+            font-weight: 900;
+            letter-spacing: 8px;
+            text-transform: uppercase;
+            margin: 10px 0;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.5);
+            background: linear-gradient(180deg, #fff 0%, #d4c5a0 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        .newspaper-subtitle {
+            font-size: 1.2em;
+            letter-spacing: 12px;
+            color: var(--accent-gold);
+            margin-bottom: 10px;
+        }
+
+        /* ========== Edition Info ========== */
+        .edition-info {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 10px 40px;
+            background: var(--paper-aged);
+            border-bottom: 2px solid var(--border-light);
+            font-size: 0.85em;
+            color: var(--ink-dark);
+        }
+        .edition-date { font-weight: 700; color: var(--accent-red); }
+        .edition-number { font-style: italic; }
+
+        /* ========== Keywords Banner ========== */
+        .keywords-banner {
+            background: linear-gradient(90deg, var(--accent-red), var(--accent-orange));
+            color: white;
+            padding: 12px 40px;
+            font-size: 0.95em;
+            letter-spacing: 2px;
+        }
+        .keywords-banner strong { margin-right: 10px; }
+
+        /* ========== Content ========== */
+        .content-wrapper {
+            padding: 30px 40px;
+            position: relative;
+            z-index: 2;
+        }
+
+        /* ========== Headlines ========== */
+        .headline-section {
+            margin-bottom: 40px;
+            border-bottom: 3px solid var(--ink-black);
+            padding-bottom: 30px;
+        }
+        .main-headline {
+            font-family: 'Playfair Display', 'Noto Serif SC', serif;
+            font-size: 2.8em;
+            font-weight: 900;
+            line-height: 1.2;
+            margin-bottom: 15px;
+            color: var(--ink-black);
+            border-left: 6px solid var(--accent-red);
+            padding-left: 20px;
+        }
+        .sub-headline {
+            font-size: 1.4em;
+            color: var(--ink-dark);
+            font-style: italic;
+            margin-bottom: 20px;
+            padding-left: 26px;
+        }
+
+        /* ========== Article Grid ========== */
+        .articles-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 30px;
+            margin-bottom: 40px;
+        }
+        .article-card {
+            border: 1px solid var(--border-light);
+            padding: 25px;
+            background: rgba(255,255,255,0.5);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            position: relative;
+        }
+        .article-card:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 30px var(--shadow-dark);
+        }
+        .article-card.featured {
+            grid-column: span 2;
+            border: 2px solid var(--accent-red);
+            background: linear-gradient(135deg, rgba(196,30,58,0.05) 0%, rgba(255,255,255,0.8) 100%);
+        }
+        .article-number {
+            position: absolute;
+            top: -15px; left: 20px;
+            background: var(--ink-black);
+            color: var(--accent-gold);
+            width: 35px; height: 35px;
+            display: flex; align-items: center; justify-content: center;
+            font-weight: 900; font-size: 1.1em;
+            border-radius: 50%;
+        }
+
+        /* ========== Severity Badges ========== */
+        .severity-badge {
+            display: inline-block;
+            padding: 3px 12px;
+            font-size: 0.75em;
+            font-weight: 700;
+            letter-spacing: 1px;
+            margin-bottom: 10px;
+            text-transform: uppercase;
+        }
+        .severity-critical { background: var(--accent-red); color: white; }
+        .severity-high { background: var(--accent-orange); color: white; }
+        .severity-medium { background: var(--accent-gold); color: var(--ink-black); }
+
+        /* ========== Article Content ========== */
+        .article-title {
+            font-family: 'Playfair Display', 'Noto Serif SC', serif;
+            font-size: 1.5em;
+            font-weight: 700;
+            line-height: 1.3;
+            margin-bottom: 12px;
+            color: var(--ink-black);
+        }
+        .article-meta {
+            font-size: 0.85em;
+            color: var(--ink-dark);
+            margin-bottom: 15px;
+            padding-bottom: 10px;
+            border-bottom: 1px solid var(--border-light);
+        }
+        .cvss-score {
+            display: inline-block;
+            background: var(--ink-black);
+            color: var(--accent-red);
+            padding: 2px 10px;
+            font-weight: 700;
+            font-size: 0.9em;
+            margin-left: 10px;
+        }
+        .article-body {
+            font-size: 0.95em;
+            line-height: 1.9;
+            color: var(--ink-dark);
+        }
+        .article-body p { margin-bottom: 12px; text-indent: 2em; }
+        .article-body ul, .article-body ol { margin: 10px 0; padding-left: 2em; }
+        .article-body li { margin-bottom: 5px; }
+
+        /* ========== Section Headers ========== */
+        .section-header {
+            font-family: 'Playfair Display', 'Noto Serif SC', serif;
+            font-size: 1.8em;
+            font-weight: 700;
+            color: var(--ink-black);
+            border-bottom: 3px solid var(--ink-black);
+            padding-bottom: 10px;
+            margin: 40px 0 25px;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+        .section-header::before {
+            content: '\00A7';
+            color: var(--accent-red);
+            font-size: 1.2em;
+        }
+
+        /* ========== Quick News ========== */
+        .quick-news {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 20px;
+            margin-bottom: 40px;
+        }
+        .quick-item {
+            padding: 20px;
+            border-left: 4px solid var(--accent-orange);
+            background: rgba(232,93,4,0.05);
+        }
+        .quick-item h4 { font-size: 1.1em; margin-bottom: 8px; color: var(--ink-black); }
+        .quick-item p { font-size: 0.9em; color: var(--ink-dark); }
+
+        /* ========== Charts ========== */
+        .charts-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 30px;
+            margin-bottom: 40px;
+        }
+        .chart-container {
+            border: 1px solid var(--border-light);
+            padding: 20px;
+            background: white;
+            text-align: center;
+        }
+        .chart-title {
+            font-weight: 700;
+            margin-bottom: 15px;
+            font-size: 1.1em;
+            color: var(--ink-black);
+        }
+        .mermaid { display: flex; justify-content: center; }
+
+        /* ========== Attack Flow ========== */
+        .attack-flow {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin: 20px 0;
+            padding: 20px;
+            background: rgba(0,0,0,0.03);
+            border-radius: 4px;
+        }
+        .flow-step {
+            background: var(--ink-black);
+            color: var(--paper-cream);
+            padding: 8px 16px;
+            font-size: 0.85em;
+            position: relative;
+        }
+        .flow-step::after {
+            content: '\2192';
+            position: absolute;
+            right: -20px; top: 50%;
+            transform: translateY(-50%);
+            color: var(--accent-red);
+            font-weight: 700;
+        }
+        .flow-step:last-child::after { display: none; }
+        .flow-step.critical { background: var(--accent-red); }
+
+        /* ========== Tables ========== */
+        .affected-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 15px 0;
+        }
+        .affected-table th {
+            background: var(--ink-black);
+            color: var(--paper-cream);
+            padding: 10px;
+            text-align: left;
+        }
+        .affected-table td {
+            padding: 10px;
+            border-bottom: 1px solid var(--border-light);
+        }
+        .affected-table tr:hover { background: rgba(232,93,4,0.05); }
+        .risk-high { color: var(--accent-red); font-weight: 700; }
+        .risk-medium { color: var(--accent-orange); font-weight: 700; }
+
+        /* ========== References ========== */
+        .references-section {
+            background: var(--paper-aged);
+            padding: 30px;
+            margin-top: 40px;
+            border-top: 4px double var(--ink-black);
+        }
+        .references-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 15px;
+        }
+        .reference-item {
+            font-size: 0.8em;
+            padding: 10px;
+            background: white;
+            border: 1px solid var(--border-light);
+        }
+        .reference-item a {
+            color: var(--accent-red);
+            text-decoration: none;
+            word-break: break-all;
+        }
+        .reference-item a:hover { text-decoration: underline; }
+        .reference-source {
+            font-weight: 700;
+            color: var(--ink-dark);
+            display: block;
+            margin-bottom: 5px;
+        }
+
+        /* ========== Footer ========== */
+        .newspaper-footer {
+            background: var(--ink-black);
+            color: var(--paper-cream);
+            padding: 30px 40px;
+            text-align: center;
+            border-top: 4px double var(--accent-gold);
+        }
+        .footer-logo {
+            font-family: 'Playfair Display', 'Noto Serif SC', serif;
+            font-size: 1.5em;
+            font-weight: 700;
+            margin-bottom: 10px;
+        }
+        .footer-disclaimer {
+            font-size: 0.85em;
+            color: rgba(245,240,232,0.7);
+            max-width: 800px;
+            margin: 0 auto;
+            line-height: 1.6;
+        }
+
+        /* ========== Responsive ========== */
+        @media (max-width: 1024px) {
+            .articles-grid { grid-template-columns: repeat(2, 1fr); }
+            .article-card.featured { grid-column: span 2; }
+        }
+        @media (max-width: 768px) {
+            body { padding: 10px; }
+            .newspaper-title { font-size: 2em; letter-spacing: 4px; }
+            .main-headline { font-size: 1.8em; }
+            .articles-grid { grid-template-columns: 1fr; }
+            .article-card.featured { grid-column: span 1; }
+            .quick-news { grid-template-columns: 1fr; }
+            .charts-grid { grid-template-columns: 1fr; }
+            .references-grid { grid-template-columns: 1fr; }
+            .edition-info { flex-direction: column; gap: 10px; }
+            .content-wrapper { padding: 20px; }
+            .masthead { padding: 20px; }
+        }
+        @media print {
+            body { background: white; padding: 0; }
+            .newspaper { box-shadow: none; border: none; }
+            .article-card:hover { transform: none; box-shadow: none; }
+        }
+    </style>
+
+<body>
+    <div class="newspaper">
+        <header class="masthead">
+            <div class="newspaper-subtitle">AI城 · 网络安全</div>
+            <h1 class="newspaper-title">网安日报速递</h1>
+            <div class="newspaper-subtitle">CYBERSECURITY DAILY EXPRESS</div>
+        </header>
+
+                        <div class="edition-info">
+            <span class="edition-date">2026年12月5日 星期六</span>
+            <span class="edition-number">第 234 期 | 总第 234 期</span>
+            <span>每日精选 · 值得关注</span>
+        </div>
+
+        <div class="keywords-banner">
+            <strong>今日关键词：</strong>构建代理被冒名只隔了一天 · 一千次攻击不在任何名单里 · 升级之后还得手改配置才算修好 · 模板作者也摸到了命令执行 · 备份服务器不收十三点零补丁 · 一千四百万条会员不在支付库里
+        </div>
+
+        <div class="content-wrapper">
+
+            <div class="headline-section">
+                <h2 class="main-headline">名单之外，攻击已经在跑</h2>
+                <p class="sub-headline">披露一天后构建代理就被冒名顶替 · 医疗系统一个月挨了一千多次攻击 · 进了 KEV 还得手改配置 · 模板作者也够到了系统命令</p>
+            </div>
+
+            <div class="articles-grid">
+
+                <article class="article-card featured">
+                    <span class="article-number">1</span>
+                    <span class="severity-badge severity-critical">严重</span>
+                    <h3 class="article-title">TeamCity：披露后一天，构建代理就被人冒名顶替</h3>
+                    <div class="article-body">
+                    <div class="article-meta">
+                        <span>CVE-2026-136858</span>
+                        <span class="cvss-score">CVSS 3.1 9.1 · JetBrains 12 月 2 日公告</span>
+                    </div>
+                        <p>JetBrains 在 12 月 2 日披露 TeamCity On-Premises 的认证绕过。研究者 Jiawei Guo 在 11 月 24 日私下报告。问题出在构建代理注册环节，能通过 HTTP 或 HTTPS 访问服务器的未认证攻击者，可以冒充一个已经授权的构建代理。所有本地部署版本都在影响范围内，TeamCity Cloud 由厂商自动处理，厂商称云环境未发现利用迹象。</p>
+                        <p>拿到代理身份之后，攻击者接手原本分配给该代理的构建任务，读取传给构建步骤的密钥，改构建结果和制品。下游构建如果消费这些制品，就等于在信任链里插入了攻击者的代码。官方给的排查点很具体：<em>teamcity-server.log</em> 里出现已有代理 ID 但令牌非空、且与正常令牌不同的记录，就可能是尝试接管。</p>
+                        <p>12 月 3 日，watchTowr 在 Attacker Eye 蜜罐网络抓到在野利用，距离公告约一天。攻击者先猜已有构建代理的 ID 编号，编号规律简单时门槛很低。watchTowr 还说同一攻击者此前成功利用过 PAN-OS 的 PHP2Shell。截至 12 月 4 日版本的 KEV 目录，CVE-2026-136858 并未收录。</p>
+                    <div class="mermaid">
+flowchart LR
+    A[攻击者访问 HTTP 服务] --> B[绕过代理注册认证]
+    B --> C[猜已有代理 ID]
+    C --> D[冒充授权构建代理]
+    D --> E[接收构建与密钥]
+    E --> F[篡改制品回传流水线]
+    F --> G[下游构建执行恶意代码]
+                    </div>
+                        <p><strong>值得关注的原因：</strong></p>
+                        <ul>
+                            <li><strong>披露到利用只有一天。</strong> 厂商公告当天写的是尚未发现在野利用，这个结论的有效期就是几个小时，不能当成排期依据。</li>
+                            <li><strong>影响的是交付链，不是单台服务器。</strong> 构建密钥泄露和被改写的制品会往下游所有消费者扩散，优先级应按发布流水线来定。</li>
+                            <li><strong>有免重启的补丁插件。</strong> 升级到 2026.1.7、2026.2.3 或 2026.3 是完整修复；2021.2 及以上可以先装安全补丁插件，不必等维护窗口。</li>
+                            <li><strong>临时缓解要落在路径上。</strong> 官方建议把 <em>/app/agents</em> 及其子路径限制为可信代理 IP，并把服务器和代理分机部署。</li>
+                            <li><strong>KEV 没收录不代表不紧急。</strong> 这一条目前靠蜜罐遥测证明在野，盯单一名单会漏掉它。</li>
+                        </ul>
+                    </div>
+                </article>
+
+                <article class="article-card">
+                    <span class="article-number">2</span>
+                    <span class="severity-badge severity-critical">严重</span>
+                    <h3 class="article-title">OpenEMR：八条洞，1,053 次攻击，四分钟拿走凭据并种下 webshell</h3>
+                    <div class="article-body">
+                    <div class="article-meta">
+                        <span>VulnCheck 12 月 4 日研究</span>
+                        <span class="cvss-score">八个 CVE · 修复版本 8.5.0</span>
+                    </div>
+                        <p>VulnCheck 在 11 月把 vulnerable 容器投放到七个国家的蜜罐网络，11 月 9 日到 27 日共记录 1,053 次针对 OpenEMR 的攻击，来源 12 个 IP。最早一批 CVE 在 11 月 8 日分配，攻击在第二天就到了。八个漏洞里六个是 11 月新编号，另外两个来自 2026 年早些时候。</p>
+                        <p>攻击量最大的是 SQL 注入 CVE-2026-124469，594 次，占 56%。攻击者先请求 <em>CHANGELOG.md</em> 确认版本，用默认的 <em>admin:pass</em> 登录，再进入 fee sheet 页面构造时间盲注，逐字符读取 MySQL 版本、库名和 <em>users_secure</em> 表里的 bcrypt 哈希。瑞士的一个 IP 在 11 月 17 日一天打出 637 次事件，其中 594 次都是这条 SQLi。它发出的请求带着 <em>OpenEMR-CVE-2026-124469-PoC/1.0 (authorised-lab)</em> 这样的 UA，VulnCheck 判断可能是被说服成在做授权测试的 LLM，这只是研究者的推断，不是归因结论。</p>
+                        <p>另一条线是 FaxSMS 模块的 <em>disposeDocument</em> 任意文件读写。11 月 10 日的一个四分钟窗口里，攻击者先试了三个安装路径读取 <em>sqlconf.php</em> 拿到明文数据库口令，再用 <em>action=setup</em> 写入 <em><?php echo "XVOK".(7*7); ?></em> 测试 shell，读回确认，然后把同样的内容铺到另外三个目录。之后有人把可执行命令的 webshell 写进 Smarty 模板缓存目录，混在合法的编译模板里。</p>
+                        <p>同一个瑞士 IP 还用了 6 次命令注入 CVE-2026-32238。它先跑 <em>id</em>、<em>uname -a</em> 和下载工具探测，再从自己的服务器拉脚本执行。脚本带重启循环，若以 root 运行，会把名为 <em>crawler-fleet</em> 的 ed25519 公钥写进 <em>/root/.ssh/authorized_keys</em>。VulnCheck 说这是成规模的持久化设施，不是 PoC。</p>
+                    <div class="mermaid">
+sequenceDiagram
+    participant A as 攻击者
+    participant O as OpenEMR 实例
+    participant C as 攻击者服务器
+    A->>O: 读取 CHANGELOG 确认版本
+    A->>O: 用 admin:pass 登录
+    A->>O: fee sheet 时间盲注取 bcrypt 哈希
+    A->>O: disposeDocument 读 sqlconf.php
+    O-->>A: 明文数据库口令
+    A->>O: action=setup 写 PHP 测试文件
+    A->>O: 读回确认并铺开 webshell
+    A->>O: CVE-2026-32238 命令注入
+    O->>C: 拉取持久化脚本
+    C-->>O: SSH 公钥与重启守护
+                    </div>
+                        <p><strong>值得关注的原因：</strong></p>
+                        <ul>
+                            <li><strong>CISA KEV 里一条都没有。</strong> VulnCheck 在 11 月 30 日核对过，八个漏洞和过去十年两百多条 OpenEMR CVE 都不在目录里。只按 KEV 排工单，这套系统会一直隐形。</li>
+                            <li><strong>默认值本身就是入口。</strong> 594 次 SQLi 来自一个用默认账号口令登录的地址。升级之前先改默认口令、限制互联网暴露，比等补丁窗口更实际。</li>
+                            <li><strong>四分钟够做完一整轮入侵。</strong> 凭据读取、写 shell、验证都在自动化脚本里，人工响应的时间窗基本不存在。</li>
+                            <li><strong>8.3.0 不是终点。</strong> 八个洞里七个在 8.3.0 修掉，CVE-2026-126443 要 8.5.0。只升到 8.3.0 会留一个 Patient Finder 授权缺口。</li>
+                            <li><strong>查后门不能只查 webshell。</strong> 报告里的 SSH 公钥、<em>flock</em> 守护脚本和 Smarty 缓存里的假模板都需要单独排查，数据库口令也要轮换。</li>
+                        </ul>
+                    </div>
+                </article>
+
+                <article class="article-card">
+                    <span class="article-number">3</span>
+                    <span class="severity-badge severity-critical">严重</span>
+                    <h3 class="article-title">CISA KEV 新增三条：身份系统进了目录，期限只有三天</h3>
+                    <div class="article-body">
+                    <div class="article-meta">
+                        <span>CVE-2026-80325 / CVE-2026-80326 / CVE-2026-139934</span>
+                        <span class="cvss-score">12 月 4 日收录 · 12 月 7 日到期</span>
+                    </div>
+                        <p>本地下载的 KEV 目录版本是 2026.12.04，共 1,814 条，12 月 4 日新增三条。两条属于 Ping Identity 的 PingIDM，一条属于微软 Azure API Management，整改期限统一为 12 月 7 日，并带取证分诊要求。</p>
+                        <p>PingIDM 的两条都在 12 月 2 日进入 NVD。CVE-2026-80325 是权限分配错误，已认证用户可以借策略对象校验在 IDM 服务器上执行任意脚本，Ping 给 CVSS 4.0 9.3，NVD 的 3.1 评分是 9.9。CVE-2026-80326 是权限保留缺陷，低权限用户复制受管对象就能绕过字段级访问控制，进而提权，厂商和 NVD 分别给 9.3 和 8.8。两条都需要账号，但在开放自助注册的 PingIDM 上，"已认证"可能意味着任何注册过的外部用户。</p>
+                        <p>升级规则值得单独看。NVD 记录写明，8.1.2、8.0.3 和 7.5.4 的全新安装默认不受 CVE-2026-80325 影响，但原地升级到这些版本还需要改配置。把版本号改成合规，不等于把旧配置带来的入口关掉。CVE-2026-80326 在 7.0 至 7.4 分支的公开记录里也没有给出修复版本。</p>
+                        <p>第三条 CVE-2026-139934 是 Azure API Management 的不正确授权，NVD 给 CVSS 3.1 9.8，未经授权的攻击者可以跨网络提权。它是云服务平台侧的问题，但历史泄露的凭据不会因为平台修补就自动失效，盘点时要把租户里的密钥和集成账号一起纳入轮换范围。</p>
+                    <div class="mermaid">
+flowchart TD
+    A[12月4日 KEV 新增三条] --> B[PingIDM 策略校验执行脚本]
+    A --> C[PingIDM 复制对象绕过字段权限]
+    A --> D[Azure APIM 授权错误提权]
+    B --> E[已有账号即可触发]
+    C --> E
+    E --> F[升级并改配置才可关闭入口]
+    D --> G[平台修复后仍需轮换凭据]
+    F --> H[12月7日联邦整改期限]
+    G --> H
+                    </div>
+                        <p><strong>值得关注的原因：</strong></p>
+                        <ul>
+                            <li><strong>期限只有三天。</strong> 从 12 月 4 日收录到 12 月 7 日到期，中间还隔着周末，取证分诊也要在期限内安排。</li>
+                            <li><strong>升级与配置是两步。</strong> 只核对版本号，会把升级后的存量实例误判为安全。</li>
+                            <li><strong>身份系统被拿下等于下游全开。</strong> PingIDM 负责账号供给和角色同步，一个应用内的提权会扩散到它写过的所有系统。</li>
+                            <li><strong>平台侧修复不替代租户侧动作。</strong> APIM 条目尤其需要单独确认凭据是否已经轮换。</li>
+                            <li><strong>KEV 没有写攻击者身份。</strong> CISA 只给出在野证据，不说明是谁、针对谁，不应对外扩写成归因结论。</li>
+                        </ul>
+                    </div>
+                </article>
+
+                <article class="article-card">
+                    <span class="article-number">4</span>
+                    <span class="severity-badge severity-critical">严重</span>
+                    <h3 class="article-title">dotCMS：一天 107 条 CVE，模板作者也能执行系统命令</h3>
+                    <div class="article-body">
+                    <div class="article-meta">
+                        <span>NVD 12 月 4 日窗口</span>
+                        <span class="cvss-score">安全公告 SI-82 / SI-88 / SI-159 / SI-166 / SI-171</span>
+                    </div>
+                        <p>在 12 月 4 日 00:00 到 12 月 5 日 06:00 UTC 的窗口里，NVD 收到 107 条来自 <em>security@dotcms.com</em> 的 dotCMS 记录，是本窗口条目最多的 CNA 之一。分散在多个公告里的高分问题，指向同一个事实：CMS 里能写模板、能发内容的人，比管理员想象得更接近服务器本身。</p>
+                        <p>CVE-2026-126099 是 Velocity 沙箱逃逸，CVSS 4.0 9.4。后端用户只要有编辑模板、容器或挂件的权限，不需要 CMS 管理员或 Scripting Developer 角色，就能通过容器对象拿到内嵌脚本解释器，执行任意 Java 代码和系统命令。原始链在 26.10.19-01 被挡住，其余到达容器对象的路径在 26.11.06-03 之后才关闭。</p>
+                        <p>CVE-2026-115523 同为 9.4，影响从至少 4.1.0 到 26.10.13-01。只有发布队列或维护工具权限的后端用户，可以自己设定 push-publish 端点的认证密钥，再把包写到 bundle 目录之外，以 dotCMS 服务账号执行代码。修复版本是 26.10.19-01 和 25.07.10 LTS v22。</p>
+                        <p>另外三条把信任边界摊得更清楚。CVE-2026-115977 的 SAML 插件默认 Validation Type 是 None，跳过签名和断言校验，未认证攻击者可以登录成任意用户，修复在 26.10.22-01 与 LTS v24。CVE-2026-126106 的本地密码校验在账号存储值不是当前安全哈希格式时会直接放行，SAML 开通的账号和部分 LDAP、CAS 账号受影响，修复在 26.11.09-01。CVE-2026-126111 的 XSLT 工具在 Java 21 及更早版本默认允许扩展函数，26.11.02-01 起强制安全处理。</p>
+                    <div class="mermaid">
+flowchart TD
+    A[后端内容编辑权限] --> B[编辑模板或容器]
+    B --> C[Velocity 沙箱未挡住容器对象]
+    C --> D[拿到脚本解释器]
+    D --> E[执行 Java 代码与系统命令]
+    A --> F[发布队列权限]
+    F --> G[自设 push-publish 认证密钥]
+    G --> H[写包到 bundle 目录外]
+    H --> E
+    I[SAML 默认不验签] --> J[登录成任意账号]
+    J --> E
+                    </div>
+                        <p><strong>值得关注的原因：</strong></p>
+                        <ul>
+                            <li><strong>每个洞的修复版本都不一样。</strong> 26.10.19-01、26.10.22-01、26.11.02-01、26.11.06-03、26.11.09-01 各管一段，工单上写一个"升级到最新版"还不够，LTS 分支要单独对 v21、v22、v24。</li>
+                            <li><strong>不需要管理员就能到 RCE。</strong> SI-159 明确写了不需要 Scripting Developer 角色，内容团队账号就是起点。</li>
+                            <li><strong>单点登录配置可能反而降低门槛。</strong> SI-88 和 SI-166 都跟外部身份有关，SAML 不是默认启用，但一旦启用又没有改默认值，风险直接落到未认证入口。</li>
+                            <li><strong>Java 运行时版本影响可利用性。</strong> 同一份代码在 Java 25 上默认拦住 XSLT 扩展函数，在 Java 21 上可直接执行，升级 JVM 与升级应用要分开记录。</li>
+                            <li><strong>这批公告未报告在野利用。</strong> 目前属于高严重性、有大量细节、修复版本明确的状态，不是已确认被攻击的事件。</li>
+                        </ul>
+                    </div>
+                </article>
+
+                <article class="article-card">
+                    <span class="article-number">5</span>
+                    <span class="severity-badge severity-critical">严重</span>
+                    <h3 class="article-title">Veeam KB4948：公告扩到 24 条，13.0.x 明确不补</h3>
+                    <div class="article-body">
+                    <div class="article-meta">
+                        <span>2026 年 12 月 1 日公告更新</span>
+                        <span class="cvss-score">修复版本 13.1.2 build 13.1.2.57</span>
+                    </div>
+                        <p>Veeam 在 10 月 27 日发布 KB4948，12 月 1 日一次性补进 20 条 13.1.2 已修复的漏洞，公告合计 24 条，其中 7 条严重级。13.1.2 在 10 月 27 日就发布了，补丁先于漏洞公告一个多月。公告写明部分漏洞也影响 13.0.3，但 Veeam 不会为 13.0.x 出安全补丁。</p>
+                        <p>最重的是 CVE-2026-108144，CVSS 4.0 9.5。在 Enterprise Manager 注册处于 pending 状态时，证书更新服务无需认证就能访问，而且信任调用方自己提交的证书指纹，攻击者可以注册自己的证书为签名密钥，再代它申请访问令牌，拿到备份管理员权限。</p>
+                        <p>CVE-2026-108145 让 Backup Operator 在备份服务器上以 Veeam Backup Service 权限执行命令，CVE-2026-87904 让同一角色经 SSH 文件传输接口把文件写到任意路径并以 SYSTEM 执行代码。CVE-2026-93025 让 Backup Viewer 恢复配置数据库里保存的凭据。CVE-2026-93027 是 CVE-2026-21670 的部分修复，Backup Viewer 可以让保存的 SSH 凭据去攻击者的服务器认证，Backup Operator 可以在被管 Linux 主机上以 root 执行命令。CVE-2026-105479 在 Linux 备份服务器和 Software Appliance 上，让持有 Updater 令牌的人以 root 执行命令，因为更新包里的文件在签名校验之前就被处理。</p>
+                    <div class="mermaid">
+flowchart LR
+    A[备份服务器暴露] --> B[低权限角色或令牌]
+    B --> C[注册证书 申请管理员令牌]
+    B --> D[SSH 接口读写任意路径]
+    B --> E[更新包先验文件后验签名]
+    C --> F[备份管理员权限]
+    D --> G[以 SYSTEM 或 root 执行]
+    E --> G
+    F --> H[窃取全环境凭据]
+    G --> H
+                    </div>
+                        <p><strong>值得关注的原因：</strong></p>
+                        <ul>
+                            <li><strong>13.0.x 没有补丁可选。</strong> 还在 13.0.3 的环境只能升级到 13.1.2 或更高，不能按"打补丁"排期。</li>
+                            <li><strong>读权限也能变成凭据泄露。</strong> Backup Viewer 原本只是查看作业，现在可以拿走配置库里的保存凭据，角色收紧要和升级一起做。</li>
+                            <li><strong>备份系统是全域凭据仓库。</strong> 它一旦被接管，攻击者拿到的不是一台服务器的权限，而是它能访问的所有被管主机。</li>
+                            <li><strong>补丁早于公告并不等于风险低。</strong> 有攻击者逆向补丁差分的能力，公告发布后未升级的实例暴露面会立刻上升。</li>
+                            <li><strong>公告没有报告在野利用。</strong> 12 月 4 日版本的 KEV 新增也没有 Veeam，当前应按高危未利用处理，不要写成已遭攻击。</li>
+                        </ul>
+                    </div>
+                </article>
+
+                <article class="article-card">
+                    <span class="article-number">6</span>
+                    <span class="severity-badge severity-high">事件</span>
+                    <h3 class="article-title">Woolworths：一千四百万条会员记录，不在支付系统里</h3>
+                    <div class="article-body">
+                    <div class="article-meta">
+                        <span>2026 年 12 月 4 日公司公告</span>
+                        <span class="cvss-score">无 CVE</span>
+                    </div>
+                        <p>Woolworths Group 在 12 月 4 日发布声明，确认网络犯罪分子未经授权访问了集团的客户数据库。数据库里约有 1,400 万条澳大利亚会员和客户记录，实际受影响人数还在评估。作为预防，Everyday Rewards 的 App 和网站访问被限制，数据库已隔离并保持离线直到调查结束。</p>
+                        <p>被访问的数据包括姓名、出生日期、地址、邮箱、电话和 Everyday Rewards 卡号。公司明确说信用卡信息、银行信息、密码没有受到影响，驾照和护照等政府证件也不在其中，新西兰客户不受影响。公司已通知澳大利亚网络安全中心和澳大利亚信息专员办公室，并和外部安全专家一起调查。在当天下午的记者会上，CEO Amanda Bardwell 表示截至当时没有收到赎金要求，公司政策是不支付赎金。</p>
+                    <div class="mermaid">
+flowchart LR
+    A[客户数据库被未授权访问] --> B[会员身份与联系方式]
+    A --> C[Everyday Rewards 卡号]
+    B --> D[可用于钓鱼与身份冒用]
+    C --> D
+    E[密码 银行卡 银行信息] --> F[公司确认未涉及]
+    G[新西兰客户] --> F
+    A --> H[App 与网站限制访问]
+    H --> I[数据库隔离并离线]
+    I --> J[通知 ACSC 与 OAIC]
+                    </div>
+                        <p><strong>值得关注的原因：</strong></p>
+                        <ul>
+                            <li><strong>受影响的不是支付库。</strong> 会员和忠诚度数据库常常不在支付系统那套严格控制之下，但姓名、生日、地址、电话加会员号已经足够支撑可信的钓鱼话术。</li>
+                            <li><strong>"约 1,400 万条记录"不是已确认的受害人数。</strong> 公司说的是数据库规模，实际受影响成员仍在评估，两个数字不能混用。</li>
+                            <li><strong>没有被勒索不代表没有风险。</strong> 截至公告当天没有赎金要求，只说明当时的状态，后续披露仍可能变化。</li>
+                            <li><strong>隔离与离线是当下动作，不是事后结论。</strong> App 和网站被限制访问说明数据库仍是调查对象，会员积分余额是限制访问的直接原因之一。</li>
+                            <li><strong>联系信息泄露的下游是通信欺诈。</strong> 官方提醒客户警惕要求提供密码或点击链接的消息，这类提醒应该由企业主动发出，而不是等客户自己猜。</li>
+                        </ul>
+                    </div>
+                </article>
+
+            </div>
+
+            <h3 class="section-header">速览区</h3>
+            <div class="quick-news">
+                <div class="quick-item">
+                    <h4>7. ZKTeco BioTime Pro：两条 9.3，补丁在 11 月就发了</h4>
+                    <p>Mandiant 在 12 月 4 日公开 MNDT-2026-0053 和 MNDT-2026-0055。CVE-2026-118323 是语言管理接口命令注入，CVSS 4.0 9.3，受测版本 1.0.6.5 在认证之前就发放 CSRF token，<em>POST /base/save_translate_language/</em> 不需要登录，服务以 LocalSystem 运行，拿到 token 后一个 POST 就是系统权限命令执行。CVE-2026-118325 是密码重置令牌校验里的硬编码密钥和 IV，攻击者从可执行文件读出常量即可绕过认证拿管理员权限。ZKTeco 在 11 月 18 日发布 BioTime Pro 2.0.2，报告 9 月 24 日提交，10 月 20 日确认。公告发布距补丁已过两周多，考勤门禁系统要先查版本再查日志。</p>
+                </div>
+                <div class="quick-item">
+                    <h4>8. 4G USB 网卡里有一直在线的厂商后门</h4>
+                    <p>CVE-2026-105103 和 CVE-2026-105104 都是 CVSS 3.1 9.8，影响 Elinktek UZ801 的 UFI003S_V03_ZX_DD_250226 及更早固件。NVD 描述写明设备每 24 小时自动连接 <em>imei.elinktek.cn:8090</em>，上报 IMEI、ICCID、MAC、序列号、固件版本和 WiFi SSID，C2 可以远程重启、恢复出厂、改管理口令和 WiFi 口令。C2 API 不认证，知道 IMEI 和序列号就能拿到 MQTT 凭据，经 1883 端口双向通信。另一条是全部设备共用且用户无法修改的硬编码口令。NVD 明确把它写成有意后门而非软件缺陷。这类设备常见于便携上网和临时监控场景，处置不是升级，而是替换并排查同型号。</p>
+                </div>
+                <div class="quick-item">
+                    <h4>9. AI 工具链四连：默认开启的入口比模型更危险</h4>
+                    <p>CVE-2026-145359 是 MCPJungle 0.1.11 到 0.4.7 的 <em>POST /init</em> 缺少认证，CVSS 4.0 9.2，未认证者可以初始化企业模式服务器、拿管理员令牌或切到开发模式关掉认证，再注册 STDIO MCP 服务器执行代码。CVE-2026-145360 是 bb-browser 0.12.0 到 0.14.2 的 Hub 模式把 browser clip 注册成 <em>tokenProtected false</em>，CVSS 9.1，可调用 eval、读 cookie、用 <em>file://</em> 打开本地文件。CVE-2026-145055 是 PraisonAI 多个包的不安全默认配置，CVSS 4.0 9.3，内置服务监听所有接口、文件与 fetch 助手缺少隔离、项目配置被默认信任。CVE-2026-145153 是 LangChain4j 元数据过滤器注入，CVSS 4.0 9.2，可从 pgvector、Milvus 等向量库跨租户读文档或删行。四条都在 12 月 4 日进入 NVD，目前没有确认在野利用。</p>
+                </div>
+                <div class="quick-item">
+                    <h4>10. D-Link DIR-505：Web 接口栈溢出，9.3</h4>
+                    <p>CVE-2026-144884，CVSS 4.0 9.3，影响 DIR-505 1.10B02。<em>webfile_cgi.cgi</em> 的 <em>get_input_entries</em> 在处理输入时可触发基于栈的缓冲区溢出。这类老款 SOHO 路由器常被留在分支机构或家庭办公点，管理界面一旦对外可见，就没有"内网设备"这层默认保护。排查时要同时确认固件版本和管理口暴露面。</p>
+                </div>
+                <div class="quick-item">
+                    <h4>11. 今天的高分条目里，两条满分需看清前提</h4>
+                    <p>CVE-2026-133300 是 Azure Center for SAP Solutions 的不正确授权，CVSS 3.1 10.0，未授权攻击者可跨网络执行代码。CVE-2026-130609 是 DİA ERP 的不可信数据反序列化，CVSS 3.1 10.0，NVD 在 12 月 4 日 12:18 UTC 收录。同日 CVE-2026-121827 是 ManageEngine Applications Manager 182800 及更早版本管理套接字里的远程命令执行，9.8。满分描述的是缺陷本身，是否可远程直接利用仍要看产品部署位置和前置条件。</p>
+                </div>
+                <div class="quick-item">
+                    <h4>12. NVD 窗口统计：784 条里有 138 条还没评分</h4>
+                    <p>窗口取 12 月 4 日 00:00 至 12 月 5 日 06:00 UTC。NVD 共收录 784 条，646 条有 CVSS 3.x 或 4.0 分数，其中 230 条在 7.0 至 8.9 之间，44 条在 9.0 及以上，含 2 条 10.0；372 条低于 7.0，138 条没有分数。按 CNA 来源统计，VulnCheck 255 条、dotCMS 107 条、内核 CNA 64 条、GitHub 45 条、Drupal 45 条。dotCMS 一家占了本窗口 13.6%，集中披露会让按天做趋势的图表突然凸起，别把它读成"漏洞突然变多"。 ---</p>
+                </div>
+            </div>
+
+            <h3 class="section-header">风险分析</h3>
+            <div class="charts-grid">
+                <div class="chart-container">
+                    <div class="chart-title">事件严重性 × 现实可利用度象限</div>
+                    <div class="mermaid">
+quadrantChart
+    title 今日重点 严重性 × 现实可利用度
+    x-axis "前提未证实或仅研究演示" --> "已在野或已公开 PoC"
+    y-axis "影响有限" --> "影响严重"
+    quadrant-1 "立即处置"
+    quadrant-2 "重点加固"
+    quadrant-3 "持续观察"
+    quadrant-4 "常规跟进"
+    "TeamCity 代理冒名": [0.97, 0.92]
+    "OpenEMR 八个洞": [0.99, 0.96]
+    "PingIDM 进 KEV": [0.93, 0.86]
+    "Azure APIM 提权": [0.90, 0.80]
+    "dotCMS 模板逃逸": [0.35, 0.93]
+    "Veeam 十三点零": [0.30, 0.88]
+    "Woolworths 泄露": [0.72, 0.62]
+    "ZKTeco 命令注入": [0.26, 0.85]
+    "UZ801 厂商后门": [0.82, 0.78]
+    "AI 工具链默认配置": [0.38, 0.72]
+                    </div>
+                </div>
+                <div class="chart-container">
+                    <div class="chart-title">NVD 窗口 784 条的构成</div>
+                    <div class="mermaid">
+pie title NVD 12-04 至 12-05 窗口 784 条的构成
+    "9.0 以上 44 条" : 44
+    "7.0 至 8.9 共 230 条" : 230
+    "低于 7.0 或未评分 510 条" : 510
+                    </div>
+                </div>
+            </div>
+
+            <h3 class="section-header">事件时间线</h3>
+            <div class="timeline-section">
+                    <div class="mermaid">
+timeline
+    title 2026年9月至12月5日
+    9月24日 : Mandiant 向 ZKTeco 报告问题
+    10月27日 : Veeam 发布 13.1.2
+    11月8日 : OpenEMR 首批 CVE 分配
+    11月18日 : ZKTeco 发布 2.0.2
+    11月24日 : TeamCity 研究者私下报告
+    12月2日 : JetBrains 与 Ping 发布漏洞公告
+    12月3日 : watchTowr 蜜罐抓到 TeamCity 在野利用
+    12月4日 : CISA KEV 新增三条
+    12月4日 : VulnCheck 公开 OpenEMR 攻击数据
+    12月4日 : Woolworths 确认客户数据库被访问
+    12月5日 : NVD 窗口内 dotCMS 记录达到 107 条
+                    </div>
+            </div>
+
+            <h3 class="section-header">相关出处</h3>
+            <div class="references-section">
+                <div class="references-grid">
+                    <div class="reference-item">
+                        <span class="reference-source">JetBrains</span>
+                        <a href="https://blog.jetbrains.com/teamcity/2026/12/cve-2026-136858/">官方公告 CVE-2026-136858</a>
+                    </div>
+
+                    <div class="reference-item">
+                        <span class="reference-source">NVD</span>
+                        <a href="https://nvd.nist.gov/vuln/detail/CVE-2026-136858">CVE-2026-136858 记录</a>
+                    </div>
+
+                    <div class="reference-item">
+                        <span class="reference-source">SecurityWeek</span>
+                        <a href="https://www.securityweek.com/jetbrains-teamcity-vulnerability-exploited-one-day-after-disclosure/">对 watchTowr 在野利用的报道</a>
+                    </div>
+
+                    <div class="reference-item">
+                        <span class="reference-source">watchTowr</span>
+                        <a href="https://watchtowr.com/intelligence/jetbrains-teamcity-authentication-bypass-cve-2026-136858/">情报页</a>
+                    </div>
+
+                    <div class="reference-item">
+                        <span class="reference-source">代理</span>
+                        <a href="https://cyber-threat.net/teamcity-cve-2026-136858-exploited">ID 猜测与日志排查要点</a>
+                    </div>
+
+                    <div class="reference-item">
+                        <span class="reference-source">VulnCheck</span>
+                        <a href="https://www.vulncheck.com/blog/openemr-under-siege">原始研究报告</a>
+                    </div>
+
+                    <div class="reference-item">
+                        <span class="reference-source">VulnCheck</span>
+                        <a href="https://www.vulncheck.com/kev">KEV 说明</a>
+                    </div>
+
+                    <div class="reference-item">
+                        <span class="reference-source">OpenEMR</span>
+                        <a href="https://github.com/openemr/openemr/releases/tag/v8_5_0">8.5.0 发布页</a>
+                    </div>
+
+                    <div class="reference-item">
+                        <span class="reference-source">Dataminr</span>
+                        <a href="https://www.dataminr.com/resources/intel-brief/open-emr-exploitation/">对八个漏洞与修复版本的整理</a>
+                    </div>
+
+                    <div class="reference-item">
+                        <span class="reference-source">IT</span>
+                        <a href="https://itbusinessdigest.com/openemr-exploited-flaws-fixed-version">Business Digest 对 8.3.0 与 8.5.0 差异的整理</a>
+                    </div>
+
+                    <div class="reference-item">
+                        <span class="reference-source">CVE-2026-124469</span>
+                        <a href="https://nvd.nist.gov/vuln/detail/CVE-2026-124469">记录</a>
+                    </div>
+
+                    <div class="reference-item">
+                        <span class="reference-source">CISA</span>
+                        <a href="https://www.cisa.gov/sites/default/files/feeds/known_exploited_vulnerabilities.json">KEV 目录 JSON 数据源</a>
+                    </div>
+
+                    <div class="reference-item">
+                        <span class="reference-source">CISA</span>
+                        <a href="https://www.cisa.gov/known-exploited-vulnerabilities-catalog">KEV 目录页</a>
+                    </div>
+
+                    <div class="reference-item">
+                        <span class="reference-source">NVD</span>
+                        <a href="https://nvd.nist.gov/vuln/detail/CVE-2026-80325">CVE-2026-80325 记录</a>
+                    </div>
+
+                    <div class="reference-item">
+                        <span class="reference-source">NVD</span>
+                        <a href="https://nvd.nist.gov/vuln/detail/CVE-2026-80326">CVE-2026-80326 记录</a>
+                    </div>
+
+                    <div class="reference-item">
+                        <span class="reference-source">Ping</span>
+                        <a href="https://support.pingidentity.com/s/article/PingIDM-SECADV202607">Identity 公告 PingIDM-SECADV202607</a>
+                    </div>
+
+                    <div class="reference-item">
+                        <span class="reference-source">PingIDM</span>
+                        <a href="https://playciso.com/blog/pingidm-cve-2026-80325-80326-kev">版本与配置变更整理</a>
+                    </div>
+
+                    <div class="reference-item">
+                        <span class="reference-source">NVD</span>
+                        <a href="https://nvd.nist.gov/vuln/detail/CVE-2026-139934">CVE-2026-139934 记录</a>
+                    </div>
+
+                    <div class="reference-item">
+                        <span class="reference-source">微软</span>
+                        <a href="https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-139934">MSRC CVE-2026-139934</a>
+                    </div>
+
+                    <div class="reference-item">
+                        <span class="reference-source">dotCMS</span>
+                        <a href="https://dev.dotcms.com/docs/manage/access-and-security/security-and-privacy/known-security-issues">已知安全问题索引</a>
+                    </div>
+
+                    <div class="reference-item">
+                        <span class="reference-source">SI-159</span>
+                        <a href="https://dev.dotcms.com/docs/manage/access-and-security/security-and-privacy/known-security-issues?issueNumber=SI-159">模板沙箱逃逸</a>
+                    </div>
+
+                    <div class="reference-item">
+                        <span class="reference-source">SI-82</span>
+                        <a href="https://dev.dotcms.com/docs/manage/access-and-security/security-and-privacy/known-security-issues?issueNumber=SI-82">push-publish 越权写文件</a>
+                    </div>
+
+                    <div class="reference-item">
+                        <span class="reference-source">SI-88</span>
+                        <a href="https://dev.dotcms.com/docs/manage/access-and-security/security-and-privacy/known-security-issues?issueNumber=SI-88">SAML 响应校验</a>
+                    </div>
+
+                    <div class="reference-item">
+                        <span class="reference-source">SI-166</span>
+                        <a href="https://dev.dotcms.com/docs/manage/access-and-security/security-and-privacy/known-security-issues?issueNumber=SI-166">本地密码校验绕过</a>
+                    </div>
+
+                    <div class="reference-item">
+                        <span class="reference-source">SI-171</span>
+                        <a href="https://dev.dotcms.com/docs/manage/access-and-security/security-and-privacy/known-security-issues?issueNumber=SI-171">XSLT 安全处理</a>
+                    </div>
+
+                    <div class="reference-item">
+                        <span class="reference-source">NVD</span>
+                        <a href="https://nvd.nist.gov/vuln/detail/CVE-2026-126099">CVE-2026-126099 记录</a>
+                    </div>
+
+                    <div class="reference-item">
+                        <span class="reference-source">NVD</span>
+                        <a href="https://nvd.nist.gov/vuln/detail/CVE-2026-115523">CVE-2026-115523 记录</a>
+                    </div>
+
+                    <div class="reference-item">
+                        <span class="reference-source">Veeam</span>
+                        <a href="https://www.veeam.com/kb4948">官方公告 KB4948</a>
+                    </div>
+
+                    <div class="reference-item">
+                        <span class="reference-source">NVD</span>
+                        <a href="https://nvd.nist.gov/vuln/detail/CVE-2026-108144">CVE-2026-108144 记录</a>
+                    </div>
+
+                    <div class="reference-item">
+                        <span class="reference-source">NVD</span>
+                        <a href="https://nvd.nist.gov/vuln/detail/CVE-2026-87904">CVE-2026-87904 记录</a>
+                    </div>
+
+                    <div class="reference-item">
+                        <span class="reference-source">NVD</span>
+                        <a href="https://nvd.nist.gov/vuln/detail/CVE-2026-93027">CVE-2026-93027 记录</a>
+                    </div>
+
+                    <div class="reference-item">
+                        <span class="reference-source">NVD</span>
+                        <a href="https://nvd.nist.gov/vuln/detail/CVE-2026-105479">CVE-2026-105479 记录</a>
+                    </div>
+
+                    <div class="reference-item">
+                        <span class="reference-source">KB4948</span>
+                        <a href="https://orbitaley.com/news/veeam-fixes-six-critical-backup-replication-flaws-that-can-hand-attackers-the-1rl0x">二十条新增漏洞的技术整理</a>
+                    </div>
+
+                    <div class="reference-item">
+                        <span class="reference-source">Woolworths</span>
+                        <a href="https://woolworthsgroup.com.au/au/en/our-newsroom/media-releases/latest-news/2026/woolworths-group-cyber-incident.html">Group 12 月 4 日官方声明与问答</a>
+                    </div>
+
+                    <div class="reference-item">
+                        <span class="reference-source">ABC</span>
+                        <a href="https://newsapp.abc.net.au/news/2026-12-04/woolworths-database-hacked-cyber-criminals/107463078">News 报道与记者会信息</a>
+                    </div>
+
+                    <div class="reference-item">
+                        <span class="reference-source">中央社中文报道</span>
+                        <a href="https://www.cna.com.tw/news/aopl/202612040138.aspx"></a>
+                    </div>
+
+                    <div class="reference-item">
+                        <span class="reference-source">Mandiant</span>
+                        <a href="https://github.com/mandiant/Vulnerability-Disclosures/blob/master/2026/MNDT-2026-0053.md">MNDT-2026-0053</a>
+                    </div>
+
+                    <div class="reference-item">
+                        <span class="reference-source">Mandiant</span>
+                        <a href="https://github.com/mandiant/Vulnerability-Disclosures/blob/master/2026/MNDT-2026-0055.md">MNDT-2026-0055</a>
+                    </div>
+
+                    <div class="reference-item">
+                        <span class="reference-source">NVD</span>
+                        <a href="https://nvd.nist.gov/vuln/detail/CVE-2026-105103">CVE-2026-105103 记录</a>
+                    </div>
+
+                    <div class="reference-item">
+                        <span class="reference-source">NVD</span>
+                        <a href="https://nvd.nist.gov/vuln/detail/CVE-2026-105104">CVE-2026-105104 记录</a>
+                    </div>
+
+                    <div class="reference-item">
+                        <span class="reference-source">NVD</span>
+                        <a href="https://nvd.nist.gov/vuln/detail/CVE-2026-145359">CVE-2026-145359 记录</a>
+                    </div>
+
+                    <div class="reference-item">
+                        <span class="reference-source">NVD</span>
+                        <a href="https://nvd.nist.gov/vuln/detail/CVE-2026-145360">CVE-2026-145360 记录</a>
+                    </div>
+
+                    <div class="reference-item">
+                        <span class="reference-source">NVD</span>
+                        <a href="https://nvd.nist.gov/vuln/detail/CVE-2026-145055">CVE-2026-145055 记录</a>
+                    </div>
+
+                    <div class="reference-item">
+                        <span class="reference-source">NVD</span>
+                        <a href="https://nvd.nist.gov/vuln/detail/CVE-2026-145153">CVE-2026-145153 记录</a>
+                    </div>
+
+                    <div class="reference-item">
+                        <span class="reference-source">NVD</span>
+                        <a href="https://nvd.nist.gov/vuln/detail/CVE-2026-144884">CVE-2026-144884 记录</a>
+                    </div>
+
+                    <div class="reference-item">
+                        <span class="reference-source">NVD</span>
+                        <a href="https://nvd.nist.gov/vuln/detail/CVE-2026-133300">CVE-2026-133300 记录</a>
+                    </div>
+
+                    <div class="reference-item">
+                        <span class="reference-source">NVD</span>
+                        <a href="https://nvd.nist.gov/vuln/detail/CVE-2026-121827">CVE-2026-121827 记录</a>
+                    </div>
+
+                    <div class="reference-item">
+                        <span class="reference-source">NVD</span>
+                        <a href="https://services.nvd.nist.gov/rest/json/cves/2.0/?pubStartDate=2026-12-04T00:00:00.000&amp;pubEndDate=2026-12-05T06:00:00.000">CVE 2.0 API 本期统计窗口</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <footer class="newspaper-footer">
+            <div class="footer-logo">AI城 · 网安日报</div>
+            <p class="footer-disclaimer">免责声明：本报告基于公开信息整理。TeamCity 在野利用来自 watchTowr 蜜罐遥测，CVE-2026-136858 截至 12 月 4 日版 KEV 目录尚未收录。OpenEMR 数据来自 VulnCheck 蜜罐研究，其中关于 LLM 参与的描述是研究者推断，不是归因结论。CISA KEV 只给出在野证据，不说明攻击者身份，本报告不作归因。dotCMS、Veeam 与 ZKTeco 的公告均未报告在野利用。Woolworths 的会员记录规模是数据库量级，实际受影响人数仍在评估，截至公告当天没有赎金要求。本文不转述任何涉华涉台归因结论。
+                <br>
+                每日精选 · 值得关注 | 2026年12月5日
+            </p>
+        </footer>
+    </div>
+
+    <script>
+        mermaid.initialize({
+            startOnLoad: true,
+            theme: 'default',
+            securityLevel: 'loose',
+            fontFamily: 'Noto Serif SC, Georgia, serif'
+        });
+    </script>
+</body>
+</html>
