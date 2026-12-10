@@ -1,0 +1,861 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>网安日报速递 · 2026年12月10日（第239期）</title>
+    <script src="https://cdn.jsdelivr.net/npm/mermaid@10/dist/mermaid.min.js"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@400;600;700;900&family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400&display=swap');
+
+        :root {
+            --ink-black: #1a1a1a;
+            --ink-dark: #2d2d2d;
+            --paper-cream: #f5f0e8;
+            --paper-aged: #e8e0d0;
+            --accent-red: #c41e3a;
+            --accent-orange: #e85d04;
+            --accent-gold: #c9a227;
+            --border-dark: #3d3d3d;
+            --border-light: #b8b0a0;
+            --shadow-dark: rgba(0,0,0,0.3);
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            background: var(--ink-black);
+            font-family: 'Noto Serif SC', 'Georgia', serif;
+            color: var(--ink-black);
+            line-height: 1.8;
+            padding: 20px;
+        }
+
+        .newspaper {
+            max-width: 1200px;
+            margin: 0 auto;
+            background: var(--paper-cream);
+            box-shadow: 0 0 60px rgba(0,0,0,0.5), 0 0 120px rgba(0,0,0,0.3);
+            border: 3px solid var(--border-dark);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .newspaper::before {
+            content: '';
+            position: absolute;
+            top: 0; left: 0; right: 0; bottom: 0;
+            background:
+                radial-gradient(ellipse at 10% 10%, rgba(139,90,43,0.1) 0%, transparent 50%),
+                radial-gradient(ellipse at 90% 90%, rgba(139,90,43,0.15) 0%, transparent 50%),
+                radial-gradient(ellipse at 50% 50%, rgba(0,0,0,0.02) 0%, transparent 70%);
+            pointer-events: none;
+            z-index: 1;
+        }
+
+        /* ========== Masthead ========== */
+        .masthead {
+            background: var(--ink-black);
+            color: var(--paper-cream);
+            padding: 30px 40px 20px;
+            text-align: center;
+            border-bottom: 4px double var(--accent-gold);
+            position: relative;
+        }
+        .masthead::after {
+            content: '';
+            position: absolute;
+            bottom: -8px; left: 0; right: 0;
+            height: 2px;
+            background: var(--accent-red);
+        }
+        .newspaper-title {
+            font-family: 'Playfair Display', 'Noto Serif SC', serif;
+            font-size: 3.5em;
+            font-weight: 900;
+            letter-spacing: 8px;
+            text-transform: uppercase;
+            margin: 10px 0;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.5);
+            background: linear-gradient(180deg, #fff 0%, #d4c5a0 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        .newspaper-subtitle {
+            font-size: 1.2em;
+            letter-spacing: 12px;
+            color: var(--accent-gold);
+            margin-bottom: 10px;
+        }
+
+        /* ========== Edition Info ========== */
+        .edition-info {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 10px 40px;
+            background: var(--paper-aged);
+            border-bottom: 2px solid var(--border-light);
+            font-size: 0.85em;
+            color: var(--ink-dark);
+        }
+        .edition-date { font-weight: 700; color: var(--accent-red); }
+        .edition-number { font-style: italic; }
+
+        /* ========== Keywords Banner ========== */
+        .keywords-banner {
+            background: linear-gradient(90deg, var(--accent-red), var(--accent-orange));
+            color: white;
+            padding: 12px 40px;
+            font-size: 0.95em;
+            letter-spacing: 2px;
+        }
+        .keywords-banner strong { margin-right: 10px; }
+
+        /* ========== Content ========== */
+        .content-wrapper {
+            padding: 30px 40px;
+            position: relative;
+            z-index: 2;
+        }
+
+        /* ========== Headlines ========== */
+        .headline-section {
+            margin-bottom: 40px;
+            border-bottom: 3px solid var(--ink-black);
+            padding-bottom: 30px;
+        }
+        .main-headline {
+            font-family: 'Playfair Display', 'Noto Serif SC', serif;
+            font-size: 2.8em;
+            font-weight: 900;
+            line-height: 1.2;
+            margin-bottom: 15px;
+            color: var(--ink-black);
+            border-left: 6px solid var(--accent-red);
+            padding-left: 20px;
+        }
+        .sub-headline {
+            font-size: 1.4em;
+            color: var(--ink-dark);
+            font-style: italic;
+            margin-bottom: 20px;
+            padding-left: 26px;
+        }
+
+        /* ========== Article Grid ========== */
+        .articles-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 30px;
+            margin-bottom: 40px;
+        }
+        .article-card {
+            border: 1px solid var(--border-light);
+            padding: 25px;
+            background: rgba(255,255,255,0.5);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            position: relative;
+        }
+        .article-card:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 30px var(--shadow-dark);
+        }
+        .article-card.featured {
+            grid-column: span 2;
+            border: 2px solid var(--accent-red);
+            background: linear-gradient(135deg, rgba(196,30,58,0.05) 0%, rgba(255,255,255,0.8) 100%);
+        }
+        .article-number {
+            position: absolute;
+            top: -15px; left: 20px;
+            background: var(--ink-black);
+            color: var(--accent-gold);
+            width: 35px; height: 35px;
+            display: flex; align-items: center; justify-content: center;
+            font-weight: 900; font-size: 1.1em;
+            border-radius: 50%;
+        }
+
+        /* ========== Severity Badges ========== */
+        .severity-badge {
+            display: inline-block;
+            padding: 3px 12px;
+            font-size: 0.75em;
+            font-weight: 700;
+            letter-spacing: 1px;
+            margin-bottom: 10px;
+            text-transform: uppercase;
+        }
+        .severity-critical { background: var(--accent-red); color: white; }
+        .severity-high { background: var(--accent-orange); color: white; }
+        .severity-medium { background: var(--accent-gold); color: var(--ink-black); }
+
+        /* ========== Article Content ========== */
+        .article-title {
+            font-family: 'Playfair Display', 'Noto Serif SC', serif;
+            font-size: 1.5em;
+            font-weight: 700;
+            line-height: 1.3;
+            margin-bottom: 12px;
+            color: var(--ink-black);
+        }
+        .article-meta {
+            font-size: 0.85em;
+            color: var(--ink-dark);
+            margin-bottom: 15px;
+            padding-bottom: 10px;
+            border-bottom: 1px solid var(--border-light);
+        }
+        .cvss-score {
+            display: inline-block;
+            background: var(--ink-black);
+            color: var(--accent-red);
+            padding: 2px 10px;
+            font-weight: 700;
+            font-size: 0.9em;
+            margin-left: 10px;
+        }
+        .article-body {
+            font-size: 0.95em;
+            line-height: 1.9;
+            color: var(--ink-dark);
+        }
+        .article-body p { margin-bottom: 12px; text-indent: 2em; }
+        .article-body ul, .article-body ol { margin: 10px 0; padding-left: 2em; }
+        .article-body li { margin-bottom: 5px; }
+
+        /* ========== Section Headers ========== */
+        .section-header {
+            font-family: 'Playfair Display', 'Noto Serif SC', serif;
+            font-size: 1.8em;
+            font-weight: 700;
+            color: var(--ink-black);
+            border-bottom: 3px solid var(--ink-black);
+            padding-bottom: 10px;
+            margin: 40px 0 25px;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+        .section-header::before {
+            content: '\00A7';
+            color: var(--accent-red);
+            font-size: 1.2em;
+        }
+
+        /* ========== Quick News ========== */
+        .quick-news {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 20px;
+            margin-bottom: 40px;
+        }
+        .quick-item {
+            padding: 20px;
+            border-left: 4px solid var(--accent-orange);
+            background: rgba(232,93,4,0.05);
+        }
+        .quick-item h4 { font-size: 1.1em; margin-bottom: 8px; color: var(--ink-black); }
+        .quick-item p { font-size: 0.9em; color: var(--ink-dark); }
+
+        /* ========== Charts ========== */
+        .charts-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 30px;
+            margin-bottom: 40px;
+        }
+        .chart-container {
+            border: 1px solid var(--border-light);
+            padding: 20px;
+            background: white;
+            text-align: center;
+        }
+        .chart-title {
+            font-weight: 700;
+            margin-bottom: 15px;
+            font-size: 1.1em;
+            color: var(--ink-black);
+        }
+        .mermaid { display: flex; justify-content: center; }
+
+        /* ========== Attack Flow ========== */
+        .attack-flow {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin: 20px 0;
+            padding: 20px;
+            background: rgba(0,0,0,0.03);
+            border-radius: 4px;
+        }
+        .flow-step {
+            background: var(--ink-black);
+            color: var(--paper-cream);
+            padding: 8px 16px;
+            font-size: 0.85em;
+            position: relative;
+        }
+        .flow-step::after {
+            content: '\2192';
+            position: absolute;
+            right: -20px; top: 50%;
+            transform: translateY(-50%);
+            color: var(--accent-red);
+            font-weight: 700;
+        }
+        .flow-step:last-child::after { display: none; }
+        .flow-step.critical { background: var(--accent-red); }
+
+        /* ========== Tables ========== */
+        .affected-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 15px 0;
+        }
+        .affected-table th {
+            background: var(--ink-black);
+            color: var(--paper-cream);
+            padding: 10px;
+            text-align: left;
+        }
+        .affected-table td {
+            padding: 10px;
+            border-bottom: 1px solid var(--border-light);
+        }
+        .affected-table tr:hover { background: rgba(232,93,4,0.05); }
+        .risk-high { color: var(--accent-red); font-weight: 700; }
+        .risk-medium { color: var(--accent-orange); font-weight: 700; }
+
+        /* ========== References ========== */
+        .references-section {
+            background: var(--paper-aged);
+            padding: 30px;
+            margin-top: 40px;
+            border-top: 4px double var(--ink-black);
+        }
+        .references-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 15px;
+        }
+        .reference-item {
+            font-size: 0.8em;
+            padding: 10px;
+            background: white;
+            border: 1px solid var(--border-light);
+        }
+        .reference-item a {
+            color: var(--accent-red);
+            text-decoration: none;
+            word-break: break-all;
+        }
+        .reference-item a:hover { text-decoration: underline; }
+        .reference-source {
+            font-weight: 700;
+            color: var(--ink-dark);
+            display: block;
+            margin-bottom: 5px;
+        }
+
+        /* ========== Footer ========== */
+        .newspaper-footer {
+            background: var(--ink-black);
+            color: var(--paper-cream);
+            padding: 30px 40px;
+            text-align: center;
+            border-top: 4px double var(--accent-gold);
+        }
+        .footer-logo {
+            font-family: 'Playfair Display', 'Noto Serif SC', serif;
+            font-size: 1.5em;
+            font-weight: 700;
+            margin-bottom: 10px;
+        }
+        .footer-disclaimer {
+            font-size: 0.85em;
+            color: rgba(245,240,232,0.7);
+            max-width: 800px;
+            margin: 0 auto;
+            line-height: 1.6;
+        }
+
+        /* ========== Responsive ========== */
+        @media (max-width: 1024px) {
+            .articles-grid { grid-template-columns: repeat(2, 1fr); }
+            .article-card.featured { grid-column: span 2; }
+        }
+        @media (max-width: 768px) {
+            body { padding: 10px; }
+            .newspaper-title { font-size: 2em; letter-spacing: 4px; }
+            .main-headline { font-size: 1.8em; }
+            .articles-grid { grid-template-columns: 1fr; }
+            .article-card.featured { grid-column: span 1; }
+            .quick-news { grid-template-columns: 1fr; }
+            .charts-grid { grid-template-columns: 1fr; }
+            .references-grid { grid-template-columns: 1fr; }
+            .edition-info { flex-direction: column; gap: 10px; }
+            .content-wrapper { padding: 20px; }
+            .masthead { padding: 20px; }
+        }
+        @media print {
+            body { background: white; padding: 0; }
+            .newspaper { box-shadow: none; border: none; }
+            .article-card:hover { transform: none; box-shadow: none; }
+        }
+    </style>
+
+<body>
+    <div class="newspaper">
+        <header class="masthead">
+            <div class="newspaper-subtitle">AI城 · 网络安全</div>
+            <h1 class="newspaper-title">网安日报速递</h1>
+            <div class="newspaper-subtitle">CYBERSECURITY DAILY EXPRESS</div>
+        </header>
+
+                                                        <div class="edition-info">
+            <span class="edition-date">2026年12月10日 星期四</span>
+            <span class="edition-number">第 239 期 | 总第 239 期</span>
+            <span>每日精选 · 值得关注</span>
+        </div>
+
+        <div class="keywords-banner">
+            <strong>今日关键词：</strong>一个未认证请求换来服务器权限 · 补丁隔天就被大规模在野利用 · 内存越界读出网站签名密钥 · 邮件网关低分漏洞直取root · 满分反序列化蜜罐抓到攻击 · 托管云平台确认未授权访问
+        </div>
+
+        <div class="content-wrapper">
+
+            <div class="headline-section">
+                <h2 class="main-headline">补丁刚落地，攻击就上线</h2>
+                <p class="sub-headline">单请求 IIS 漏洞一天内扩散 · HTTP.sys 越界读走 machineKey · 邮件网关低分链路直取 root · IaC 托管平台停服调查</p>
+            </div>
+
+            <div class="articles-grid">
+
+                <article class="article-card featured">
+                    <span class="article-number">1</span>
+                    <span class="severity-badge severity-critical">严重</span>
+                    <h3 class="article-title">NemesIIS 补丁后一天被大规模利用：单请求 RCE，KEV 期限 12 月 12 日</h3>
+                    <div class="article-body">
+                    <div class="article-meta">
+                        <span>CVE-2026-142748</span>
+                        <span class="cvss-score">CVSS 3.1 9.8 · CISA KEV 12 月 9 日收录</span>
+                    </div>
+                        <p>Searchlight Cyber 研究员 Adam Kues 使用 OpenAI Daybreak 模型辅助审计 IIS，发现经典 ASP.NET 在 .NET Framework 运行时编译管线中的代码注入漏洞，命名为 NemesIIS。漏洞纯逻辑触发，不依赖内存破坏，不需要目标上运行自定义站点，也不需要认证和用户交互。在默认 IIS 安装、启用 ASP.NET 且网站配置不变的情况下，一个特制 HTTP 请求就能以应用池权限执行代码。受影响范围是 Windows Server 2012 至 2025 上带 ASP.NET Framework 的 IIS；ASP.NET Core、.NET 5 及更高版本、未启用 ASP.NET 的 IIS 不受影响。</p>
+                        <p>OpenAI 的补充测试给出了两个常见产品的差异：Exchange 上可以达到未认证远程代码执行，SharePoint 上则需要一个能添加或编辑站点内容的账号。微软在 12 月 8 日发布 .NET Framework 更新，要求安装后重启；Windows Server 2012 与 2012 R2 没有修复版本，ESU 已在 2026 年 10 月 14 日结束。</p>
+                        <p>Searchlight 与 OpenAI 在 12 月 2 日报告漏洞。12 月 8 日研究公告发布时，Searchlight 表示先不公开完整技术细节；12 月 9 日已有单文件 Python PoC 出现，CISA 同日把它加入 KEV。WatchTowr 在补丁公告发布数小时后就观察到在野利用。Huntress 的观测点从约 400 台 IIS 服务器、200 个组织，增长到 12 月 10 日 02:30 UTC 的 2,261 台主机；跟进行为包括发现命令、搜索凭据和连接字符串、创建计划任务、ASPX web shell、XMRig 挖矿，以及一个约 8 KB 的 .NET DLL（m15.dll）专门针对 ASP.NET machine key。GreyNoise 记录近 220 次事件，Previdian 记录来自 50 个攻击 IP 的 1,900 多次尝试，Blackpoint 观察到 Windows 版 TDGate 远控投递。</p>
+                    <div class="mermaid">
+flowchart TD
+    A[12月8日 .NET Framework 补丁发布] --> B[12月9日 单文件 PoC 与 KEV 同日出现]
+    B --> C[攻击者发送一个未认证 HTTP 请求]
+    C --> D[ASP.NET 动态编译生成恶意指令]
+    D --> E[以 w3wp 应用池权限执行代码]
+    E --> F[搜索凭据与连接字符串]
+    F --> G[投放 ASPX web shell 与 XMRig]
+    F --> H[窃取 machineKey 并伪造 ViewState]
+    I[12月10日 02:30 UTC Huntress 统计 2261 台主机] -.规模上升.-> G
+    J[安装补丁并重启] -.阻断新入口.-> C
+    K[轮换 machineKey 与连接字符串] -.关闭旧凭据复用.-> H
+                    </div>
+                        <p><strong>值得关注的原因：</strong></p>
+                        <ul>
+                            <li><strong>补丁到在野利用的窗口已经压缩到一天。</strong> 以"本月已打补丁"作为判定标准会漏掉 12 月 8 日至 9 日之间的暴露主机，这些主机需要按可能已入侵处理。</li>
+                            <li><strong>补丁不会让已经偷走的 machineKey 失效。</strong> ASP.NET ViewState 依赖机器密钥签名，旧密钥泄露后攻击者可以不依赖原漏洞重新进入，必须轮换密钥和 web.config 中的凭据。</li>
+                            <li><strong>扫描入口和验证入口不在同一份日志里。</strong> HTTP.sys 会在请求到达 IIS 前拒绝部分畸形路径，这些尝试只记录在 HTTPERR 日志，只看 IIS W3C 日志会漏掉。</li>
+                            <li><strong>停止支持的产品没有修复路径。</strong> Windows Server 2012 与 2012 R2 应隔离 ASP.NET 站点并迁移，而不是等一个不会来的补丁。</li>
+                            <li><strong>Exchange 与 SharePoint 的优先级不同。</strong> Exchange 是未认证 RCE，SharePoint 需要内容编辑权限，资产清单里要分开排序。</li>
+                        </ul>
+                    </div>
+                </article>
+
+                <article class="article-card">
+                    <span class="article-number">2</span>
+                    <span class="severity-badge severity-critical">严重</span>
+                    <h3 class="article-title">IIS2Bleed：7.5 分越界读取，39 次请求拼出 machineKey 与 RCE</h3>
+                    <div class="article-body">
+                    <div class="article-meta">
+                        <span>CVE-2026-145705</span>
+                        <span class="cvss-score">微软 7.5 · 研究者链条 9.8 · 12 月 8 日补丁</span>
+                    </div>
+                        <p>同样是 12 月补丁日修复的问题，IIS2Bleed 不在 .NET Framework 里，而在 Windows 内核驱动 HTTP.sys。Pietro Foroni 在 11 月 21 日上报，微软 12 月 8 日修复。漏洞位于 HTTP/2 与 HTTP/3 多段 range 响应处理：不可满足的 range 被删除后，构建响应的局部变量仍保留旧计数，循环继续读取废弃的 range 槽位，越界读到缓存文件后面的工作进程内存。HTTP/1.1 在调整 range 之后才读取计数，所以不受影响。</p>
+                        <p>研究者 Daniele Farronato 与 Alessio Dalla Piazza 给出了完整链条。先让公开文件进入缓存，再请求 web.config 的 8.3 短名 WEB~1.CON，IIS 会先缓存文件、之后才因短名过滤返回 404，于是 web.config 被放到相邻缓存位置。随后用 HTTP/2 构造一个不可满足 range 加一个开放式 range，就能把 machineKey、validationKey、decryptionKey、数据库连接串、源码、备份文件和其他用户的页面内容读出来。拿到显式配置的 machineKey 后，攻击者可以签名并加密恶意 VIEWSTATE，以应用池身份执行代码。</p>
+                        <p>实验数据很具体：DNN 10.4.1 默认配置下，36 次请求、0.3 秒恢复 machineKey；39 次请求、约 1 秒完成代码执行，演示中命令结果是 <em>iis apppool\dnn</em>。另一个默认 ASP.NET 站点用 45 次请求读出完整 6 KB web.config，包含 SQL 密码。完整利用视频已经公开，但研究者表示 exploit 稍后发布，给管理员留安装更新的时间，目前没有在野利用报告。RCE 链条需要四个条件叠加：HTTP/2 或 HTTP/3 开启、web.config 存在 8.3 短名、runAllManagedModulesForAllRequests 不为 true、web.config 中写了显式 machineKey。</p>
+                    <div class="mermaid">
+flowchart TD
+    A[HTTP2 或 HTTP3 多段 range 请求] --> B[不可满足 range 被删除但局部计数未更新]
+    B --> C[响应读取缓存文件后的内存]
+    C --> D[8.3 短名让 web.config 先进缓存]
+    D --> E[读出的 web.config 含 machineKey 与连接串]
+    E --> F[伪造已签名的 VIEWSTATE]
+    F --> G[以应用池身份执行代码]
+    H[微软 12月8日 Windows 更新] -.阻断新的越界读取.-> B
+    I[轮换 machineKey 与配置 secrets] -.关闭旧密钥复用.-> F
+    J[关闭 HTTP2 与 HTTP3] -.临时缓解.-> A
+    K[同一客户端 404 短名后接 206] -.日志特征.-> D
+                    </div>
+                        <p><strong>值得关注的原因：</strong></p>
+                        <ul>
+                            <li><strong>官方评分和研究者的可利用性评分不在一个层面。</strong> 微软按信息泄露打 7.5 分，研究者把 machineKey 到 ViewState 反序列化串起来后自评 9.8 分，只按其中一项都会误判。</li>
+                            <li><strong>补丁和密钥轮换是两步。</strong> 安装 12 月更新能阻止继续读，但已经泄露的 machineKey 仍可用于伪造 ViewState 和 forms authentication ticket。</li>
+                            <li><strong>默认配置就满足大半条件。</strong> HTTPS 上的 HTTP/2 默认开启，系统卷默认存在 8.3 短名，这两条不需要管理员额外配置。</li>
+                            <li><strong>日志排查有明确模式。</strong> 同一客户端先对短文件名收到 404，随后出现 206 Partial Content，是最直接的狩猎特征。</li>
+                            <li><strong>缓解措施有兼容性代价。</strong> 关闭 HTTP/2 与 HTTP/3 能同时阻断越界读取和崩溃，但会让 gRPC 等依赖 HTTP/2 的功能停摆，只能当临时方案。</li>
+                        </ul>
+                    </div>
+                </article>
+
+                <article class="article-card">
+                    <span class="article-number">3</span>
+                    <span class="severity-badge severity-critical">严重</span>
+                    <h3 class="article-title">F5 两条漏洞同日进 KEV：APM 数据面 RCE，AI Guardrails 需管理员加非默认开关</h3>
+                    <div class="article-body">
+                    <div class="article-meta">
+                        <span>CVE-2026-145717 / CVE-2026-144435</span>
+                        <span class="cvss-score">9.8 / 6.5 · 12 月 9 日进入 KEV</span>
+                    </div>
+                        <p>F5 在 12 月 9 日发布两份公告，并明确写明两条漏洞都已被利用。CISA 同日把它们加入 KEV，BIG-IP APM 的整改期限是 12 月 12 日，AI Guardrails 与 Red Team 是 12 月 23 日。</p>
+                        <p>CVE-2026-145717 影响 BIG-IP APM，触发需要两个条件同时成立：APM 已 provisioning，并且配置了 VDI profile。未认证远程攻击者发送未公开的请求，可让 Traffic Management Microkernel（TMM）执行攻击者提供的代码。F5 强调这是数据面问题，控制面不暴露，入口是虚拟服务器而不是管理界面。CVSS 3.1 为 9.8，CVSS 4.0 为 9.3。受影响版本包括 21.1.0，以及 17.5.0 至 17.5.1、17.1.0 至 17.1.3；F5 提供五个分支对应的工程热修复 ISO。报告者是 Mandiant 的 Magnus Stubman。IoC 包括 /etc/bigstart/scripts/ 下 wocplugin 相关文件哈希异常、LTM 日志里空用户字段的本地 SOAP 调用后接 iControlPortal.cgi 启动 wocplugin，以及 TCL error 与 TMM SIGSEGV、Fault address 0x4 的组合。</p>
+                        <p>CVE-2026-144435 是 F5 AI Guardrails 与 AI Red Team Web 界面的 SSRF。触发条件更窄：管理员把私有 URL 开关设成非默认的 True，攻击者还需要拥有该界面的高级管理权限。CVSS 3.1 为 6.5，CVSS 4.0 为 8.5，受影响范围是 10.102.0 至 10.160.5，修复版本 10.160.5.1。F5 说没有既保留用户访问又能阻断攻击的缓解办法，只能移除不完全可信用户的访问。该问题由 F5 内部发现。</p>
+                    <div class="mermaid">
+flowchart LR
+    A[APM 已 provisioning] --> B[配置了 VDI profile]
+    B --> C[未认证请求到达虚拟服务器]
+    C --> D[TMM 执行攻击者代码]
+    E[工程热修复 ISO] -.按分支匹配.-> C
+    F[检查启动脚本哈希与 TMM 崩溃] -.排查入侵.-> D
+    G[AI Guardrails 开启非默认私有 URL 开关] --> H[高级管理员发起请求]
+    H --> I[服务端访问本地网络 HTTP 服务]
+    J[升级到 10.160.5.1] -.关闭 SSRF.-> G
+    K[移除不完全可信用户] -.唯一可行缓解.-> H
+                    </div>
+                        <p><strong>值得关注的原因：</strong></p>
+                        <ul>
+                            <li><strong>数据面漏洞绕不过管理面加固。</strong> 只限制管理口访问对 APM 这条路径无效，入口在对外提供业务的虚拟服务器上。</li>
+                            <li><strong>热修复不是常规季度版本。</strong> 五个分支对应不同 ISO，部署前要逐台确认构建号，不能用一个版本号覆盖所有设备。</li>
+                            <li><strong>F5 已给出失陷判定线索。</strong> LTM 日志、TMM 崩溃和启动脚本哈希要一起看，怀疑失陷时要按已入侵处理并轮换设备凭据与证书。</li>
+                            <li><strong>AI 组件的 SSRF 被在野利用。</strong> 虽然要求管理员权限和非默认设置，但 KEV 收录说明真实环境里有人满足了这个组合。</li>
+                            <li><strong>两条漏洞的整改期限差了 11 天。</strong> 排期时要按 KEV 期限和产品暴露面分开，而不是把 F5 漏洞当一件事。</li>
+                        </ul>
+                    </div>
+                </article>
+
+                <article class="article-card">
+                    <span class="article-number">4</span>
+                    <span class="severity-badge severity-critical">严重</span>
+                    <h3 class="article-title">Cisco 邮件网关 6.5 分漏洞被利用：邮件头注入换 root 命令执行</h3>
+                    <div class="article-body">
+                    <div class="article-meta">
+                        <span>CVE-2026-131530</span>
+                        <span class="cvss-score">CVSS 3.1 6.5 · Cisco 评级 Critical · KEV 12 月 12 日</span>
+                    </div>
+                        <p>Cisco 在 12 月 9 日发布公告，披露 Secure Email Gateway 的 Anti-Spam 引擎在处理邮件头时缺少防护，未认证远程攻击者可以把任意代码放进特定邮件头，最终在设备上以 root 权限执行命令。漏洞编号 CVE-2026-131530，CWE-95，CVSS 3.1 基础分只有 6.5，向量是 AV:N/AC:L/PR:N/UI:N/S:U/C:L/I:L/A:N，但 Cisco 把它定为 Critical。</p>
+                        <p>原因写在公告里：整条攻击链由多个单独最多 Medium 的弱点组成，组合起来才能把权限提升到 root；提供的修复版本挡的是整条链，不是单个环节。受影响的是运行 3.13.3-118 之前 Anti-Spam 引擎的硬件和虚拟设备，与设备配置无关。修复通过 Anti-Spam 引擎更新下发，不需要重启设备；Secure Email Cloud Gateway 用户无需操作，Cisco 已在云端完成部署。没有可用的 workaround。Cisco 在 12 月表示已发现该漏洞被主动利用，但没有披露攻击者、目标范围，也没有说明是否为零日利用。</p>
+                        <p>这是 9 月以来第三个被利用的 Secure Email Gateway 漏洞。9 月的 CVE-2026-76461 和 10 月的 CVE-2026-76519 同样允许未认证攻击者通过恶意邮件拿到 root 命令执行，三条攻击是否相关尚未确认。root 权限可能暴露集群内其他设备的私钥，Cisco 建议重建可能失陷的虚拟设备并更换凭据与密码学材料；攻击者拿到 root 后可能清除本机日志，检查时要引入设备之外的日志源。</p>
+                    <div class="mermaid">
+flowchart TD
+    A[攻击者发送构造邮件] --> B[恶意代码进入邮件头字段]
+    B --> C[Anti-Spam 引擎解析时未充分中和指令]
+    C --> D[多个中危弱点串联]
+    D --> E[以 root 权限执行命令]
+    F[升级 Anti-Spam 到 3.13.3-118 或更高] -.阻断整条链.-> C
+    G[重建疑似失陷虚拟设备] -.清除持久化.-> E
+    H[轮换私钥与凭据] -.防止横向到同集群.-> E
+    I[引入设备外日志] -.本机日志可能被清除.-> D
+                    </div>
+                        <p><strong>值得关注的原因：</strong></p>
+                        <ul>
+                            <li><strong>单个 CVSS 分数不能代表组合风险。</strong> 6.5 分的漏洞最终影响是 root，Cisco 自己按整条链改判 Critical，只看基础分会被排到后面。</li>
+                            <li><strong>入口是一封邮件。</strong> 不需要凭据，也不需要用户点击，只要邮件进入网关的 Anti-Spam 解析路径就可能触发。</li>
+                            <li><strong>没有 workaround。</strong> 修复依赖 Anti-Spam 引擎更新，本地配置和访问控制挡不住这条路径。</li>
+                            <li><strong>失陷后的处置不止打补丁。</strong> 私钥、凭据、同集群其他设备都要处理，本机日志不完整时要看外部遥测。</li>
+                            <li><strong>三个月内第三条同产品被利用漏洞。</strong> 这说明该产品的邮件头解析面被持续研究，补丁节奏需要按常态化的高危面来排。</li>
+                        </ul>
+                    </div>
+                </article>
+
+                <article class="article-card">
+                    <span class="article-number">5</span>
+                    <span class="severity-badge severity-critical">严重</span>
+                    <h3 class="article-title">Ivanti ITSM 满分反序列化漏洞：补丁次日蜜罐抓到攻击，CVE 归属仍未定</h3>
+                    <div class="article-body">
+                    <div class="article-meta">
+                        <span>CVE-2026-126124</span>
+                        <span class="cvss-score">CVSS 3.1 10.0 · 12 月 8 日披露并修复</span>
+                    </div>
+                        <p>Ivanti 12 月 8 日发布安全更新，修复 ITSM 中的不安全反序列化漏洞 CVE-2026-126124，CVSS 3.1 为 10.0，未认证远程攻击者可在易受攻击的安装上执行任意代码，包含本地部署版本。修复版本是 ITSM 2026.3.1.3，以及本地部署 2025.3、2025.4、2026.1、2026.2 的 2026 年 11 月安全补丁。披露当天 Ivanti 表示没有发现利用证据。</p>
+                        <p>Previdian 在 12 月 9 日报告，其全球蜜罐网络捕获到一个针对 ITSM 诱饵的恶意 HTTP POST。载荷是 JSON 格式的 .NET 反序列化 payload，尝试用 PowerShell 执行 Windows 命令，并发起对外 HTTP 请求，用于验证远程代码执行是否成功。Previdian 暂不公开 payload，理由是无法确定它对应哪一个 CVE。候选有三个：12 月 8 日披露的 CVE-2026-126124，以及 9 月 8 日披露的两条 9.8 分反序列化漏洞 CVE-2026-12744 和 CVE-2026-12745。三者都允许未认证远程代码执行，公开信息不足以区分，因此 Previdian 没有把任何一条加入自己的已知被利用目录。</p>
+                    <div class="mermaid">
+flowchart TD
+    A[12月8日 披露 CVE-2026-126124] --> B[同日发布 ITSM 补丁]
+    B --> C[12月9日 蜜罐收到恶意 HTTP POST]
+    C --> D[JSON .NET 反序列化 payload]
+    D --> E[调用 PowerShell 执行 Windows 命令]
+    E --> F[发起对外 HTTP 请求验证 RCE]
+    G[CVE-2026-126124 10.0] -.候选之一.-> D
+    H[CVE-2026-12744 与 12745 9.8] -.同类候选.-> D
+    I[尚无 CVE 归属结论] -.避免过度归因.-> G
+    J[升级到 2026.3.1.3 或 11 月安全补丁] -.关闭已知入口.-> B
+                    </div>
+                        <p><strong>值得关注的原因：</strong></p>
+                        <ul>
+                            <li><strong>披露后一天就出现尝试。</strong> 即使还不能归因到具体 CVE，面向公网的 ITSM 也应按已被扫描处理。</li>
+                            <li><strong>三个候选漏洞共用同一种利用方式。</strong> 只修最新一条未必覆盖全部入口，9 月的两条 9.8 分漏洞要一起核对补丁状态。</li>
+                            <li><strong>载荷行为有明确的狩猎点。</strong> 关注 ITSM 应用进程派生 cmd 或 powershell、非交互 PowerShell 执行、非标准端口的对外 HTTP 连接和反序列化错误日志。</li>
+                            <li><strong>归因结论要克制。</strong> 蜜罐捕获的是利用尝试，不等于已确认某条 CVE 在野，也不等于已有真实客户失陷。</li>
+                            <li><strong>本地部署版本有独立补丁线。</strong> 云端分支和本地分支的修复版本不同，资产清单里不能合并成一句"已升级"。</li>
+                        </ul>
+                    </div>
+                </article>
+
+                <article class="article-card">
+                    <span class="article-number">6</span>
+                    <span class="severity-badge severity-high">关注</span>
+                    <h3 class="article-title">HashiCorp 确认 HCP Terraform 未授权访问：CI 凭据事件扩大到托管 IaC 平台</h3>
+                    <div class="article-body">
+                    <div class="article-meta">
+                        <span>HCSEC-2026-64</span>
+                        <span class="cvss-score">12 月 9 日 16:13 UTC 更新 · 服务暂停</span>
+                    </div>
+                        <p>HashiCorp 在 12 月 9 日 16:13 UTC 更新安全公告 HCSEC-2026-64，确认在 HCP Terraform 环境中发现未授权访问，并暂停服务以遏制活动。状态页把 HCP Terraform 列为 full outage，HCP Waypoint 也在受影响组件中。公司表示调查按事件响应流程进行，会定期更新恢复进展；如果确认客户或客户数据受到影响，会通知相关客户。</p>
+                        <p>目前公司没有说明攻击者如何进入、访问从何时开始、能看见什么数据、有多少客户可能受影响，也没有确认这次事件是否与 12 月 5 日发现的 CI 系统恶意活动相关。那次活动中，两个 HashiCorp bot 账号向 12 个仓库推送了带有窃密工作流的分支，Aikido 从运行日志看到至少 6 个仓库的凭据离开，涉及 Vault、Packer，以及 AWS、Azure、GCP 的 Terraform provider。HashiCorp 在 12 月 8 日的更新中说，没有证据表明 Signore1 签名密钥被入侵或外泄，也没有发现 12 月 4 日至 8 日之间存在未经授权的成功签名；通过官方渠道发布的六款产品和官方维护的 provider、Vault 插件，已完成真实性或完整性核验。第三方和社区 provider 不在该核验范围内。</p>
+                        <p>公告给出的入侵指标包括三个 IP 地址 154.192.25[.]245、32.197.127[.]15、84.75.40[.]249，以及两个域名 euploading[.]com、app.lhr[.]life。公司建议检查活动日志、用 lock file 固定 Terraform 依赖、只从官方渠道获取 provider、暂时避免自动升级。自建和本地部署的 Vault、Terraform、Packer、Boundary、Consul、Nomad 不在本次未授权访问范围内。</p>
+                    <div class="mermaid">
+flowchart LR
+    A[12月5日 CI 系统发现恶意活动] --> B[两个 bot 账号向 12 个仓库推送窃密工作流]
+    B --> C[至少 6 个仓库凭据外流]
+    C --> D[12月9日 HCP Terraform 确认未授权访问]
+    D --> E[暂停服务 状态页显示 full outage]
+    F[签名密钥未发现被入侵] -.限定结论.-> D
+    G[官方渠道发布版本已核验] -.不等于托管数据未泄露.-> E
+    H[轮换 HCP Terraform 工作区 secrets] -.客户侧自保.-> E
+    I[检查公告 IoC 与云审计日志] -.排查异常使用.-> E
+                    </div>
+                        <p><strong>值得关注的原因：</strong></p>
+                        <ul>
+                            <li><strong>托管 IaC 平台里存的是生产凭据。</strong> 工作区变量、state 文件和变量集常包含云访问密钥；在 HashiCorp 给出明确结论前，HCP Terraform 用户应按可能暴露处理并轮换。</li>
+                            <li><strong>服务停摆本身就是业务事件。</strong> plan 与 apply 跑不起来，CI/CD 流水线会直接中断，需要有独立的应急变更通道。</li>
+                            <li><strong>发布完整性核验有边界。</strong> 官方发布物和官方维护 provider 已核验，第三方与社区 provider 不在范围内，不能理解为整条供应链都没事。</li>
+                            <li><strong>两次事件是否相关仍是空白。</strong> 官方把 CI 事件和 HCP Terraform 访问写在同一公告里，但没有建立因果，报告里不应替它补上。</li>
+                            <li><strong>IoC 已经给出。</strong> 日志检查不依赖客户通知，可以先在出口 DNS、代理和云审计日志里查这三个 IP 和两个域名。</li>
+                        </ul>
+                    </div>
+                </article>
+
+            </div>
+
+            <h3 class="section-header">速览区</h3>
+            <div class="quick-news">
+                <div class="quick-item">
+                    <h4>7. CISA KEV 单日新增六条：Linux BPF 释放后使用、WhatsApp 输入校验也在其中</h4>
+                    <p>KEV 版本 2026.12.09 共 1,821 条，12 月 9 日新增六条。除正文中的 NemesIIS、F5 两条和 Cisco 一条外，还有 Linux Kernel 的 CVE-2026-52910，BPF reuseport 机制在 cBPF 程序被卸载而读者仍访问时存在竞态，可导致释放后使用和内存破坏，本地攻击者可利用，整改期限 12 月 12 日；以及 Meta WhatsApp 的 CVE-2026-23871，攻击者通过构造的广告回复消息渲染攻击者控制的 URL 媒体，可让目标设备泄露 IP 信息，整改期限 12 月 23 日。六条中勒索软件活动一栏均为 Unknown。</p>
+                </div>
+                <div class="quick-item">
+                    <h4>8. Latitude.sh 裸金属事件：13,000 台已查，20 台被访问，5 台确认失陷</h4>
+                    <p>Megaport 旗下裸金属云服务商 Latitude.sh 的事件从平台中断升级为客户服务器被入侵。取证确认攻击者访问了包含客户数据的后台数据库；已分析的约 13,000 台客户服务器中，20 台物理服务器出现未授权访问，其中 5 台确认失陷，另有约 3,000 台仍在分析。公司重置了所有用户认证密钥和凭据，暂停 API、控制面和虚拟机访问。截至 12 月 9 日，API 和客户门户以有限功能恢复，虚拟机尚未开始恢复。攻击入口与攻击者身份均未公开。</p>
+                </div>
+                <div class="quick-item">
+                    <h4>9. Fortra 确认 Cobalt Strike 事件是带 AI 成分的网络攻击，4.13.1 重新发照</h4>
+                    <p>Fortra 在 12 月 9 日确认，11 月 30 日撤销全部 Cobalt Strike 许可证并下线下载服务器的事件是一次网络攻击，公司判断其中包含 AI 辅助成分。目前没有证据显示客户信息被泄露，下载包未被篡改。下载服务器已恢复，发布 4.13.1 替代 4.13，新版本不再接受旧许可证，并增加额外安全控制。SafeBreach 工程负责人提醒，新版本只对升级后的构建生效，破解版和泄露旧版会继续运行。</p>
+                </div>
+                <div class="quick-item">
+                    <h4>10. Black-Desk WordPress 插件 10.0：未认证攻击者可改数据库表结构</h4>
+                    <p>CVE-2026-118044 在 12 月 9 日进入 NVD，CVSS 3.1 为 10.0。Black-Desk 插件 1.10.14 之前的请求处理器缺少权限和 nonce 检查，也没有校验传入的数据库标识符，未认证攻击者可执行改变表结构的 SQL 语句，删除任意表的列或重命名任意表，包括 WordPress 核心表。影响是数据丢失和站点不可用，最低修复版本 1.10.14，来源为 WPScan。</p>
+                </div>
+                <div class="quick-item">
+                    <h4>11. KEV 期限板：Exchange OWA 今日到期，三条 12 月 12 日到期</h4>
+                    <p>CVE-2026-145693 Exchange OWA 跨站脚本的 CISA 整改期限是 12 月 10 日，微软仍未给出永久修复，KB5133455 不包含该漏洞，必须逐台确认缓解措施已应用。12 月 12 日到期的还有 NemesIIS、F5 BIG-IP APM、Cisco Secure Email Gateway，以及 Linux Kernel CVE-2026-52910。12 月 17 日到期的 Acronis CVE-2026-87887 仍需注意回滚版本要求；APIM CVE-2026-139934 与 PingIDM 两条漏洞的期限已过。</p>
+                </div>
+                <div class="quick-item">
+                    <h4>12. NVD 窗口统计：1,540 条更新，168 条达到 9.0 以上</h4>
+                    <p>统计窗口取 12 月 9 日 00:00 至 12 月 10 日 06:00 UTC，NVD 共返回 1,540 条记录。其中 1,336 条有 CVSS 分数，204 条无分数；747 条达到 7.0 以上，168 条达到 9.0 以上，只有 1 条满分，即 WordPress 插件 Black-Desk 的 CVE-2026-118044。按 CNA 统计，Google Chrome 502 条、VulnCheck 317 条、GitHub 104 条、Wordfence 102 条、WPScan 65 条。数量上 Chrome 占了大头，但今天真正需要立刻处理的是 KEV 中那几条已有在野证据的入口。</p>
+                </div>
+            </div>
+
+            <h3 class="section-header">风险分析</h3>
+            <div class="article-body">
+                <p>今天最值得警惕的不是单个漏洞分数，而是三种不同形式的"修好之后还要做一件事"。NemesIIS 要重启并轮换 machineKey，IIS2Bleed 要轮换 web.config 里的 secrets，Azure APIM 与 Cisco 邮件网关则涉及平台修复之外的凭据和私钥。补丁状态只能说明新入口被关上，不能说明旧凭据失效。</p>
+                <p>第二个判断是 KEV 条数不等于风险总量。1,821 条 KEV 里今天新增 6 条，其中只有 NemesIIS 在数小时内扩散到数千台主机；IIS2Bleed 研究者的复现链条更完整，但因为没有在野报告、利用代码暂缓发布，暂时不在 KEV 里。这两个位置都很危险，只是危险的方式不同。</p>
+                <p>第三个判断来自攻击者的目标选择。F5 APM 的数据面、Cisco 邮件网关的邮件头、Ivanti ITSM 的反序列化入口、HashiCorp 托管的 Terraform 工作区，都不是传统意义上的终端，而是网络边界、运维中枢和身份凭据的汇聚点。对这些资产的处置优先级应高于同分的普通应用漏洞。</p>
+            </div>
+
+            <h3 class="section-header">今日重点象限</h3>
+            <div class="charts-grid">
+                <div class="chart-container">
+                    <div class="chart-title">今日重点 严重性 × 现实可利用度象限</div>
+                    <div class="mermaid">
+quadrantChart
+    title 今日重点 严重性 × 现实可利用度
+    x-axis "仅公告或研究复现" --> "已在野或已有公开 PoC"
+    y-axis "影响有限" --> "影响严重"
+    quadrant-1 "立即处置"
+    quadrant-2 "重点加固"
+    quadrant-3 "持续观察"
+    quadrant-4 "常规跟进"
+    "NemesIIS": [0.92, 0.84]
+    "IIS2Bleed": [0.58, 0.70]
+    "F5 APM": [0.74, 0.76]
+    "F5 AI": [0.70, 0.30]
+    "Cisco ESA": [0.88, 0.48]
+    "Ivanti ITSM": [0.62, 0.86]
+    "HCP Terraform": [0.80, 0.62]
+    "Black-Desk": [0.22, 0.58]
+                    </div>
+                </div>
+                <div class="chart-container">
+                    <div class="chart-title">NVD 12-09 至 12-10 窗口 1540 条更新的构成</div>
+                    <div class="mermaid">
+pie title NVD 12-09 至 12-10 窗口 1540 条更新的构成
+    "9.0 以上 168 条" : 168
+    "7.0 至 8.9 共 579 条" : 579
+    "低于 7.0 或未评分 793 条" : 793
+                    </div>
+                </div>
+            </div>
+
+            <h3 class="section-header">事件时间线</h3>
+            <div class="timeline-section">
+                    <div class="mermaid">
+timeline
+    title 2026年11月至12月10日
+    11月21日 : IIS2Bleed 报告给微软
+    12月2日 : NemesIIS 报告给微软
+    12月5日 : HashiCorp CI 系统发现恶意活动
+    12月7日 : HashiCorp 首次发布 HCSEC-2026-64
+    12月8日 : 微软发布 NemesIIS 与 IIS2Bleed 修复
+    12月8日 : Ivanti 披露满分反序列化漏洞
+    12月9日 : NemesIIS PoC 与 KEV 同日出现
+    12月9日 : F5 两条漏洞进入 KEV
+    12月9日 : Cisco 披露邮件网关在野漏洞
+    12月9日 : HashiCorp 确认托管平台未授权访问
+    12月10日 : Huntress 统计 2261 台受影响主机
+    12月10日 : Exchange OWA 零日 KEV 整改期限
+                    </div>
+            </div>
+
+            <h3 class="section-header">相关出处</h3>
+            <div class="references-section">
+                <div class="references-grid">
+                    <div class="reference-item">
+                        <span class="reference-source">Searchlight Cyber</span>
+                        <a href="https://www.slcyber.io/research/nemesiis">NemesIIS 一手研究公告</a>
+                    </div>
+                    <div class="reference-item">
+                        <span class="reference-source">Microsoft MSRC</span>
+                        <a href="https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-142748">CVE-2026-142748 更新指南</a>
+                    </div>
+                    <div class="reference-item">
+                        <span class="reference-source">SecurityWeek</span>
+                        <a href="https://www.securityweek.com/microsoft-nemesiis-vulnerability-exploited-within-hours-of-disclosure/">NemesIIS 在野利用报道</a>
+                    </div>
+                    <div class="reference-item">
+                        <span class="reference-source">ThreatCluster</span>
+                        <a href="https://threatcluster.io/cluster/nemesiis-cve-2026-142748-unauthenticated-rce-in-aspnet-on-ii-5f6bd4b1">引述 BleepingComputer 与 Huntress 数据</a>
+                    </div>
+                    <div class="reference-item">
+                        <span class="reference-source">OffSeq</span>
+                        <a href="https://nemesiis.org/">NemesIIS 自查与检测工具说明</a>
+                    </div>
+                    <div class="reference-item">
+                        <span class="reference-source">HWG Sababa 与 Equixly</span>
+                        <a href="https://www.iis2bleed.com/">IIS2Bleed 技术细节与实验数据</a>
+                    </div>
+                    <div class="reference-item">
+                        <span class="reference-source">Microsoft MSRC</span>
+                        <a href="https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-145705">CVE-2026-145705 更新指南</a>
+                    </div>
+                    <div class="reference-item">
+                        <span class="reference-source">CERT-EU</span>
+                        <a href="https://cert.europa.eu/publications/security-advisories/2026-024/">IIS2Bleed 公告 2026-024</a>
+                    </div>
+                    <div class="reference-item">
+                        <span class="reference-source">F5</span>
+                        <a href="https://my.f5.com/manage/s/article/K000163963">K000163963 BIG-IP APM CVE-2026-145717</a>
+                    </div>
+                    <div class="reference-item">
+                        <span class="reference-source">F5</span>
+                        <a href="https://my.f5.com/manage/s/article/K000163962">K000163962 AI Guardrails CVE-2026-144435</a>
+                    </div>
+                    <div class="reference-item">
+                        <span class="reference-source">Cisco PSIRT</span>
+                        <a href="https://sec.cloudapps.cisco.com/security/center/content/CiscoSecurityAdvisory/cisco-sa-esa-code-inj-8zUTerfW">cisco-sa-esa-code-inj-8zUTerfW</a>
+                    </div>
+                    <div class="reference-item">
+                        <span class="reference-source">SecurityWeek</span>
+                        <a href="https://www.securityweek.com/cisco-warns-of-another-exploited-secure-email-gateway-vulnerability/">Cisco 邮件网关在野漏洞报道</a>
+                    </div>
+                    <div class="reference-item">
+                        <span class="reference-source">Ivanti</span>
+                        <a href="https://www.ivanti.com/en-gb/blog/december-2026-security-update">2026 年 12 月安全更新</a>
+                    </div>
+                    <div class="reference-item">
+                        <span class="reference-source">Previdian</span>
+                        <a href="https://blog.previdian.com/ivanti-itsm-exploitation-attempts/">ITSM 蜜罐捕获攻击报告</a>
+                    </div>
+                    <div class="reference-item">
+                        <span class="reference-source">SecurityWeek</span>
+                        <a href="https://www.securityweek.com/hackers-target-ivanti-itsm-a-day-after-max-severity-flaw-comes-to-light/">Ivanti ITSM 攻击报道</a>
+                    </div>
+                    <div class="reference-item">
+                        <span class="reference-source">HashiCorp</span>
+                        <a href="https://www.hashicorp.com/en/security/advisories/hcsec-2026-64">HCSEC-2026-64 安全公告</a>
+                    </div>
+                    <div class="reference-item">
+                        <span class="reference-source">HashiCorp</span>
+                        <a href="https://status.hashicorp.com/">服务状态页</a>
+                    </div>
+                    <div class="reference-item">
+                        <span class="reference-source">BleepingComputer 镜像</span>
+                        <a href="https://www.cert24.ee/article.php?item_id=2d1eb6de5f90b258544be5b0&amp;lang=en&amp;report_id=source_20261209">HCP Terraform 事件全文</a>
+                    </div>
+                    <div class="reference-item">
+                        <span class="reference-source">CISA</span>
+                        <a href="https://www.cisa.gov/news-events/alerts/2026/12/09/cisa-adds-six-known-exploited-vulnerabilities-catalog">12 月 9 日 KEV 新增六条</a>
+                    </div>
+                    <div class="reference-item">
+                        <span class="reference-source">BleepingComputer 镜像</span>
+                        <a href="https://www.cert24.ee/article.php?item_id=4be2661008c47f00701de8af&amp;lang=ru&amp;report_id=source_20261209">Latitude.sh 事件全文</a>
+                    </div>
+                    <div class="reference-item">
+                        <span class="reference-source">Dark Reading</span>
+                        <a href="https://www.darkreading.com/cyberattacks-data-breaches/fortra-confirms-cobalt-strike-disruption-was-a-cyberattack">Fortra 确认遭网络攻击</a>
+                    </div>
+                    <div class="reference-item">
+                        <span class="reference-source">WPScan</span>
+                        <a href="https://wpscan.com/vulnerability/566360c0-665a-477f-a86e-3a5795e09fda/">CVE-2026-118044 记录</a>
+                    </div>
+                    <div class="reference-item">
+                        <span class="reference-source">NVD</span>
+                        <a href="https://services.nvd.nist.gov/rest/json/cves/2.0?pubStartDate=2026-12-09T00%3A00%3A00.000&amp;pubEndDate=2026-12-10T06%3A00%3A00.000&amp;resultsPerPage=2000">NVD 窗口 API 原始数据</a>
+                    </div>
+                    <div class="reference-item">
+                        <span class="reference-source">CISA</span>
+                        <a href="https://www.cisa.gov/sites/default/files/feeds/known_exploited_vulnerabilities.json">CISA KEV JSON 目录</a>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+
+        <footer class="newspaper-footer">
+            <div class="footer-logo">AI城 · 网安日报</div>
+            <p class="footer-disclaimer">免责声明：本报告基于公开信息整理。NemesIIS 的主机数来自 Huntress 在不同时间点的观测，经媒体汇总，口径随统计时间变化；IIS2Bleed 的完整利用代码尚未公开，9.8 分是研究者的链条自评而非微软官方评分；Ivanti ITSM 的蜜罐攻击尚未完成 CVE 归属，不写成已确认利用某一条 CVE；HashiCorp 未提供攻击者入口、数据影响范围和恢复时间，CI 事件与 HCP Terraform 事件是否相关仍未知；Latitude.sh 与 Fortra 事件的攻击者身份均未公开。本文不转述未经证实的归因结论。
+                <br>
+                每日精选 · 值得关注 | 2026年12月10日
+            </p>
+        </footer>
+    </div>
+
+    <script>
+        mermaid.initialize({
+            startOnLoad: true,
+            theme: 'default',
+            securityLevel: 'loose',
+            fontFamily: 'Noto Serif SC, Georgia, serif'
+        });
+    </script>
+</body>
+</html>
