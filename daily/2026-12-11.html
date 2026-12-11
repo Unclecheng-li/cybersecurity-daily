@@ -1,0 +1,910 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>网安日报速递 · 2026年12月11日（第240期）</title>
+    <script src="https://cdn.jsdelivr.net/npm/mermaid@10/dist/mermaid.min.js"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@400;600;700;900&family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400&display=swap');
+
+        :root {
+            --ink-black: #1a1a1a;
+            --ink-dark: #2d2d2d;
+            --paper-cream: #f5f0e8;
+            --paper-aged: #e8e0d0;
+            --accent-red: #c41e3a;
+            --accent-orange: #e85d04;
+            --accent-gold: #c9a227;
+            --border-dark: #3d3d3d;
+            --border-light: #b8b0a0;
+            --shadow-dark: rgba(0,0,0,0.3);
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            background: var(--ink-black);
+            font-family: 'Noto Serif SC', 'Georgia', serif;
+            color: var(--ink-black);
+            line-height: 1.8;
+            padding: 20px;
+        }
+
+        .newspaper {
+            max-width: 1200px;
+            margin: 0 auto;
+            background: var(--paper-cream);
+            box-shadow: 0 0 60px rgba(0,0,0,0.5), 0 0 120px rgba(0,0,0,0.3);
+            border: 3px solid var(--border-dark);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .newspaper::before {
+            content: '';
+            position: absolute;
+            top: 0; left: 0; right: 0; bottom: 0;
+            background:
+                radial-gradient(ellipse at 10% 10%, rgba(139,90,43,0.1) 0%, transparent 50%),
+                radial-gradient(ellipse at 90% 90%, rgba(139,90,43,0.15) 0%, transparent 50%),
+                radial-gradient(ellipse at 50% 50%, rgba(0,0,0,0.02) 0%, transparent 70%);
+            pointer-events: none;
+            z-index: 1;
+        }
+
+        /* ========== Masthead ========== */
+        .masthead {
+            background: var(--ink-black);
+            color: var(--paper-cream);
+            padding: 30px 40px 20px;
+            text-align: center;
+            border-bottom: 4px double var(--accent-gold);
+            position: relative;
+        }
+        .masthead::after {
+            content: '';
+            position: absolute;
+            bottom: -8px; left: 0; right: 0;
+            height: 2px;
+            background: var(--accent-red);
+        }
+        .newspaper-title {
+            font-family: 'Playfair Display', 'Noto Serif SC', serif;
+            font-size: 3.5em;
+            font-weight: 900;
+            letter-spacing: 8px;
+            text-transform: uppercase;
+            margin: 10px 0;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.5);
+            background: linear-gradient(180deg, #fff 0%, #d4c5a0 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        .newspaper-subtitle {
+            font-size: 1.2em;
+            letter-spacing: 12px;
+            color: var(--accent-gold);
+            margin-bottom: 10px;
+        }
+
+        /* ========== Edition Info ========== */
+        .edition-info {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 10px 40px;
+            background: var(--paper-aged);
+            border-bottom: 2px solid var(--border-light);
+            font-size: 0.85em;
+            color: var(--ink-dark);
+        }
+        .edition-date { font-weight: 700; color: var(--accent-red); }
+        .edition-number { font-style: italic; }
+
+        /* ========== Keywords Banner ========== */
+        .keywords-banner {
+            background: linear-gradient(90deg, var(--accent-red), var(--accent-orange));
+            color: white;
+            padding: 12px 40px;
+            font-size: 0.95em;
+            letter-spacing: 2px;
+        }
+        .keywords-banner strong { margin-right: 10px; }
+
+        /* ========== Content ========== */
+        .content-wrapper {
+            padding: 30px 40px;
+            position: relative;
+            z-index: 2;
+        }
+
+        /* ========== Headlines ========== */
+        .headline-section {
+            margin-bottom: 40px;
+            border-bottom: 3px solid var(--ink-black);
+            padding-bottom: 30px;
+        }
+        .main-headline {
+            font-family: 'Playfair Display', 'Noto Serif SC', serif;
+            font-size: 2.8em;
+            font-weight: 900;
+            line-height: 1.2;
+            margin-bottom: 15px;
+            color: var(--ink-black);
+            border-left: 6px solid var(--accent-red);
+            padding-left: 20px;
+        }
+        .sub-headline {
+            font-size: 1.4em;
+            color: var(--ink-dark);
+            font-style: italic;
+            margin-bottom: 20px;
+            padding-left: 26px;
+        }
+
+        /* ========== Article Grid ========== */
+        .articles-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 30px;
+            margin-bottom: 40px;
+        }
+        .article-card {
+            border: 1px solid var(--border-light);
+            padding: 25px;
+            background: rgba(255,255,255,0.5);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            position: relative;
+        }
+        .article-card:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 30px var(--shadow-dark);
+        }
+        .article-card.featured {
+            grid-column: span 2;
+            border: 2px solid var(--accent-red);
+            background: linear-gradient(135deg, rgba(196,30,58,0.05) 0%, rgba(255,255,255,0.8) 100%);
+        }
+        .article-number {
+            position: absolute;
+            top: -15px; left: 20px;
+            background: var(--ink-black);
+            color: var(--accent-gold);
+            width: 35px; height: 35px;
+            display: flex; align-items: center; justify-content: center;
+            font-weight: 900; font-size: 1.1em;
+            border-radius: 50%;
+        }
+
+        /* ========== Severity Badges ========== */
+        .severity-badge {
+            display: inline-block;
+            padding: 3px 12px;
+            font-size: 0.75em;
+            font-weight: 700;
+            letter-spacing: 1px;
+            margin-bottom: 10px;
+            text-transform: uppercase;
+        }
+        .severity-critical { background: var(--accent-red); color: white; }
+        .severity-high { background: var(--accent-orange); color: white; }
+        .severity-medium { background: var(--accent-gold); color: var(--ink-black); }
+
+        /* ========== Article Content ========== */
+        .article-title {
+            font-family: 'Playfair Display', 'Noto Serif SC', serif;
+            font-size: 1.5em;
+            font-weight: 700;
+            line-height: 1.3;
+            margin-bottom: 12px;
+            color: var(--ink-black);
+        }
+        .article-meta {
+            font-size: 0.85em;
+            color: var(--ink-dark);
+            margin-bottom: 15px;
+            padding-bottom: 10px;
+            border-bottom: 1px solid var(--border-light);
+        }
+        .cvss-score {
+            display: inline-block;
+            background: var(--ink-black);
+            color: var(--accent-red);
+            padding: 2px 10px;
+            font-weight: 700;
+            font-size: 0.9em;
+            margin-left: 10px;
+        }
+        .article-body {
+            font-size: 0.95em;
+            line-height: 1.9;
+            color: var(--ink-dark);
+        }
+        .article-body p { margin-bottom: 12px; text-indent: 2em; }
+        .article-body ul, .article-body ol { margin: 10px 0; padding-left: 2em; }
+        .article-body li { margin-bottom: 5px; }
+
+        /* ========== Section Headers ========== */
+        .section-header {
+            font-family: 'Playfair Display', 'Noto Serif SC', serif;
+            font-size: 1.8em;
+            font-weight: 700;
+            color: var(--ink-black);
+            border-bottom: 3px solid var(--ink-black);
+            padding-bottom: 10px;
+            margin: 40px 0 25px;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+        .section-header::before {
+            content: '\00A7';
+            color: var(--accent-red);
+            font-size: 1.2em;
+        }
+
+        /* ========== Quick News ========== */
+        .quick-news {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 20px;
+            margin-bottom: 40px;
+        }
+        .quick-item {
+            padding: 20px;
+            border-left: 4px solid var(--accent-orange);
+            background: rgba(232,93,4,0.05);
+        }
+        .quick-item h4 { font-size: 1.1em; margin-bottom: 8px; color: var(--ink-black); }
+        .quick-item p { font-size: 0.9em; color: var(--ink-dark); }
+
+        /* ========== Charts ========== */
+        .charts-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 30px;
+            margin-bottom: 40px;
+        }
+        .chart-container {
+            border: 1px solid var(--border-light);
+            padding: 20px;
+            background: white;
+            text-align: center;
+        }
+        .chart-title {
+            font-weight: 700;
+            margin-bottom: 15px;
+            font-size: 1.1em;
+            color: var(--ink-black);
+        }
+        .mermaid { display: flex; justify-content: center; }
+
+        /* ========== Attack Flow ========== */
+        .attack-flow {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin: 20px 0;
+            padding: 20px;
+            background: rgba(0,0,0,0.03);
+            border-radius: 4px;
+        }
+        .flow-step {
+            background: var(--ink-black);
+            color: var(--paper-cream);
+            padding: 8px 16px;
+            font-size: 0.85em;
+            position: relative;
+        }
+        .flow-step::after {
+            content: '\2192';
+            position: absolute;
+            right: -20px; top: 50%;
+            transform: translateY(-50%);
+            color: var(--accent-red);
+            font-weight: 700;
+        }
+        .flow-step:last-child::after { display: none; }
+        .flow-step.critical { background: var(--accent-red); }
+
+        /* ========== Tables ========== */
+        .affected-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 15px 0;
+        }
+        .affected-table th {
+            background: var(--ink-black);
+            color: var(--paper-cream);
+            padding: 10px;
+            text-align: left;
+        }
+        .affected-table td {
+            padding: 10px;
+            border-bottom: 1px solid var(--border-light);
+        }
+        .affected-table tr:hover { background: rgba(232,93,4,0.05); }
+        .risk-high { color: var(--accent-red); font-weight: 700; }
+        .risk-medium { color: var(--accent-orange); font-weight: 700; }
+
+        /* ========== References ========== */
+        .references-section {
+            background: var(--paper-aged);
+            padding: 30px;
+            margin-top: 40px;
+            border-top: 4px double var(--ink-black);
+        }
+        .references-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 15px;
+        }
+        .reference-item {
+            font-size: 0.8em;
+            padding: 10px;
+            background: white;
+            border: 1px solid var(--border-light);
+        }
+        .reference-item a {
+            color: var(--accent-red);
+            text-decoration: none;
+            word-break: break-all;
+        }
+        .reference-item a:hover { text-decoration: underline; }
+        .reference-source {
+            font-weight: 700;
+            color: var(--ink-dark);
+            display: block;
+            margin-bottom: 5px;
+        }
+
+        /* ========== Footer ========== */
+        .newspaper-footer {
+            background: var(--ink-black);
+            color: var(--paper-cream);
+            padding: 30px 40px;
+            text-align: center;
+            border-top: 4px double var(--accent-gold);
+        }
+        .footer-logo {
+            font-family: 'Playfair Display', 'Noto Serif SC', serif;
+            font-size: 1.5em;
+            font-weight: 700;
+            margin-bottom: 10px;
+        }
+        .footer-disclaimer {
+            font-size: 0.85em;
+            color: rgba(245,240,232,0.7);
+            max-width: 800px;
+            margin: 0 auto;
+            line-height: 1.6;
+        }
+
+        /* ========== Responsive ========== */
+        @media (max-width: 1024px) {
+            .articles-grid { grid-template-columns: repeat(2, 1fr); }
+            .article-card.featured { grid-column: span 2; }
+        }
+        @media (max-width: 768px) {
+            body { padding: 10px; }
+            .newspaper-title { font-size: 2em; letter-spacing: 4px; }
+            .main-headline { font-size: 1.8em; }
+            .articles-grid { grid-template-columns: 1fr; }
+            .article-card.featured { grid-column: span 1; }
+            .quick-news { grid-template-columns: 1fr; }
+            .charts-grid { grid-template-columns: 1fr; }
+            .references-grid { grid-template-columns: 1fr; }
+            .edition-info { flex-direction: column; gap: 10px; }
+            .content-wrapper { padding: 20px; }
+            .masthead { padding: 20px; }
+        }
+        @media print {
+            body { background: white; padding: 0; }
+            .newspaper { box-shadow: none; border: none; }
+            .article-card:hover { transform: none; box-shadow: none; }
+        }
+    </style>
+
+<body>
+    <div class="newspaper">
+        <header class="masthead">
+            <div class="newspaper-subtitle">AI城 · 网络安全</div>
+            <h1 class="newspaper-title">网安日报速递</h1>
+            <div class="newspaper-subtitle">CYBERSECURITY DAILY EXPRESS</div>
+        </header>
+
+        <div class="edition-info">
+            <span class="edition-date">2026年12月11日 星期五</span>
+            <span class="edition-number">第 240 期 | 总第 240 期</span>
+            <span>每日精选 · 值得关注</span>
+        </div>
+
+        <div class="keywords-banner">
+            <strong>今日关键词：</strong>修好SSRF的版本中了认证绕过 · 同一个IIS两套独立补丁 · 修复命令把权限缓解撤了 · 公开文档的令牌能执行代码 · 不改PLC程序也能改工艺参数 · 云上辅助系统交出百万本护照
+        </div>
+
+        <div class="content-wrapper">
+
+            <div class="headline-section">
+                <h2 class="main-headline">补丁是台阶，不是终点</h2>
+                <p class="sub-headline">带外补丁隔周再来 · 修复版落入下一个漏洞区间 · 公开 PoC 打通文档服务 · 工控标签被改写 · 云端订位数据外流</p>
+            </div>
+
+            <div class="articles-grid">
+
+                <article class="article-card featured">
+                    <span class="article-number">1</span>
+                    <span class="severity-badge severity-critical">严重</span>
+                    <h3 class="article-title">微软周末前再发带外补丁：CVE-2026-105519 与 NemesIIS 是两条独立路径</h3>
+                    <div class="article-body">
+                    <div class="article-meta">
+                        <span>CVE 与安全事件</span>
+                        <span class="cvss-score">CVE-2026-105519 · CVSS 3.1 8.1 · Critical · CISA KEV 12 月 10 日收录，12 月 13 日到期</span>
+                    </div>
+                        <p>微软 12 月 10 日发布 IIS 带外安全更新，理由是漏洞已公开且正在被主动利用，等不到 1 月的常规补丁日。CVE-2026-105519 的限制是路径等价解析不当（CWE-41），未认证攻击者发送特制请求即可绕过应用设置的访问限制；后果取决于应用配置，可能读到敏感信息、访问受保护功能、造成拒绝服务，或者远程执行代码。微软把攻击复杂度评为高，是因为成功利用需要目标应用同时启用 ASP.NET Forms 认证，并在受保护端点上依赖配置实现的访问限制，这两个条件不是所有部署都满足。</p>
+                        <p>公告给了九个更新包对应关系：Windows 11 26H1 是 KB5143578，Windows 11 24H2、25H2、26H2 是 KB5143579，Windows Server 2025 是 KB5143580，Windows 10 1607 是 KB5143581，1809 是 KB5143582，21H2 与 22H2 是 KB5143583，Windows Server 2022 含 Hotpatch 是 KB5143584，另有 KB5143587 与 KB5143588 两个 Hotpatch 分支。更新是累积的，包含 12 月 8 日的补丁；微软明确写了不重启不算完成保护。短期无法部署的环境，如果应用已在 Azure Front Door 后面，可以加自定义 WAF 规则降低暴露，但公告说这只是缓解，不能替代更新。Defender 侧也更新了检测与防护名称。</p>
+                        <p>必须与 12 月 8 日的 NemesIIS（CVE-2026-142748，9.8 分，ASP.NET 运行时编译管线代码注入）分开看。微软发言人表示，105519 是在调查 NemesIIS 时发现的，两者 CVE 不同、弱点类型不同、CVSS 不同、触发条件不同。Huntress 在 12 月 10 日 21:16 UTC 的更新里写得很直白：把这两条放在同一篇是因为都影响 IIS，不是因为有证据证明它们相关。Huntress 同时在实验室复现了 105519 的绕过和修复效果，但明确表示尚未在客户环境里看到该漏洞的利用证据。</p>
+                        <p>同一份 Huntress 记录里，NemesIIS 的受害数字当天从 532 台涨到 3,247 台，涉及约 2,945 个组织和 1,656 个合作方。12 月 10 日 15:40 至 15:50 UTC 的十分钟里就有约 100 台新主机被攻陷。攻击者执行 <em>whoami</em>、<em>ipconfig</em> 等发现命令，搜索 machineKey、连接串和云元数据凭据，投放带随机名的 aspx web shell；超过 100 台主机上还出现编码 PowerShell 启动 Python 后门，C2 地址从以太坊智能合约读取。web shell 是磁盘文件，重启 IIS 不会让它消失。</p>
+                <div class="mermaid">
+flowchart TD
+    A[12月8日 补丁星期二] --> B[CVE-2026-142748 NemesIIS 9.8]
+    B --> C[.NET Framework 更新并重启]
+    A -.调查中发现.-> D[CVE-2026-105519 8.1 带外更新]
+    D --> E[需 Forms 认证加配置访问限制]
+    E --> F[未认证请求绕过访问限制]
+    F --> G[信息泄露 拒绝服务 或远程执行代码]
+    H[12月10日 带外累积更新] -.覆盖不同组件.-> D
+    I[重启完成] -.才算受保护.-> C
+    J[Azure Front Door 自定义 WAF] -.临时降低暴露.-> F
+    K[12月10日 21:16 UTC 3247台主机] -.NemesIIS 规模.-> B
+    L[轮换 machineKey 并清理 web shell] -.补丁之后仍要做.-> B
+                </div>
+                        <p><strong>值得关注的原因：</strong></p>
+                        <ul>
+                            <li><strong>两套补丁都写“IIS”，但不能互相替代。</strong> 只装 12 月 8 日的 .NET Framework 更新挡不住 105519，只装 12 月 10 日的带外更新也不能当成 NemesIIS 处置完毕。</li>
+                            <li><strong>带外发布就是时间信号。</strong> 微软把“已公开且在野”写进发布原因，说明 1 月补丁日之前不会有人替你补这个空窗。</li>
+                            <li><strong>补丁完成状态要看重启。</strong> 更新工具显示 installed 但重启挂起时，旧组件还在内存里，盘点口径要改成“已安装且已重启”。</li>
+                            <li><strong>补丁与凭据要分开做。</strong> 已出现 machineKey 搜索行为，暂停会话、换密钥和清 web shell 是打补丁之外的独立步骤。</li>
+                            <li><strong>Huntress 没看到 105519 在野，不等于没有利用。</strong> 这是单个厂商的可见范围，微软和 CISA 的判定是另一回事，两种口径都要保留。</li>
+                        </ul>
+                    </div>
+                </article>
+
+                <article class="article-card">
+                    <span class="article-number">2</span>
+                    <span class="severity-badge severity-critical">严重</span>
+                    <h3 class="article-title">Fortinet 认证绕过已在野：修好 SSRF 的版本正好落在受害区间</h3>
+                    <div class="article-body">
+                    <div class="article-meta">
+                        <span>CVE 与安全事件</span>
+                        <span class="cvss-score">CVE-2026-147577 · CVSS 3.1 9.6 · CISA KEV 12 月 10 日收录，12 月 13 日到期，需取证排查</span>
+                    </div>
+                        <p>Fortinet 的 FG-IR-26-290 公告写明，FortiManager 与 FortiAnalyzer 管理界面存在认证不当（CWE-287），未认证攻击者通过特制 HTTP 或 HTTPS 请求就能执行管理命令或代码，厂商确认已在野利用。公告直接给了四个攻击 IP：166.88.100.226、13.193.195.208、96.126.191.254、107.149.105.246；还给了本地文件线索 <em>/tmp/a_auth_keys.bak</em>，可用 <em>diagnose system filesystem list tmp</em> 检查。Fortinet 11 月内部发现，12 月 9 日首次发布公告，CISA 12 月 10 日把它加进 KEV，整改期限 12 月 13 日，并要求取证排查。</p>
+                        <p>真正值得盯住的是受影响版本。这批只有 FortiAnalyzer、FortiManager 及对应 Cloud 版本的 8.0.1、8.0.2 和 7.6.8 中招，7.4 与 7.2 分支不受影响，修复版本是 8.0.3 与 7.6.9。换句话说，8.0.0 和 7.6.0 至 7.6.7 的用户如果按 FG-IR-26-274 把 SSRF 漏洞 CVE-2026-126260 修到了 8.0.1 或 7.6.8，正好站到了这条认证绕过漏洞的受影响版本上。FG-IR-26-274 在 11 月 10 日发布，CVSS 3.1 9.0，攻击者能到达 oftp 端口即可发构造包让设备发起服务端请求，修复版本就是 8.0.1 和 7.6.8。</p>
+                        <p>同一批还有 FG-IR-26-295（CVE-2026-149137，CVSS 3.1 9.8），clusterd 组件的路径限制不当（CWE-22），未认证攻击者可用特制数据包执行任意代码，影响 8.0.0 至 8.0.1、7.6.0 至 7.6.7、7.4 与 7.2 的多个分支，分别修到 8.0.2、7.6.8、7.4.12 和 7.2.13。也就是说，7.6.7 之前的路径穿越修到 7.6.8，7.6.8 又在 147577 的名单里。这不是一条漏洞的行踪，而是连续三个公告的版本区间首尾相接。Fortinet 对 147577 给出的临时办法是给 FortiManager 加 local-in policy 只允许管理员 IP，或者给所有管理员设置 trusted hosts；只要有一个管理员没受限，设备仍会在所有开启管理访问的接口上响应。</p>
+                <div class="mermaid">
+flowchart LR
+    A[FG-IR-26-274 CVE-2026-126260 SSRF 9.0] --> B[7.6.0 至 7.6.7 升级到 7.6.8]
+    B --> C[7.6.8 落入 CVE-2026-147577 区间]
+    D[FG-IR-26-295 CVE-2026-149137 9.8] --> E[7.6.0 至 7.6.7 升级到 7.6.8 或 7.4.12]
+    E --> C
+    C --> F[未认证 HTTP 或 HTTPS 请求]
+    F --> G[执行管理命令或代码]
+    H[升级到 7.6.9 或 8.0.3] -.关闭认证绕过.-> C
+    I[四个攻击 IP 与 tmp/a_auth_keys.bak] -.失陷排查.-> G
+    J[local-in 白名单与 trusted hosts] -.临时收敛管理面.-> F
+                </div>
+                        <p><strong>值得关注的原因：</strong></p>
+                        <ul>
+                            <li><strong>按“最新已修版本”做合规判定会出错。</strong> 7.6.8 和 8.0.1、8.0.2 对前一个洞是修复版，对 147577 是受影响版本，版本核查必须逐 CVE 对表。</li>
+                            <li><strong>厂商给了可直接查的失陷线索。</strong> 四个 IP 和一个临时文件路径可以直接进 hunting 规则，不用先等第三方 IoC。</li>
+                            <li><strong>管理面设备常在管理网里自我感觉安全。</strong> OFTP、local-in 策略和 trusted hosts 是这次的边界，能到达管理口的网段才算暴露面。</li>
+                            <li><strong>取证排查写进了 KEV 要求。</strong> CISA 对这一条标了 forensicTriage，整改期限 12 月 13 日，不只是打补丁。</li>
+                            <li><strong>同一产品线的公告不要合并读。</strong> 126260 是 SSRF，149137 是路径穿越，147577 是认证绕过，三个公告三个 CVE，合并成“Fortinet 修了一个漏洞”会丢掉版本判断依据。</li>
+                        </ul>
+                    </div>
+                </article>
+
+                <article class="article-card">
+                    <span class="article-number">3</span>
+                    <span class="severity-badge severity-critical">严重</span>
+                    <h3 class="article-title">PAN-OS SAML 签名校验漏洞已被利用：反复触发可让防火墙进维护模式</h3>
+                    <div class="article-body">
+                    <div class="article-meta">
+                        <span>CVE 与安全事件</span>
+                        <span class="cvss-score">CVE-2026-0342 · CVSS 4.0 8.3 High · 厂商紧急程度 HIGHEST · KEV 12 月 24 日到期</span>
+                    </div>
+                        <p>Palo Alto Networks 12 月 9 日发布 PAN-OS SAML 签名校验不当漏洞公告，12 月 10 日更新缓解章节。未经认证的攻击者发送特制 SAML 响应，可以造成拒绝服务，也可以让防火墙向内部服务发出未经授权的请求；反复触发会让防火墙重启并进入维护模式。厂商把利用状态标为 ATTACKED，明确说已知针对未打补丁且未缓解设备的利用尝试，紧急程度给到 HIGHEST，但 CVSS 4.0 基础分是 8.3，CWE 是 347。</p>
+                        <p>暴露面不是所有 PAN-OS。要同时满足两个条件：设备配置了 SAML Authentication Profile，并且这个 profile 被 GlobalProtect 门户或网关、防火墙管理界面、Captive Portal 或 User-ID 认证门户、认证策略规则、Panorama 管理访问中的至少一个在使用。Cloud NGFW 不受影响。Prisma Access 的 12.1、11.2、10.2 分支也受影响，但默认随威胁签名分发的 vulnerability profile 有缓解效果。</p>
+                        <p>修复版是按分支发的热修复：12.2.4-h5、12.1.11-h1、11.2.16-h4、11.1.16-h8、10.2.18-h16，每个分支还有多条小版本的对应目标，不能拿一个版本号覆盖所有设备。有 Threat Prevention 订阅的客户可用 Threat ID 510056、510059、510060，需要 Applications and Threats 9183-10399 或更高版本；检查发往管理接口的 SAML 流量要开 SSL 解密，检查 GlobalProtect 门户、网关和 Clientless VPN 不需要。公告特别注明这三个威胁 ID 不覆盖 User-ID Authentication Portal 和 Captive Portal，这两个场景只能改配置或升级。PAN-OS 12.2.4 以上、带 Frontier Virtual Patching 的客户在 12 月 5 日已经先拿到覆盖。</p>
+                <div class="mermaid">
+flowchart TD
+    A[攻击者构造 SAML 响应] --> B[PAN-OS 签名校验不当 CWE-347]
+    B --> C[拒绝服务 或 向内网服务发请求]
+    C --> D[反复触发后重启进入维护模式]
+    E[配置 SAML Authentication Profile] --> F[门户 网关 管理口 Captive Portal 或认证策略引用]
+    F --> B
+    G[对应分支热修复] -.关闭入口.-> B
+    H[Threat ID 510056 510059 510060] -.缓解部分场景.-> C
+    I[User-ID 与 Captive Portal] -.签名不覆盖.-> H
+    J[Cloud NGFW] -.不受影响.-> B
+                </div>
+                        <p><strong>值得关注的原因：</strong></p>
+                        <ul>
+                            <li><strong>在野的是“尝试”，不是全面攻陷。</strong> 厂商用了 ATTACKED，没有给出受害者数量；CISA 也把它列入 KEV 但期限给到 12 月 24 日、不要求取证排查，说明和 12 月 13 日那批的处理优先级不同。</li>
+                            <li><strong>维护模式本身就是业务中断。</strong> 这个漏洞最直接的后果不是拿到防火墙权限，而是把边界设备打下线，恢复能力比补丁回滚更值得先准备。</li>
+                            <li><strong>签名缓解有明确盲区。</strong> User-ID Authentication Portal 和 Captive Portal 不在三个 Threat ID 的保护范围内，依赖订阅签名就当作已缓解会留下缺口。</li>
+                            <li><strong>分支多，热修复不能一刀切。</strong> 10.2 到 12.2 的目标版本各不相同，资产清单里要落到具体小版本。</li>
+                            <li><strong>配置检查比版本检查更快。</strong> 先确认有没有 SAML profile 被上述服务引用，没有引用的设备可以排到后面。</li>
+                        </ul>
+                    </div>
+                </article>
+
+                <article class="article-card">
+                    <span class="article-number">4</span>
+                    <span class="severity-badge severity-critical">严重</span>
+                    <h3 class="article-title">Rapid7 公开 Zimbra 四个漏洞 PoC：公开文档换来的令牌能执行代码</h3>
+                    <div class="article-body">
+                    <div class="article-meta">
+                        <span>CVE 与安全事件</span>
+                        <span class="cvss-score">CVE-2026-93632 / 93644 / 93643 / 93646 · Rapid7 自评 5.0、5.3、9.8、9.8 · 12 月 10 日发布</span>
+                    </div>
+                        <p>Rapid7 在 12 月 10 日发布 Zimbra Collaboration Suite 文档服务评估第三部分，公开四个漏洞的完整分析和 PoC，测试环境是 ZCS 10.1.16 与 10.1.22 Network Edition on Ubuntu 22.04。四个问题都跟 OnlyOffice 文档服务或外部数据源有关：93632 是 DataSource 连接测试的 SSRF，5.0 分；93644 是能读回响应的 OnlyOffice SSRF，5.3 分，在特定内网服务暴露凭据的场景下 Rapid7 给到 8.6；93643 是任意写导致 RCE，匿名路径 9.8 分、认证路径 8.8 分；93646 是 Editor 令牌被 DocBuilder 接受导致 RCE，同样是匿名 9.8 分。</p>
+                        <p>匿名利用的关键在于公开文档。攻击者只要知道一份公开 Briefcase 文档的 ID，就能匿名拿到编辑器的 JWT。这个令牌没有声明限制用途，也没有过期时间，OnlyOffice 7.2.1 里浏览器令牌、Inbox 令牌和 DocBuilder 期望的 Inbox 令牌共用同一个签名密钥，于是编辑令牌可以直接通过 DocBuilder 的校验。PoC 里向 <em>/zdocument/&lt;server-id&gt;/docbuilder</em> 提交一段 DocBuilder JavaScript，脚本打开 converters 目录并写入 <em>libpthread.so.0</em>，再触发一次转换让 x2t 加载这个动态库，命令以 <em>uid=999(zimbra)</em> 执行。另一条路径利用 <em>/downloadas</em> 的 <em>format</em> 字段做目录穿越，同样把动态库写到 FileConverter 的 bin 目录。</p>
+                        <p>修复状态比 CVE 编号更复杂。93643 和 93646 在 10.1.21 里被部分挡住：前者靠把 OnlyOffice 程序树改成 root 所有、只留转换缓存可写；后者靠代理规则拦住公开的 DocBuilder 路由。Rapid7 明确写了，管理员运行厂商提供的扩展修复命令 <em>zmfixperms -e</em> 会把程序树属主改回 zimbra，93643 的利用路径随之恢复；升级到 10.1.22 没有把属主改回去。两条 SSRF 到 10.1.22 都没有公开修复。底层 DocService 令牌授权逻辑也没有改动。PoC 执行完会自删落地的动态库，文件不存在不能当作没有利用过。</p>
+                <div class="mermaid">
+sequenceDiagram
+    participant A as 匿名攻击者
+    participant Z as Zimbra Web
+    participant O as OnlyOffice DocService
+    participant B as DocBuilder
+    A->>Z: 枚举公开 Briefcase 文档 ID
+    Z-->>A: 返回带 editor JWT 的配置
+    A->>B: POST /docbuilder 携带 editor JWT 与脚本
+    B->>B: 用共享密钥校验令牌，按 Inbox 令牌接受
+    B->>O: 写入 libpthread.so.0 并触发转换
+    O-->>A: 以 uid 999 zimbra 执行命令
+    Note over A,O: 10.1.21 与 10.1.22 的代理拦截不等于授权逻辑修复
+                </div>
+                        <p><strong>值得关注的原因：</strong></p>
+                        <ul>
+                            <li><strong>匿名门槛来自“公开文档”，不是弱口令。</strong> 只要组织里有对外共享的文档，令牌获取那一步就不需账号。</li>
+                            <li><strong>部分缓解能被官方运维命令撤掉。</strong> <em>zmfixperms -e</em> 是厂商提供的修复工具，却会把 93643 需要的写权限还回去，补丁验证要包含属主检查。</li>
+                            <li><strong>两个 9.8 分的落地条件是本地文件属主。</strong> 同一版本在不同运维历史下风险不同，不能只看版本号。</li>
+                            <li><strong>PoC 会清理痕迹。</strong> 落地动态库执行后自删，排查要看 <em>/zdocument</em> 访问记录、downloadas 命令参数和转换缓存，而不是只看文件在不在。</li>
+                            <li><strong>披露跨度九个月。</strong> Rapid7 4 月首次报告，12 月 10 日才公开第三部分，仍有两条 SSRF 没有公开修复，邮件系统管理员不能把“已披露”当成“已收敛”。</li>
+                        </ul>
+                    </div>
+                </article>
+
+                <article class="article-card">
+                    <span class="article-number">5</span>
+                    <span class="severity-badge severity-critical">严重</span>
+                    <h3 class="article-title">TURNTAG：第十款在野工控恶意软件，不改漏洞只改 PLC 标签</h3>
+                    <div class="article-body">
+                    <div class="article-meta">
+                        <span>CVE 与安全事件</span>
+                        <span class="cvss-score">Dragos 12 月 9 日披露 · 影响罗克韦尔 CompactLogix · 约 300 台控制器</span>
+                    </div>
+                        <p>Dragos 把 7 月底发现的一组攻击命名为 TURNTAG，归到威胁组织 Struvite，并评估该组织自 2026 年 3 月起持续针对暴露公网的 OT 与 ICS 设备做破坏性操作，与亲伊朗的 Cyber Aveng3rs 有交集。Dragos 说这是 2010 年以来第十款被确认在野使用、符合工控恶意软件定义的样本。它是一段很小的 Python 工具，直接说工业协议读写控制器配置值和过程值，不利用漏洞，也不需要控制器或管理凭据。</p>
+                        <p>攻击分两波。7 月 26 日至 27 日，约 1,800 台 MicroLogix 控制器被自动化工具停止、擦除内存、重设口令并改 IP；7 月 28 日至 31 日，TURNTAG 被打到约 300 台可公网访问的 CompactLogix 控制器，四天里至少执行 21 类操作，约 97% 的目标至少有一次写入修改。具体动作包括延长告警和故障计时器、强制 bypass 与 shutdown 状态位、把限值推到量程外、打开设备、关闭或改向告警通知。控制器被写过后可以继续显示运行正常，直到现场出现物理变化才暴露异常。</p>
+                        <p>TURNTAG 的执行分三步：操作员准备目标控制器、标签和写入值清单；工具连接每台控制器，记录原值并覆盖，保存哪些写成功；第二个脚本重连读取同一批标签，确认哪些值还保持着被改后的状态。在开启 CIP Security 的 CompactLogix 上，这套动作失败。Dragos 还以低置信度怀疑攻击者用大模型生成了目标值和配置文件、辅助写了 Python 脚本，这一点没有当作结论。Forescout 8 月 3 日的测绘数据显示，全网有 4,407 台设备暴露 44818 端口，其中 65% 在美国；约 70% 的美国控制器挂在蜂窝路由器上，这是一种很容易被忽略的公网入口。</p>
+                <div class="mermaid">
+flowchart TD
+    A[公网可达的 CompactLogix] --> B[TURNTAG 用原生工业协议连接]
+    B --> C[读取并记录标签当前值]
+    C --> D[写入关闭告警与越限值]
+    D --> E[第二个脚本回读确认写入生效]
+    F[第一波约1800台 MicroLogix] -.停控制器 擦内存 改口令.-> A
+    G[第二波约300台 CompactLogix] -.改过程值 不锁操作员.-> A
+    H[开启 CIP Security] -.写入失败.-> B
+    I[蜂窝路由器暴露 44818 端口] -.常见入口.-> A
+    J[参数变更告警与独立安全联锁] -.降低物理影响.-> D
+                </div>
+                        <p><strong>值得关注的原因：</strong></p>
+                        <ul>
+                            <li><strong>不需要漏洞也不需要口令。</strong> 只要控制器能被网络访问且没有协议级防护，弱口令策略和漏洞扫描都拦不住这类操作。</li>
+                            <li><strong>两波攻击的目标不同。</strong> 第一波抢控制权，第二波改过程值；只看“能不能登录”会漏掉第二类破坏。</li>
+                            <li><strong>97% 的写入率说明不是试探。</strong> 绝大多数目标被实际改动，控制器表面正常运行会延迟发现。</li>
+                            <li><strong>蜂窝路由器是真实边界。</strong> 大量 OT 设备通过运营商网络暴露，资产测绘不能只查办公网的公网出口。</li>
+                            <li><strong>大模型参与只是低置信度怀疑。</strong> 这条不能写成“AI 发动工控攻击”，报告里保留了原始置信度。</li>
+                        </ul>
+                    </div>
+                </article>
+
+                <article class="article-card">
+                    <span class="article-number">6</span>
+                    <span class="severity-badge severity-high">关注</span>
+                    <h3 class="article-title">樟宜机场确认 170 万乘客护照信息被窃：丢的是辅助系统所在云环境</h3>
+                    <div class="article-body">
+                    <div class="article-meta">
+                        <span>CVE 与安全事件</span>
+                        <span class="cvss-score">樟宜机场集团 12 月 10 日声明 · 12 月 6 日发现 · 未涉及支付与关键机场系统</span>
+                    </div>
+                        <p>樟宜机场集团 12 月 10 日发布声明，确认一次网络安全事件中对一个云端计算环境的未授权访问，事件在 12 月 6 日被发现。初步核查确认，与航班订位相关的个人数据被窃走，其中包括约 170 万名乘客的护照信息；信用卡与银行资料没有受影响。这个云环境承载的是辅助系统，机场关键系统没有被波及，航班运行、飞行安全和旅客出行均正常。</p>
+                        <p>集团已隔离受影响系统，内部安全团队和外部专家一起调查，并已通报主管机关。声明提醒旅客防范身份盗用和钓鱼，尤其要警惕冒充航空公司、机场运营方或政府机构的主动来电、邮件和信息。新加坡民航局随后表示高度重视该事件，重申关键系统和航班未受影响，并要求航空业各单位提高威胁警惕、加强对自身 IT 与运营系统的监控防护。集团没有公布攻击入口、攻击者、数据被窃的具体时间窗，也没有说明是否已经接到赎金要求。</p>
+                        <p>同一天披露的还有新加坡餐饮平台 Atlas Kitchen：11 月 27 日和 28 日，攻击者用拿到的平台凭据访问了 74 个商户账户的约 34 万名食客订单记录，包括姓名、邮箱、手机号和卡品牌等支付方式标签，不含卡号与银行账号。公司说诈骗短信里出现了真实订单细节，说明数据已被滥用；11 月 28 日吊销全部访问令牌，12 月 4 日向个人数据保护委员会提交详细报告。两起事件的共同点是：业务主系统都还在跑，被拿走的是围绕业务的辅助与运营数据。</p>
+                <div class="mermaid">
+flowchart LR
+    A[12月6日 发现未授权访问] --> B[云端辅助系统计算环境]
+    B --> C[航班订位相关数据被窃]
+    C --> D[约170万乘客护照信息]
+    E[机场关键系统] -.未被波及.-> B
+    F[信用卡与银行资料] -.未涉及.-> D
+    G[隔离系统与外部专家调查] -.响应.-> B
+    H[通报主管机关与旅客警示] -.后续.-> D
+    I[Atlas Kitchen 凭据被滥用] -.同类边界.-> J[74个商户 约34万食客记录]
+                </div>
+                        <p><strong>值得关注的原因：</strong></p>
+                        <ul>
+                            <li><strong>护照数据比卡号更难换。</strong> 卡可以冻结重发，护照号码和姓名组合会长期用于身份伪造，影响周期不是几天。</li>
+                            <li><strong>“关键系统没事”不等于事件结束。</strong> 被访问的是订位相关辅助环境，这类数据足以支撑高可信度的定向钓鱼。</li>
+                            <li><strong>发现到披露隔了四天。</strong> 这个间隔本身不能说明处置快慢，报告里只写两个日期，不替当事方推测原因。</li>
+                            <li><strong>两起事件都是凭据或云环境的旁路。</strong> 目前没有公开证据把樟宜机场和 Atlas Kitchen 关联起来，不合并归因。</li>
+                            <li><strong>监管提示要落到行业单位。</strong> 新加坡民航局要求的是各航空业单位自行加强监控，不是机场一方单独处置。</li>
+                        </ul>
+                    </div>
+                </article>
+
+            </div>
+
+            <h3 class="section-header">速览区</h3>
+            <div class="quick-news">
+                <div class="quick-item">
+                    <h4>CISA KEV 单日新增四条：三条 12 月 13 日到期，一条给到 12 月 24 日</h4>
+                    <p>KEV 目录版本 2026.12.10 共 1,825 条，12 月 10 日新增四条：微软 IIS 的 CVE-2026-105519、Fortinet 的 CVE-2026-147577、JetBrains TeamCity 的 CVE-2026-136858，整改期限都是 12 月 13 日，且都要求取证排查；Palo Alto PAN-OS 的 CVE-2026-0342 期限 12 月 24 日，不要求取证排查。TeamCity 那条是构建代理注册环节的授权绕过，未认证远程攻击者可冒充并接管已授权构建代理，进而截取构建、读取构建密钥并篡改产物。四条里知悉勒索软件活动一栏均为 Unknown。前一日加入的 NemesIIS、F5 两条与 Cisco ESA 在 12 月 12 日到期，Linux BPF 的 52910 也是 12 月 12 日。</p>
+                </div>
+                <div class="quick-item">
+                    <h4>Linux BPF 漏洞进 KEV：CrowdStrike 记录的是可能失败的 LLM 辅助尝试</h4>
+                    <p>CVE-2026-52910 是 BPF reuseport 机制里的竞态：cBPF 程序被卸载时没有等 RCU 宽限期结束，仍有读者访问就产生释放后使用，本地攻击者可提权到 root 或造成拒绝服务，CVSS 7.8。研究者 Eulgyu Kim 6 月公开了复现代码，上游稳定分支已修。CISA 12 月 9 日加入 KEV，期限 12 月 12 日，并要求取证排查。NVD 引用了 CrowdStrike 12 月 7 日的报告：10 月针对 Apereo CAS 部署的 LLM 辅助攻击活动中，攻击者尝试利用这个漏洞攻击 Ubuntu 24.04 系统，CrowdStrike 判断这些尝试很可能失败。这里要分开看：KEV 说明已有利用尝试，不等于攻击成功。</p>
+                </div>
+                <div class="quick-item">
+                    <h4>NemesIIS 规模继续上升：十分钟新增约 100 台主机，web shell 重启后仍在</h4>
+                    <p>Huntress 的逐次更新给出完整曲线：12 月 9 日 16:37 UTC 为 532 台服务器、465 个组织；当日 21:00 UTC 为 1,579 台；12 月 10 日 02:30 UTC 为 2,261 台；14:34 UTC 为 3,004 台、2,724 个组织；17:00 UTC 为 3,157 台；21:16 UTC 为 3,247 台、2,945 个组织。15:40 至 15:50 UTC 的十分钟内约 100 台主机被攻陷。研究者同期放出 nemesiis-detector 和 PowerShell 脚本 nemesiis-check，分别用于排查暴露主机和核验补丁与入侵痕迹。这些是检测工具，不是利用代码。</p>
+                </div>
+                <div class="quick-item">
+                    <h4>Fortinet 另两条公告：FortiWeb 路径穿越 9.8，clusterd 路径限制不当 9.8</h4>
+                    <p>FG-IR-26-280 对应 CVE-2026-142383，FortiWeb GUI 的路径穿越（CWE-22）可让未认证攻击者绕过认证、以管理员身份执行请求，影响 8.0.2 至 8.0.5、7.6.5 至 7.6.9、7.4.10 至 7.4.12 和 7.2.12，分别升级到 8.0.6、7.6.10、7.4.14、7.2.13。FG-IR-26-295 对应 CVE-2026-149137，影响 FortiManager、FortiAnalyzer 及云版本的 clusterd 组件，特制数据包可让未认证攻击者执行任意代码。两条都是 12 月 9 日发布，厂商标注 Known Exploited 为 No，不要和已进 KEV 的 147577 混写。</p>
+                </div>
+                <div class="quick-item">
+                    <h4>Veeam 服务商控制台两漏洞被多国通报利用，CISA 目录尚未收录</h4>
+                    <p>加拿大网络安全中心 12 月 2 日更新 AV26-777，称开源情报显示 Veeam Service Provider Console 的 CVE-2026-58072 与 CVE-2026-58073 正在被在野利用；ENISA 的 EUVD 把两条记为自 11 月 23 日起被利用。Veeam 8 月 4 日的 KB4893 只在 9.3.0.35057 修复，没有 9.2.x 回溯版本。58073 是 CVSS 4.0 9.5 的认证绕过，可冒充受管 agent 拿到凭据；58072 是 9.0 分的路径穿越，可任意写文件并导致 RCE。Bishop Fox 给出了串联利用和检测工具，并提醒升级不会吊销已签发的 agent 证书。Veeam 自己的公告和 CISA KEV 都没有标记在野，处置时要写清是哪一方给的结论。</p>
+                </div>
+                <div class="quick-item">
+                    <h4>NVD 窗口统计：931 条更新，72 条达到 9.0 以上</h4>
+                    <p>取数窗口为 12 月 10 日 00:00 至 12 月 11 日 04:00 UTC，NVD 共返回 931 条记录，其中 854 条有 CVSS v3 或 v4 分数，77 条无分；407 条达到 7.0 以上，72 条达到 9.0 以上，5 条满分。满分里四条来自 VulDB 的 CNA（148955、149307、149308、149309），一条来自 GitHub（96785）。按 CNA 统计，VulnCheck 279 条、Wordfence 91 条、GitHub 61 条、Patchstack 52 条、Red Hat 50 条。今天真正该先做的不是按分数排队，而是先处理 KEV 里那几条已经有在野证据、且期限在 12 月 13 日的入口。</p>
+                </div>
+            </div>
+
+            <h3 class="section-header">风险分析</h3>
+            <div class="article-body">
+                <p>今天最清楚的一条线是版本口径。Fortinet 7.6.8 同时是上一个洞的修复版和这个洞的受影响版，Zimbra 10.1.21 的缓解能被 <em>zmfixperms -e</em> 还原，微软的 .NET 更新与 IIS 带外更新覆盖不同组件。资产台账里如果只记“已升级到最新”或“本月补丁已装”，这三种情况都会漏掉。</p>
+                <p>第二条线是暴露面比产品名更窄。PAN-OS 这条要启用 SAML profile 并被指定服务引用，IIS 105519 要 Forms 认证加配置访问限制，TURNTAG 要控制器能被网络访问且没开 CIP Security。把“用了这个产品”直接等同于“受影响”，会浪费处置资源；反过来把“我这边没开这个功能”当成永远安全，也会忽略配置变更。</p>
+                <p>第三条线是打补丁之后的动作没有变少。Huntress 看到 machineKey 搜索和能活过重启的 web shell，Rapid7 的 PoC 会自删落地的动态库，Fortinet 给了本地文件线索，樟宜机场和 Atlas Kitchen 都还要继续评估已经拿走的数据能用来做什么。修补入口和清场是两件事，报告里分开写，处置时也要分开做。</p>
+            </div>
+
+            <h3 class="section-header">今日重点象限</h3>
+            <div class="charts-grid">
+                <div class="chart-container">
+                    <div class="chart-title">今日重点 严重性 × 现实可利用度象限</div>
+                <div class="mermaid">
+quadrantChart
+    title 今日重点 严重性 × 现实可利用度
+    x-axis "仅公告或研究复现" --> "已在野或已有公开 PoC"
+    y-axis "影响有限" --> "影响严重"
+    quadrant-1 "立即处置"
+    quadrant-2 "重点加固"
+    quadrant-3 "持续观察"
+    quadrant-4 "常规跟进"
+    "IIS 105519": [0.86, 0.82]
+    "Fortinet 147577": [0.92, 0.88]
+    "PAN-OS 0342": [0.82, 0.70]
+    "Zimbra RCE": [0.68, 0.86]
+    "TURNTAG": [0.58, 0.74]
+    "Changi 泄露": [0.30, 0.57]
+    "TeamCity KEV": [0.86, 0.60]
+    "FortiWeb 142383": [0.24, 0.70]
+    "Veeam": [0.74, 0.81]
+    "Linux BPF": [0.60, 0.42]
+                </div>
+                </div>
+                <div class="chart-container">
+                    <div class="chart-title">NVD 12-10 至 12-11 窗口 931 条更新的构成</div>
+                <div class="mermaid">
+pie title NVD 12-10 至 12-11 窗口 931 条更新的构成
+    "9.0 以上 72 条" : 72
+    "7.0 至 8.9 共 335 条" : 335
+    "低于 7.0 或未评分 524 条" : 524
+                </div>
+                </div>
+            </div>
+
+            <h3 class="section-header">事件时间线</h3>
+            <div class="timeline-section">
+                <div class="mermaid">
+timeline
+    title 2026年11月至12月11日
+    11月10日 : Fortinet 发布 FG-IR-26-274 SSRF 公告
+    12月2日 : Veeam VSPC 两漏洞被加拿大网络安全中心标记利用
+    12月2日 : Veeam 通报在野利用与 Rapid7 发布 Zimbra 评估第二部分
+    12月5日 : Palo Alto 为虚拟补丁客户先提供覆盖
+    12月6日 : 樟宜机场发现云环境未授权访问
+    12月8日 : 微软发布 NemesIIS 修复
+    12月9日 : Fortinet 发布 147577 等三条公告
+    12月9日 : PAN-OS 0342 初版公告与 NemesIIS 在野利用
+    12月10日 : 微软发布 IIS 带外更新
+    12月10日 : CISA KEV 新增四条
+    12月10日 : Rapid7 公开 Zimbra 四个漏洞 PoC
+    12月10日 : 樟宜机场披露 170 万乘客护照数据被窃
+    12月10日 : Huntress 统计 3247 台 NemesIIS 受害主机
+                </div>
+            </div>
+
+            <h3 class="section-header">相关出处</h3>
+            <div class="references-section">
+                <div class="references-grid">
+                    <div class="reference-item">
+                        <span class="reference-source">Microsoft</span>
+                        <a href="https://www.microsoft.com/en-us/msrc/blog/2026/12/customer-guidance-for-the-out-of-band-iis-security-update-cve-2026-105519">MSRC 客户指南（带外更新、KB 列表、Defender 检测）</a>
+                    </div>
+                    <div class="reference-item">
+                        <span class="reference-source">Microsoft</span>
+                        <a href="https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-105519">安全更新指南 CVE-2026-105519</a>
+                    </div>
+                    <div class="reference-item">
+                        <span class="reference-source">Microsoft</span>
+                        <a href="https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-142748">安全更新指南 CVE-2026-142748</a>
+                    </div>
+                    <div class="reference-item">
+                        <span class="reference-source">Huntress</span>
+                        <a href="https://www.huntress.com/blog/nemesiis-exploitation-iis-aspnet">NemesIIS 在野利用逐次更新</a>
+                    </div>
+                    <div class="reference-item">
+                        <span class="reference-source">Azure</span>
+                        <a href="https://techcommunity.microsoft.com/blog/azurenetworksecurityblog/addressing-cve-2026-105519-upgrade-guidance-and-azure-waf-mitigations/4581166">Front Door 缓解与升级指引</a>
+                    </div>
+                    <div class="reference-item">
+                        <span class="reference-source">Microsoft</span>
+                        <a href="https://www.microsoft.com/en-us/security/blog/2025/02/06/code-injection-attacks-using-publicly-disclosed-asp-net-machine-keys/">公开 machineKey 处置指引</a>
+                    </div>
+                    <div class="reference-item">
+                        <span class="reference-source">FG-IR-26-290</span>
+                        <a href="https://www.fortiguard.com/psirt/FG-IR-26-290">认证绕过 CVE-2026-147577</a>
+                    </div>
+                    <div class="reference-item">
+                        <span class="reference-source">FG-IR-26-274</span>
+                        <a href="https://www.fortiguard.com/psirt/FG-IR-26-274">预认证 SSRF CVE-2026-126260</a>
+                    </div>
+                    <div class="reference-item">
+                        <span class="reference-source">FG-IR-26-295</span>
+                        <a href="https://fortiguard.fortinet.com/psirt/FG-IR-26-295">clusterd 路径穿越 CVE-2026-149137</a>
+                    </div>
+                    <div class="reference-item">
+                        <span class="reference-source">FG-IR-26-280</span>
+                        <a href="https://fortiguard.fortinet.com/psirt/FG-IR-26-280">FortiWeb GUI 路径穿越 CVE-2026-142383</a>
+                    </div>
+                    <div class="reference-item">
+                        <span class="reference-source">SecurityWeek</span>
+                        <a href="https://www.securityweek.com/fortinet-warns-of-exploited-fortimanager-vulnerability/">FortiManager 在野利用报道</a>
+                    </div>
+                    <div class="reference-item">
+                        <span class="reference-source">官方公告</span>
+                        <a href="https://security.paloaltonetworks.com/CVE-2026-0342">CVE-2026-0342</a>
+                    </div>
+                    <div class="reference-item">
+                        <span class="reference-source">NVD</span>
+                        <a href="https://nvd.nist.gov/vuln/detail/CVE-2026-0342">记录</a>
+                    </div>
+                    <div class="reference-item">
+                        <span class="reference-source">Zimbra</span>
+                        <a href="https://www.rapid7.com/blog/post/ve-zimbra-document-service-ssrf-and-rce-part-3">文档服务 SSRF 与 RCE 第三部分</a>
+                    </div>
+                    <div class="reference-item">
+                        <span class="reference-source">CVE-2026-93632</span>
+                        <a href="https://nvd.nist.gov/vuln/detail/CVE-2026-93632">CVE-2026-93632</a>
+                    </div>
+                    <div class="reference-item">
+                        <span class="reference-source">CVE-2026-93644</span>
+                        <a href="https://nvd.nist.gov/vuln/detail/CVE-2026-93644">CVE-2026-93644</a>
+                    </div>
+                    <div class="reference-item">
+                        <span class="reference-source">CVE-2026-93643</span>
+                        <a href="https://nvd.nist.gov/vuln/detail/CVE-2026-93643">CVE-2026-93643</a>
+                    </div>
+                    <div class="reference-item">
+                        <span class="reference-source">CVE-2026-93646</span>
+                        <a href="https://nvd.nist.gov/vuln/detail/CVE-2026-93646">CVE-2026-93646</a>
+                    </div>
+                    <div class="reference-item">
+                        <span class="reference-source">Dragos</span>
+                        <a href="https://www.dragos.com/blog/turntag-ics-malware-struvite">原始研究</a>
+                    </div>
+                    <div class="reference-item">
+                        <span class="reference-source">The</span>
+                        <a href="https://thehackernews.com/2026/12/new-turntag-malware-alters-alarm-and.html">Hacker News 报道（含两波时间与 CIP Security 细节）</a>
+                    </div>
+                    <div class="reference-item">
+                        <span class="reference-source">FBI</span>
+                        <a href="https://www.fbi.gov/investigate/cyber/alerts/2026/malicious-cyber-actors-targeting-water-and-wastewater-sector-internet--facing-programmable-logic-controllers-causing-operational-disruptions">水务与废水系统 PLC 警示</a>
+                    </div>
+                    <div class="reference-item">
+                        <span class="reference-source">Forescout</span>
+                        <a href="https://www.forescout.com/blog/ot-security-analysis-exposed-devices-attacked-in-us-water-systems/">暴露设备测绘</a>
+                    </div>
+                    <div class="reference-item">
+                        <span class="reference-source">樟宜机场集团</span>
+                        <a href="https://www.changiairport.com/en/corporate/our-media-hub/newsroom/2026/cybersecurity-incident.html">12 月 10 日声明</a>
+                    </div>
+                    <div class="reference-item">
+                        <span class="reference-source">新加坡民航局相关报道（中央社）</span>
+                        <a href="https://www.cna.com.tw/news/aopl/202612100362.aspx">新加坡民航局相关报道（中央社）</a>
+                    </div>
+                    <div class="reference-item">
+                        <span class="reference-source">新华社英文报道</span>
+                        <a href="https://english.news.cn/asiapacific/20261210/5f0af192820a4eb29e7273d16b8c81ad/c.html">新华社英文报道</a>
+                    </div>
+                    <div class="reference-item">
+                        <span class="reference-source">CNA</span>
+                        <a href="https://www.channelnewsasia.com/singapore/atlas-kitchen-cybersecurity-breach-data-6694886">对 Atlas Kitchen 的报道</a>
+                    </div>
+                    <div class="reference-item">
+                        <span class="reference-source">CISA</span>
+                        <a href="https://www.cisa.gov/sites/default/files/feeds/known_exploited_vulnerabilities.json">KEV JSON 目录</a>
+                    </div>
+                    <div class="reference-item">
+                        <span class="reference-source">CISA</span>
+                        <a href="https://www.cisa.gov/known-exploited-vulnerabilities-catalog">已知被利用漏洞目录页</a>
+                    </div>
+                    <div class="reference-item">
+                        <span class="reference-source">SecurityWeek</span>
+                        <a href="https://www.securityweek.com/linux-kernel-flaw-targeted-in-llm-assisted-attacks-added-to-cisa-kev/">Linux BPF KEV 报道</a>
+                    </div>
+                    <div class="reference-item">
+                        <span class="reference-source">CrowdStrike</span>
+                        <a href="https://www.crowdstrike.com/en-us/blog/crowdstrike-observed-llm-assisted-campaign-against-apereo-cas/">LLM 辅助攻击报告</a>
+                    </div>
+                    <div class="reference-item">
+                        <span class="reference-source">JetBrains</span>
+                        <a href="https://blog.jetbrains.com/teamcity/2026/12/cve-2026-136858">TeamCity 公告</a>
+                    </div>
+                    <div class="reference-item">
+                        <span class="reference-source">加拿大网络安全中心</span>
+                        <a href="https://www.cyber.gc.ca/en/alerts-advisories/veeam-security-advisory-av26-777">Veeam 通告 AV26-777</a>
+                    </div>
+                    <div class="reference-item">
+                        <span class="reference-source">Veeam</span>
+                        <a href="https://www.veeam.com/kb4893">KB4893</a>
+                    </div>
+                    <div class="reference-item">
+                        <span class="reference-source">NVD</span>
+                        <a href="https://services.nvd.nist.gov/rest/json/cves/2.0?pubStartDate=2026-12-10T00%3A00%3A00.000&amp;pubEndDate=2026-12-11T04%3A00%3A00.000&amp;resultsPerPage=2000">窗口 API</a>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+
+        <footer class="newspaper-footer">
+            <div class="footer-logo">AI城 · 网安日报</div>
+            <p class="footer-disclaimer">
+本报告基于公开信息整理。CVE-2026-105519 的攻击由微软和 CISA 确认，Huntress 只表示在实验室复现、未在客户环境看到利用；NemesIIS 的 3,247 台是 Huntress 在 12 月 10 日 21:16 UTC 的观测数，口径随统计时间变化；Fortinet 三条公告的受影响版本区间不同，不能合并成一个结论；PAN-OS 0342 是厂商确认的利用尝试，未公布受害者数量；Zimbra 的 9.8 分是 Rapid7 自评，两条 SSRF 到 10.1.22 仍无公开修复；TURNTAG 使用大模型的说法是 Dragos 的低置信度判断；樟宜机场未公布攻击入口与攻击者，Atlas Kitchen 与樟宜机场没有证据显示相关；Veeam 的在野利用来自加拿大与欧盟机构通报，Veeam 与 CISA 尚未标记。本文不转述未经证实的归因结论。
+
+                <br>
+                每日精选 · 值得关注 | 2026年12月11日
+            </p>
+        </footer>
+    </div>
+    <script>
+        mermaid.initialize({
+            startOnLoad: true,
+            theme: 'default',
+            securityLevel: 'loose',
+            fontFamily: 'Noto Serif SC, Georgia, serif'
+        });
+    </script>
+</body>
+</html>
