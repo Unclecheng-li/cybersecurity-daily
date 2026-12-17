@@ -1,0 +1,891 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>网安日报速递 · 2026年12月15日（第244期）</title>
+    <script src="https://cdn.jsdelivr.net/npm/mermaid@10/dist/mermaid.min.js"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@400;600;700;900&family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400&display=swap');
+
+        :root {
+            --ink-black: #1a1a1a;
+            --ink-dark: #2d2d2d;
+            --paper-cream: #f5f0e8;
+            --paper-aged: #e8e0d0;
+            --accent-red: #c41e3a;
+            --accent-orange: #e85d04;
+            --accent-gold: #c9a227;
+            --border-dark: #3d3d3d;
+            --border-light: #b8b0a0;
+            --shadow-dark: rgba(0,0,0,0.3);
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            background: var(--ink-black);
+            font-family: 'Noto Serif SC', 'Georgia', serif;
+            color: var(--ink-black);
+            line-height: 1.8;
+            padding: 20px;
+        }
+
+        .newspaper {
+            max-width: 1200px;
+            margin: 0 auto;
+            background: var(--paper-cream);
+            box-shadow: 0 0 60px rgba(0,0,0,0.5), 0 0 120px rgba(0,0,0,0.3);
+            border: 3px solid var(--border-dark);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .newspaper::before {
+            content: '';
+            position: absolute;
+            top: 0; left: 0; right: 0; bottom: 0;
+            background:
+                radial-gradient(ellipse at 10% 10%, rgba(139,90,43,0.1) 0%, transparent 50%),
+                radial-gradient(ellipse at 90% 90%, rgba(139,90,43,0.15) 0%, transparent 50%),
+                radial-gradient(ellipse at 50% 50%, rgba(0,0,0,0.02) 0%, transparent 70%);
+            pointer-events: none;
+            z-index: 1;
+        }
+
+        /* ========== Masthead ========== */
+        .masthead {
+            background: var(--ink-black);
+            color: var(--paper-cream);
+            padding: 30px 40px 20px;
+            text-align: center;
+            border-bottom: 4px double var(--accent-gold);
+            position: relative;
+        }
+        .masthead::after {
+            content: '';
+            position: absolute;
+            bottom: -8px; left: 0; right: 0;
+            height: 2px;
+            background: var(--accent-red);
+        }
+        .newspaper-title {
+            font-family: 'Playfair Display', 'Noto Serif SC', serif;
+            font-size: 3.5em;
+            font-weight: 900;
+            letter-spacing: 8px;
+            text-transform: uppercase;
+            margin: 10px 0;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.5);
+            background: linear-gradient(180deg, #fff 0%, #d4c5a0 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        .newspaper-subtitle {
+            font-size: 1.2em;
+            letter-spacing: 12px;
+            color: var(--accent-gold);
+            margin-bottom: 10px;
+        }
+
+        /* ========== Edition Info ========== */
+        .edition-info {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 10px 40px;
+            background: var(--paper-aged);
+            border-bottom: 2px solid var(--border-light);
+            font-size: 0.85em;
+            color: var(--ink-dark);
+        }
+        .edition-date { font-weight: 700; color: var(--accent-red); }
+        .edition-number { font-style: italic; }
+
+        /* ========== Keywords Banner ========== */
+        .keywords-banner {
+            background: linear-gradient(90deg, var(--accent-red), var(--accent-orange));
+            color: white;
+            padding: 12px 40px;
+            font-size: 0.95em;
+            letter-spacing: 2px;
+        }
+        .keywords-banner strong { margin-right: 10px; }
+
+        /* ========== Content ========== */
+        .content-wrapper {
+            padding: 30px 40px;
+            position: relative;
+            z-index: 2;
+        }
+
+        /* ========== Headlines ========== */
+        .headline-section {
+            margin-bottom: 40px;
+            border-bottom: 3px solid var(--ink-black);
+            padding-bottom: 30px;
+        }
+        .main-headline {
+            font-family: 'Playfair Display', 'Noto Serif SC', serif;
+            font-size: 2.8em;
+            font-weight: 900;
+            line-height: 1.2;
+            margin-bottom: 15px;
+            color: var(--ink-black);
+            border-left: 6px solid var(--accent-red);
+            padding-left: 20px;
+        }
+        .sub-headline {
+            font-size: 1.4em;
+            color: var(--ink-dark);
+            font-style: italic;
+            margin-bottom: 20px;
+            padding-left: 26px;
+        }
+
+        /* ========== Article Grid ========== */
+        .articles-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 30px;
+            margin-bottom: 40px;
+        }
+        .article-card {
+            border: 1px solid var(--border-light);
+            padding: 25px;
+            background: rgba(255,255,255,0.5);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            position: relative;
+        }
+        .article-card:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 30px var(--shadow-dark);
+        }
+        .article-card.featured {
+            grid-column: span 2;
+            border: 2px solid var(--accent-red);
+            background: linear-gradient(135deg, rgba(196,30,58,0.05) 0%, rgba(255,255,255,0.8) 100%);
+        }
+        .article-number {
+            position: absolute;
+            top: -15px; left: 20px;
+            background: var(--ink-black);
+            color: var(--accent-gold);
+            width: 35px; height: 35px;
+            display: flex; align-items: center; justify-content: center;
+            font-weight: 900; font-size: 1.1em;
+            border-radius: 50%;
+        }
+
+        /* ========== Severity Badges ========== */
+        .severity-badge {
+            display: inline-block;
+            padding: 3px 12px;
+            font-size: 0.75em;
+            font-weight: 700;
+            letter-spacing: 1px;
+            margin-bottom: 10px;
+            text-transform: uppercase;
+        }
+        .severity-critical { background: var(--accent-red); color: white; }
+        .severity-high { background: var(--accent-orange); color: white; }
+        .severity-medium { background: var(--accent-gold); color: var(--ink-black); }
+
+        /* ========== Article Content ========== */
+        .article-title {
+            font-family: 'Playfair Display', 'Noto Serif SC', serif;
+            font-size: 1.5em;
+            font-weight: 700;
+            line-height: 1.3;
+            margin-bottom: 12px;
+            color: var(--ink-black);
+        }
+        .article-meta {
+            font-size: 0.85em;
+            color: var(--ink-dark);
+            margin-bottom: 15px;
+            padding-bottom: 10px;
+            border-bottom: 1px solid var(--border-light);
+        }
+        .cvss-score {
+            display: inline-block;
+            background: var(--ink-black);
+            color: var(--accent-red);
+            padding: 2px 10px;
+            font-weight: 700;
+            font-size: 0.9em;
+            margin-left: 10px;
+        }
+        .article-body {
+            font-size: 0.95em;
+            line-height: 1.9;
+            color: var(--ink-dark);
+        }
+        .article-body p { margin-bottom: 12px; text-indent: 2em; }
+        .article-body ul, .article-body ol { margin: 10px 0; padding-left: 2em; }
+        .article-body li { margin-bottom: 5px; }
+
+        /* ========== Section Headers ========== */
+        .section-header {
+            font-family: 'Playfair Display', 'Noto Serif SC', serif;
+            font-size: 1.8em;
+            font-weight: 700;
+            color: var(--ink-black);
+            border-bottom: 3px solid var(--ink-black);
+            padding-bottom: 10px;
+            margin: 40px 0 25px;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+        .section-header::before {
+            content: '\00A7';
+            color: var(--accent-red);
+            font-size: 1.2em;
+        }
+
+        /* ========== Quick News ========== */
+        .quick-news {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 20px;
+            margin-bottom: 40px;
+        }
+        .quick-item {
+            padding: 20px;
+            border-left: 4px solid var(--accent-orange);
+            background: rgba(232,93,4,0.05);
+        }
+        .quick-item h4 { font-size: 1.1em; margin-bottom: 8px; color: var(--ink-black); }
+        .quick-item p { font-size: 0.9em; color: var(--ink-dark); }
+
+        /* ========== Charts ========== */
+        .charts-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 30px;
+            margin-bottom: 40px;
+        }
+        .chart-container {
+            border: 1px solid var(--border-light);
+            padding: 20px;
+            background: white;
+            text-align: center;
+        }
+        .chart-title {
+            font-weight: 700;
+            margin-bottom: 15px;
+            font-size: 1.1em;
+            color: var(--ink-black);
+        }
+        .mermaid { display: flex; justify-content: center; }
+
+        /* ========== Attack Flow ========== */
+        .attack-flow {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin: 20px 0;
+            padding: 20px;
+            background: rgba(0,0,0,0.03);
+            border-radius: 4px;
+        }
+        .flow-step {
+            background: var(--ink-black);
+            color: var(--paper-cream);
+            padding: 8px 16px;
+            font-size: 0.85em;
+            position: relative;
+        }
+        .flow-step::after {
+            content: '\2192';
+            position: absolute;
+            right: -20px; top: 50%;
+            transform: translateY(-50%);
+            color: var(--accent-red);
+            font-weight: 700;
+        }
+        .flow-step:last-child::after { display: none; }
+        .flow-step.critical { background: var(--accent-red); }
+
+        /* ========== Tables ========== */
+        .affected-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 15px 0;
+        }
+        .affected-table th {
+            background: var(--ink-black);
+            color: var(--paper-cream);
+            padding: 10px;
+            text-align: left;
+        }
+        .affected-table td {
+            padding: 10px;
+            border-bottom: 1px solid var(--border-light);
+        }
+        .affected-table tr:hover { background: rgba(232,93,4,0.05); }
+        .risk-high { color: var(--accent-red); font-weight: 700; }
+        .risk-medium { color: var(--accent-orange); font-weight: 700; }
+
+        /* ========== References ========== */
+        .references-section {
+            background: var(--paper-aged);
+            padding: 30px;
+            margin-top: 40px;
+            border-top: 4px double var(--ink-black);
+        }
+        .references-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 15px;
+        }
+        .reference-item {
+            font-size: 0.8em;
+            padding: 10px;
+            background: white;
+            border: 1px solid var(--border-light);
+        }
+        .reference-item a {
+            color: var(--accent-red);
+            text-decoration: none;
+            word-break: break-all;
+        }
+        .reference-item a:hover { text-decoration: underline; }
+        .reference-source {
+            font-weight: 700;
+            color: var(--ink-dark);
+            display: block;
+            margin-bottom: 5px;
+        }
+
+        /* ========== Footer ========== */
+        .newspaper-footer {
+            background: var(--ink-black);
+            color: var(--paper-cream);
+            padding: 30px 40px;
+            text-align: center;
+            border-top: 4px double var(--accent-gold);
+        }
+        .footer-logo {
+            font-family: 'Playfair Display', 'Noto Serif SC', serif;
+            font-size: 1.5em;
+            font-weight: 700;
+            margin-bottom: 10px;
+        }
+        .footer-disclaimer {
+            font-size: 0.85em;
+            color: rgba(245,240,232,0.7);
+            max-width: 800px;
+            margin: 0 auto;
+            line-height: 1.6;
+        }
+
+        /* ========== Responsive ========== */
+        @media (max-width: 1024px) {
+            .articles-grid { grid-template-columns: repeat(2, 1fr); }
+            .article-card.featured { grid-column: span 2; }
+        }
+        @media (max-width: 768px) {
+            body { padding: 10px; }
+            .newspaper-title { font-size: 2em; letter-spacing: 4px; }
+            .main-headline { font-size: 1.8em; }
+            .articles-grid { grid-template-columns: 1fr; }
+            .article-card.featured { grid-column: span 1; }
+            .quick-news { grid-template-columns: 1fr; }
+            .charts-grid { grid-template-columns: 1fr; }
+            .references-grid { grid-template-columns: 1fr; }
+            .edition-info { flex-direction: column; gap: 10px; }
+            .content-wrapper { padding: 20px; }
+            .masthead { padding: 20px; }
+        }
+        @media print {
+            body { background: white; padding: 0; }
+            .newspaper { box-shadow: none; border: none; }
+            .article-card:hover { transform: none; box-shadow: none; }
+        }
+    </style>
+
+<body>
+    <div class="newspaper">
+        <header class="masthead">
+            <div class="newspaper-subtitle">AI城 · 网络安全</div>
+            <h1 class="newspaper-title">网安日报速递</h1>
+            <div class="newspaper-subtitle">CYBERSECURITY DAILY EXPRESS</div>
+        </header>
+
+                                <div class="edition-info">
+            <span class="edition-date">2026年12月17日 星期四</span>
+            <span class="edition-number">第 246 期 | 总第 246 期</span>
+            <span>每日精选 · 值得关注</span>
+        </div>
+
+        <div class="keywords-banner">
+            <strong>今日关键词：</strong>KEV一天塞进22条 · 满分VPN洞在野补丁藏在九月 · 伪造未签名SAML直接登超管 · 打了补丁后门管理员照样在 · 连接池十洞能跨用户跨库执行 · 勒索57秒部署司法部确认入侵
+        </div>
+
+        <div class="content-wrapper">
+
+            <div class="headline-section">
+                <h2 class="main-headline">补丁在九月就发好了，账今天一次性算清</h2>
+                <p class="sub-headline">KEV单日收22条 · 满分VPN洞补丁藏九月 · 未签名SAML直登超管 · 补丁删不掉后门管理员 · 连接池十洞跨库执行SQL · 勒索57秒部署</p>
+            </div>
+
+            <div class="articles-grid">
+
+                <article class="article-card featured">
+                    <span class="article-number">1</span>
+                    <span class="severity-badge severity-critical">严重</span>
+                    <h3 class="article-title">KEV 一天塞进 22 条，14 条是往年的旧账</h3>
+                    <div class="article-body">
+                    <div class="article-meta">
+                        <span>CISA KEV 目录版本 2026.12.16</span>
+                        <span class="cvss-score">共 1,850 条 · 12 月 16 日单日新增 22 条 · 18 条 12 月 19 日到期 · 全部要求取证研判</span>
+                    </div>
+                        <p>CISA 在 12 月 16 日把 22 个漏洞同时加进已知利用漏洞目录，前一天只加了两条。这 22 条里，CVE 编号属于 2026 年的只有 8 条，其余 14 条是往年的旧账：2022 年 3 条、2023 年 1 条、2024 年 4 条、2025 年 6 条。到期日分两档，18 条压在 12 月 19 日，4 条给到 12 月 30 日。22 条的处置要求里都带取证研判，意味着 CISA 认为补丁上线前的时间窗口需要按可能的入侵来查，不是打完补丁就翻篇。</p>
+                        <p>分量最重的三条都在 12 月 19 日到期：Cisco ASA 与 FTD 的 CVE-2026-131524（CVSS 10.0，VPN Web 服务未认证 root 代码执行）、SAP NetWeaver 的 CVE-2026-120017（CVSS 10.0，SAML 签名校验绕过）、Fortinet FortiWeb 的 CVE-2026-142383（CVSS 9.8，GUI 路径遍历认证绕过）。同批还有两条 Veeam Service Provider Console、F5 BIG-IP iControl REST、Claris FileMaker Server 9.1、Adobe Experience Manager SSRF、Liferay Portal 三条、Grafana、ADOdb SQL 注入、Apache HTTP Server mod_rewrite、Argo CD、Apache Tomcat、Zyxel 防火墙，以及两条 2022 年的苹果 GPU 驱动漏洞和一条 2024 年的 Chromium 漏洞。另一档 12 月 30 日到期的包括 Chromium CVE-2024-3157、Adobe AEM CVE-2025-54249、Grafana CVE-2025-4123、Liferay CVE-2024-25608。</p>
+                    <div class="mermaid">
+flowchart TD
+    A[12月16日 KEV 单日新增 22 条] --> B[按 CVE 年份拆分]
+    A --> C[按整改期限拆分]
+    A --> D[全部要求取证研判]
+    B --> B1[2026 年新编号 8 条]
+    B --> B2[2022 至 2025 年旧账 14 条]
+    C --> C1[12 月 19 日到期 18 条]
+    C --> C2[12 月 30 日到期 4 条]
+    B1 --> E[满分三条 均 12 月 19 日到期]
+    E --> E1[Cisco ASA 与 FTD 131524]
+    E --> E2[SAP NetWeaver 120017]
+    E --> E3[FortiWeb 142383 9.8]
+    D --> F[补丁前时间窗按可能入侵排查]
+                    </div>
+                        <p><strong>值得关注的原因：</strong></p>
+                        <ul>
+                            <li><strong>旧 CVE 编号不等于旧风险。</strong> 14 条往年编号今天才进目录，说明攻击者现在才把它们用起来，或者现在才被观测到。只按「今年新披露」筛情报的团队会整批漏掉。</li>
+                            <li><strong>取证研判是硬要求。</strong> 22 条全部带 forensic triage，处置动作不止是升级。补丁前暴露过的资产要查日志、查新建账号、查异常配置变更。</li>
+                            <li><strong>期限只有两天。</strong> 18 条压在 12 月 19 日，留给盘点和排查的窗口很窄，先按暴露面排序再排补丁顺序更现实。</li>
+                            <li><strong>批量上榜反映观测能力变化。</strong> 一次性收 22 条，其中多条是 Liferay、Grafana 这类常见组件，说明在野利用的观测覆盖面在扩大，别把它们当成实验室结论。</li>
+                            <li><strong>目录版本每天变。</strong> 本期数据取自 2026.12.16 版，共 1,850 条；前一日是 1,828 条。做趋势对比时要锁版本，不能混用不同日期的快照。</li>
+                        </ul>
+                    </div>
+                </article>
+
+                <article class="article-card">
+                    <span class="article-number">2</span>
+                    <span class="severity-badge severity-critical">严重</span>
+                    <h3 class="article-title">满分 VPN 洞在野，补丁藏在九月的加固版本里</h3>
+                    <div class="article-body">
+                    <div class="article-meta">
+                        <span>CVE-2026-131524</span>
+                        <span class="cvss-score">CVSS 3.1 10.0 · CWE-122 堆缓冲区溢出 · 12 月 16 日 Cisco 披露并同日进入 KEV · 12 月 19 日到期</span>
+                    </div>
+                        <p>Cisco 在 12 月 16 日发布公告 cisco-sa-asaftd-vpn-rce-r4rHZ4QV，确认 Secure Firewall ASA 和 FTD 软件的 VPN Web 服务存在堆缓冲区溢出。未认证的远程攻击者只要能访问启用了远程访问 VPN 的设备，发构造好的 HTTP 请求就能以 root 执行任意代码，或者让设备崩溃，Cisco 说成功利用可能导致设备被完全控制。向量是 AV:N/AC:L/PR:N/UI:N/S:C，机密性、完整性、可用性全高，方向标为 changed。Cisco 的 PSIRT 早在 2026 年 11 月就从一起 TAC 支持工单里发现该漏洞已被在野利用，今天才给出正式 CVE 编号，中间隔了整整一个月。</p>
+                        <p>补丁其实更早。Cisco 的 9 月加固版本公告 cisco-sa-hardening-asaftdfmc-uvpPROhN 在 9 月 16 日发布、9 月 18 日更新，里面已经带上这个洞的修复，只是当时没有单独编号。问题是那份加固版本不覆盖同日披露的四个 SSL VPN 伴随漏洞，其中 CVE-2026-131525 是 7.4 分的认证绕过，另外三条低分洞可以劫持或阻断别人的登录，完整的 SSL VPN 修复要看公告 cisco-sa-asaftd-authbypass-h79qD82x。所以只装九月加固版不等于全覆盖，要用 Cisco Software Checker 按精确运行版本取最新构建。</p>
+                        <p>版本核对有个坑：CVE 记录里 ASA 9.18.4.135、9.20.4.235、9.23.1.195、9.24.1.155 这些更晚的构建也列为受影响，ASA 9.19 和 FTD 7.3 在加固公告的修复表里没有对应行，FTD 10.1.0 在一处被列为受影响、在另一处被列为首个修复版本。碰到这些分支别照抄版本表，逐个用 Software Checker 查。只有开启 IKEv2 远程访问 VPN 带 client services 或 SSL VPN 的设备受影响，Secure Firewall Management Center 不受影响。Cisco 明确说没有变通方案。</p>
+                    <div class="mermaid">
+sequenceDiagram
+    participant Atk as 未认证攻击者
+    participant VPN as ASA/FTD VPN Web 服务
+    participant Dev as 防火墙设备
+    Atk->>VPN: 发送构造的 HTTP 请求
+    VPN->>VPN: 认证前解析 触发堆溢出 CWE-122
+    VPN-->>Dev: 内存布局被破坏
+    Dev-->>Atk: 以 root 执行任意代码 或设备崩溃
+    Note over Atk,Dev: 11月已在野 TAC 工单发现
+    Note over Atk,Dev: 9月加固版本已修 但不含四条 SSL VPN 伴随洞
+    Note over Atk,Dev: 无变通方案 用 Software Checker 逐个核版本
+                    </div>
+                        <p><strong>值得关注的原因：</strong></p>
+                        <ul>
+                            <li><strong>暴露面就是远程访问入口。</strong> 远程访问 VPN 天生对公网开放，攻击者不需要任何凭据，只要接口可达就能打。先把公网暴露的 ASA 和 FTD 清点出来，这是最紧急的一步。</li>
+                            <li><strong>补丁早于编号三个月。</strong> 九月加固版已修、十一月在野、十二月才入 KEV。只看 CVE 发布时间的团队会把这条判成新洞，实际上对手已经用了一个月。</li>
+                            <li><strong>加固版本不等于完整修复。</strong> 九月那份只覆盖这一个洞，四条 SSL VPN 伴随漏洞要另取修复版本。按精确版本跑 Software Checker，别照抄公告里的版本表。</li>
+                            <li><strong>升级无法证明设备没被进过。</strong> CISA 要求取证研判，要查 VPN 服务进程意外崩溃或重载、配置变更、新建管理员账号。补丁只堵洞，不清除已经拿到 root 的攻击者。</li>
+                            <li><strong>别和十月那次 SSL VPN 洞混淆。</strong> 十月的 CVE-2026-76418 只让设备重启，这次的 131524 是 root 代码执行。设备没重启不能作为未受影响的证据。</li>
+                        </ul>
+                    </div>
+                </article>
+
+                <article class="article-card">
+                    <span class="article-number">3</span>
+                    <span class="severity-badge severity-critical">严重</span>
+                    <h3 class="article-title">伪造未签名 SAML 直接登超管，补丁一个月前就发了</h3>
+                    <div class="article-body">
+                    <div class="article-meta">
+                        <span>CVE-2026-120017</span>
+                        <span class="cvss-score">CVSS 3.1 10.0 · CWE-347 签名校验不当 · 11 月 10 日 SAP 发 Note 3849308 修复 · 12 月 16 日进入 KEV</span>
+                    </div>
+                        <p>SAP NetWeaver AS ABAP 和 ABAP Platform 的 SAML 2.0 服务提供者在特定配置下没有正确校验传入认证断言的签名，未认证攻击者可以伪造断言冒充任意用户，包括特权账号。SAP 在 11 月 10 日的补丁日通过 Security Note 3849308 修掉，FAQ 是 Note 3849602，影响 SAP_BASIS 702 到 756 的多个版本，配置为 SAML 服务提供者的系统都要查。CVE 记录列的是 702、731、740、750 到 758、816、920 到 922，Pathlock 对 Note 的解读还包括 804 和 918，两份清单不一致时以 SAP Note 本身为准。</p>
+                        <p>Onapsis 的研究者 Fabian Hagg 和 Pablo Artuso 在 12 月 15 日发文、16 日更新，说他们的威胁情报网络在 12 月第二周观测到自动化利用。捕获的攻击把未签名的 SAML Response 直接打到 /sap/saml2/sp/acs/001，目标账号是内置的超级用户 SAP 和 DDIC，前面没有对应的 IdP 认证流程。补丁发布后六天还有渠道把该记录标成 exploitation none、automatable yes，直到 12 月 16 日 CISA 的协调评估才把 exploitation 改成 active、技术影响 total，同日进 KEV 并要求取证研判。截至目前没有公开的受害者数量、没有确认的成功登录、也没有攻击归属结论。</p>
+                        <p>这已经是今年同一个组件里第三个 SAML 签名相关的洞。二月和六月的两个还需要攻击者先有认证身份和一份有效签名的 IdP 消息，十一月这个连这两样都不需要，门槛明显更低。</p>
+                    <div class="mermaid">
+flowchart LR
+    A[未认证攻击者] --> B[构造未签名 SAML Response]
+    B --> C[直接提交到 sp/acs/001]
+    C --> D[SAML 服务提供者校验签名不当]
+    D --> E[冒充 SAP 与 DDIC 等超级用户]
+    E --> F[系统完全失陷 可波及连接系统]
+    G[11月10日 Note 3849308 已修] -.补丁早于在野一个月.-> H[12月第二周自动化利用被观测]
+    H --> I[12月16日 入 KEV  exploitation 改 active]
+                    </div>
+                        <p><strong>值得关注的原因：</strong></p>
+                        <ul>
+                            <li><strong>未签名就能过，是最省事的攻击路径。</strong> 不需要账号、不需要有效签名、不需要钓鱼，只要能访问 SAML 的 ACS 端点。对外暴露的 ABAP 系统要优先处理。</li>
+                            <li><strong>补丁在仓库里躺了一个月。</strong> 11 月 10 日就发布，12 月第二周才被观测到利用。这一个月是典型的可修补窗口，现在进场要按可能失陷来排查。</li>
+                            <li><strong>两个版本清单不一致。</strong> CVE 记录和 SAP Note 的受影响 SAP_BASIS 版本范围不同，核对时以 Note 为准，并逐个确认实例是否真的启用了 SAML 登录。</li>
+                            <li><strong>排查点要具体。</strong> 查安全审计日志的 SAML 登录记录，找异常 IdP、异常源地址、异常时间的特权用户登录，再看新建用户、异常角色分配、无法识别的 RFC 目标。</li>
+                            <li><strong>同类洞今年第三次出现。</strong> 前两次还需要认证和有效签名，这次两者都不需要。同一个组件反复出问题，说明 SSO 配置本身要重新审视，不是打一个补丁就完。</li>
+                        </ul>
+                    </div>
+                </article>
+
+                <article class="article-card">
+                    <span class="article-number">4</span>
+                    <span class="severity-badge severity-high">高危</span>
+                    <h3 class="article-title">打了补丁后门管理员照样在，FortiWeb 在野攻击实录</h3>
+                    <div class="article-body">
+                    <div class="article-meta">
+                        <span>CVE-2026-142383</span>
+                        <span class="cvss-score">CVSS 3.1 9.8 · CWE-22 路径遍历 · 12 月 9 日 Fortinet 修复 · 12 月 16 日进入 KEV · 12 月 19 日到期</span>
+                    </div>
+                        <p>FortiWeb 管理 GUI 的路径遍历漏洞让未认证远程攻击者绕过认证、以管理员身份发任意请求。Fortinet 在 12 月 9 日修复，PoC 大约在 12 月 13 日出现，公开渠道已有 nuclei 检测模板。Lava 在 12 月 15 日部署的蜜罐两小时内就收到第一次尝试，SecurityWeek 说攻击来自七个源，BleepingComputer 说八个，数字口径不同，这里并列保留。</p>
+                        <p>一次入侵里，攻击者用植入的管理员账号拿到配置文件，里面含凭据和 TLS 私钥，随后重新配置 FortiWeb 让它能访问内部应用，并登录了其中一台。Lava 特别提醒，升级不会删除已经植入的账号，这正是这条最危险的地方：打了补丁、版本检查全绿，后门账户还留在设备里。受影响版本是 8.0.2 到 8.0.5、7.6.5 到 7.6.9、7.4.10 到 7.4.13 和 7.2.12，修复版本分别是 8.0.6、7.6.10、7.4.14、7.2.13 及以上。Fortinet 没有提供虚拟补丁，升级前要把管理 GUI 从公网收回来。Fortinet 自己的公告没有提到在野利用，这一点 BleepingComputer 也点出来了。</p>
+                    <div class="mermaid">
+flowchart TD
+    A[未认证攻击者] --> B[GUI 路径遍历绕过认证]
+    B --> C[创建恶意管理员账号]
+    C --> D[导出配置 拿到凭据与 TLS 私钥]
+    D --> E[重配 FortiWeb 访问内部应用]
+    E --> F[登录内部应用]
+    G[升级到修复版本] --> H[漏洞被堵住]
+    H -.但.-> I[后门管理员账号仍在]
+    I --> J[必须手工审计并删除 再轮换私钥与凭据]
+                    </div>
+                        <p><strong>值得关注的原因：</strong></p>
+                        <ul>
+                            <li><strong>补丁不清理后门。</strong> 这条的价值全在这一点上。升级之后必须枚举所有管理员账号，删除非管理员创建的账户，否则攻击者留在屋里。</li>
+                            <li><strong>配置被导出就要当凭据全泄。</strong> 配置文件里有 TLS 私钥和存储的凭据，发现入侵就要轮换设备上的凭据、重签证书，只删账号不够。</li>
+                            <li><strong>从跳板到内网是完整链路。</strong> 攻击者把 FortiWeb 重配成访问内部应用的跳板，说明边界设备失陷后的横向移动已经在攻击脚本里，不是手工操作。</li>
+                            <li><strong>蜜罐两小时被打中，说明扫描是自动化的。</strong> 补丁 12 月 9 日发、PoC 12 月 13 日出现、蜜罐 12 月 15 日部署当天就中招，这个节奏留给人反应的时间极短。</li>
+                            <li><strong>厂商公告没写在野，不等于没有。</strong> 在野证据来自 Lava 的蜜罐和两家媒体的独立报道，CISA 已经据此进了 KEV。等厂商公告更新再动手会来不及。</li>
+                        </ul>
+                    </div>
+                </article>
+
+                <article class="article-card">
+                    <span class="article-number">5</span>
+                    <span class="severity-badge severity-high">高危</span>
+                    <h3 class="article-title">PgBouncer 一个版本连修十洞，跨用户跨库执行 SQL</h3>
+                    <div class="article-body">
+                    <div class="article-meta">
+                        <span>CVE-2026-145678 至 CVE-2026-145687</span>
+                        <span class="cvss-score">1.26.2 之前所有版本受影响 · NVD 评分最高 9.9 · 12 月 15 日随 1.26.2 发布 · 暂无在野报告</span>
+                    </div>
+                        <p>PgBouncer 在 12 月 15 日发布 1.26.2，代号 Ten for the price of one，一口气修了十个安全漏洞，CVE 编号从 CVE-2026-145678 连到 145687。NVD 已给出评分：145683 是 9.9，145679 和 145680 都是 9.8，145678 是 9.1，145682 是 8.8，145681 是 8.5，145684 是 8.4，145686 是 7.5，145685 和 145687 各 5.9。原文 changelog 没有给 CVSS 分数，这些分数来自 NVD 收录的 PostgreSQL CNA 评估。</p>
+                        <p>最值得单看的是 CVE-2026-145683，9.9 分。在 transaction 和 statement 池模式下，客户端还在向服务器转发数据包时，PgBouncer 就把服务器连接放回池里，比如一条很大的 CopyData 消息。剩下的数据包随后被发给下一个复用这个 slot 的服务器连接，甚至可能是另一个池里、以另一个用户身份认证的连接。持有单个有效登录的客户端就能以别的用户身份在别的数据库执行 SQL，默认的 session 池模式不受影响。</p>
+                        <p>认证侧三条是重灾区。CVE-2026-145680 是 SCRAM 接受空密码登录，影响存储密码为空的用户，包括 auth_file 里没写密码的、被移出 auth_file 后又 reload 的，以及设了 auth_user 时 auth_query 查不到行的无密码条目，内置的 pgbouncer 用户就在其中。CVE-2026-145679 在 auth_type 为 hba 且 HBA 文件含 ldap 规则时检查了错误的规则，未认证客户端能以 auth_file 里没有条目的任意用户登录。CVE-2026-145678 在 auth_query 返回 NULL 密码时把字符串 md5 存成密码并接受 md5 作为有效密码，绕过了 CVE-2025-2291 的修复，影响 1.6.0 到 1.26.1。还有权限提升 CVE-2026-145682、prepared statement 双重释放 145681、use-after-free 145684 和 145687、栈溢出 145685、超长明文密码导致崩溃和密码截断 145686。十个洞统一修在 1.26.2。</p>
+                    <div class="mermaid">
+flowchart TD
+    A[PgBouncer 1.26.2 一次修十洞] --> B[跨用户跨库 SQL]
+    A --> C[认证绕过与提权]
+    A --> D[内存安全与拒绝服务]
+    B --> B1[145683 9.9 transaction 与 statement 池模式复用连接]
+    C --> C1[145680 9.8 SCRAM 接受空密码]
+    C --> C2[145679 9.8 HBA ldap 规则检查错误]
+    C --> C3[145678 9.1 md5 字符串被当成有效密码]
+    C --> C4[145682 8.8 以 auth_user 权限执行查询]
+    D --> D1[145681 8.5 prepared statement 双重释放]
+    D --> D2[145684 与 145687 use-after-free]
+    D --> D3[145685 45 字节栈溢出与 145686 崩溃]
+    B1 --> E[升级到 1.26.2 统一覆盖]
+    C1 --> E
+    C2 --> E
+    C3 --> E
+    C4 --> E
+    D1 --> E
+    D2 --> E
+    D3 --> E
+                    </div>
+                        <p><strong>值得关注的原因：</strong></p>
+                        <ul>
+                            <li><strong>连接池串号是数据库层的越权。</strong> 145683 产出的不是崩溃，是以另一个数据库用户身份执行 SQL。用的是 transaction 或 statement 池模式的团队要立刻确认配置，默认 session 池不受影响。</li>
+                            <li><strong>无密码账号直接可被登录。</strong> 145680 和 145678 都是围绕空密码或空值做文章，内置的 pgbouncer 用户、被删除后 reload 的用户、密码过期的角色都可能命中。先把这类账号清一遍。</li>
+                            <li><strong>绕过上一个修复。</strong> 145678 明确绕过了 CVE-2025-2291 的修复。以为补过就能高枕无忧的部署要重新评估。</li>
+                            <li><strong>十个洞要升同一个版本。</strong> 受影响版本区间不完全一样，1.6.0 起、1.21.0 起、1.23.0 起、1.25.0 起都有，逐个核对不如直接升到 1.26.2。</li>
+                            <li><strong>暂无在野不等于可以先放。</strong> 分数最高 9.9 且细节已经公开，连接池又常在内网被视为可信组件，正是容易被忽略的组合。</li>
+                        </ul>
+                    </div>
+                </article>
+
+                <article class="article-card">
+                    <span class="article-number">6</span>
+                    <span class="severity-badge severity-critical">严重</span>
+                    <h3 class="article-title">NemesIIS 勒索 57 秒部署，司法部确认旧系统被入侵</h3>
+                    <div class="article-body">
+                    <div class="article-meta">
+                        <span>CVE-2026-142748 · NemesIIS</span>
+                        <span class="cvss-score">CVSS 3.1 9.8 · 12 月 8 日微软修复 · 12 月 9 日进入 KEV · 12 月 12 日到期 · CISA 标记用于勒索</span>
+                    </div>
+                        <p>NemesIIS 是运行于 Microsoft IIS 上 classic ASP.NET 和 .NET Framework 的未认证远程代码执行漏洞，微软在 12 月 8 日补丁日修掉，补丁发布后数小时内就出现利用。12 月 9 日进 KEV，期限 12 月 12 日，CISA 明确标记已知用于勒索活动。EPSS 从 12 月 9 日的 9% 一路涨到 12 月 16 日的超过 99%，排在已有评分漏洞的最前面，这个涨幅本身就是利用规模扩大的信号。ESET 在 12 月 15 日披露了利用这个洞的自我传播蠕虫。</p>
+                        <p>12 月 16 日到 17 日有两条新进展。美国司法部向路透社确认，一起事件影响的是一套正在退役的旧系统，现已下线并在调查中。BleepingComputer 说 Gambit Security 是通过 ARTEX AI 渗透框架暴露的日志发现这起入侵的，日志显示有人访问了被认为存有员工电话号码和短信的数据库。Forbes 引述消息源称有证据显示攻击者窃取了联邦执法人员的数据，这一条目前只有单一来源。另有报道说 Trend Micro 的合作伙伴门户也因这个洞被攻破，泄露了用户名、密码、姓名、邮箱和公司名。勒索侧，The Record 报道 ThreatDown 记录了 Weaxor 勒索软件在入侵后 57 秒内部署，Sophos 也报告了同款活动。</p>
+                    <div class="mermaid">
+flowchart LR
+    A[12月8日 微软发布 CVE-2026-142748 补丁] --> B[数小时内出现利用]
+    B --> C[12月9日 进入 KEV 标记用于勒索]
+    C --> D[ESET 发现自我传播蠕虫]
+    D --> E[Weaxor 勒索 57 秒内部署]
+    C --> F[司法部确认旧系统被入侵 已下线调查]
+    C --> G[Trend Micro 合作伙伴门户数据泄露]
+    H[EPSS 从 9% 涨到 99% 以上] -.利用规模扩大.-> C
+                    </div>
+                        <p><strong>值得关注的原因：</strong></p>
+                        <ul>
+                            <li><strong>57 秒是勒索部署的时间。</strong> 从入侵到 Weaxor 落地只有 57 秒，人工响应基本来不及。运行 classic ASP.NET 的 IIS 服务器要在补丁上线前就假设已失陷。</li>
+                            <li><strong>打补丁不会赶走已经进来的攻击者。</strong> 12 月 8 日之后才补丁的暴露服务器要查 WebShell 和勒索留言，不能只看补丁状态。</li>
+                            <li><strong>EPSS 从 9% 到 99% 值得单独看。</strong> 这种数量级的跳变说明利用工具已经普及，排序时它的优先级应该高于很多分数相近但 EPSS 平的洞。</li>
+                            <li><strong>旧系统是最难处理的一类。</strong> 司法部那套是正在退役的遗留系统，这类资产往往没有维护窗口、没人敢动。攻击面清点要把它们单独列出来。</li>
+                            <li><strong>单一来源的说法要留余地。</strong> 联邦执法人员数据被盗目前只有 Forbes 一个消息源，司法部只确认了事件本身和系统已下线。事实和未证实的说法要分开看。</li>
+                        </ul>
+                    </div>
+                </article>
+
+            </div>
+
+            <h3 class="section-header">速览区</h3>
+            <div class="quick-news">
+                <div class="quick-item">
+                    <h4>7. Oracle24Shell 公开演示，无确认在野</h4>
+                    <p>CVE-2026-127507 是 Oracle Database 的 XML DB 组件漏洞，CVSS 3.1 9.8，未认证攻击者只要能访问 TNS 监听的 TCP/1521 或 XDB 的 HTTPS handler，就能在主机上执行操作系统命令，不需要任何数据库凭据。受影响版本是 19.3 至 19.32、21.3 至 21.24、23.4.0 至 23.26.3。研究者 Xint 在 12 月 16 日、也就是 Oracle 十二月 CPU 发布后一天，公开了分析和演示，GitHub 上有未经验证的利用代码，当前没有确认攻击。修复见 Oracle 十二月 CPU。</p>
+                </div>
+                <div class="quick-item">
+                    <h4>8. Hostile Harbor 套件自动化接管 2,800 个 M365 账户</h4>
+                    <p>Huntress 披露的 Hostile Harbor 钓鱼套件，通过诱导用户批准 MFA 提示，在约 18 秒内建立持久访问，已用于接管超过 2,800 个 Microsoft 365 账户。数字来自 Huntress 的研究披露，属于单一研究机构口径。这类攻击不破解 MFA，只是把用户点「批准」的动作自动化，防护重点要放在号码匹配和异常登录位置。</p>
+                </div>
+                <div class="quick-item">
+                    <h4>9. VMware ESXi 满分以下的 9.8，有在野迹象</h4>
+                    <p>CVE-2026-123910 是 ESXi 的 I/O filter service 堆越界写，未认证远程攻击者可以控制 hypervisor 主机，进而接管主机上的工作负载，CVSS 9.8。加拿大网络安全中心在 12 月 16 日更新 AV26-1203，称有开源渠道的在野利用说明。Broadcom 在 11 月 24 日的 VMSA-2026-0011 中已修，9.1.x 修在 ESXi-9.1.2.0-25946735，9.0.x 修在 ESXi-9.0.2.0200-25953133，8.0 修在 ESXi80U3m-25926933，没有变通方案。</p>
+                </div>
+                <div class="quick-item">
+                    <h4>10. Drupal core JSON:API 缺访问控制，官方说在野</h4>
+                    <p>Drupal 安全团队在 12 月 16 日发布 SA-CORE-2026-020，修复 JSON:API 模块的访问控制缺失，未登录请求可以读取本应受限的内容，官方明确写着「This issue is being exploited in the wild」。只影响安装并启用了 JSON:API 模块的站点，公告未给出具体 CVSS 数值。暂时无法升级的站点可以先禁用该模块。</p>
+                </div>
+                <div class="quick-item">
+                    <h4>11. KEV 期限板：两条昨天的今天到期</h4>
+                    <p>目录版本 2026.12.16 共 1,850 条。12 月 15 日新增的 vCenter CVE-2026-123903 和 ONLYOFFICE CVE-2026-142119 都在 12 月 18 日到期。本期 12 月 16 日新增的 22 条里有 18 条 12 月 19 日到期，4 条 12 月 30 日到期。还在期内的旧条目包括 PAN-OS CVE-2022-0342 同批的 Zyxel 条目以及 WhatsApp 的既有条目，均已过期或临近，按版本核对即可。</p>
+                </div>
+                <div class="quick-item">
+                    <h4>12. NVD 窗口统计：1,293 条，只有一条满分</h4>
+                    <p>12 月 16 日 00:00 至 12 月 17 日 08:00 UTC，NVD 共收录 1,293 条更新。其中 911 条有评分、382 条无评分；评分里 103 条达到 9.0 以上，344 条落在 7.0 至 8.9，381 条在 4.0 至 6.9，83 条低于 4.0。满分 10.0 只有一条，就是 Cisco ASA 与 FTD 的 CVE-2026-131524。按 CNA 看，Linux 内核 312 条、Chrome 236 条、PHP 相关 CNA 105 条、VulnCheck 104 条、Joomla 61 条、VulDB 60 条、Red Hat 47 条、Wordfence 39 条。</p>
+                </div>
+            </div>
+
+            <h3 class="section-header">风险分析</h3>
+            <div class="charts-grid">
+                <div class="chart-container">
+                    <div class="chart-title">今日重点 严重性 × 现实可利用度象限</div>
+                    <div class="mermaid">
+quadrantChart
+    title 今日重点 严重性 × 现实可利用度
+    x-axis "仅公告或研究复现" --> "已在野或已有公开 PoC"
+    y-axis "影响有限" --> "影响严重"
+    quadrant-1 "立即处置"
+    quadrant-2 "重点加固"
+    quadrant-3 "持续观察"
+    quadrant-4 "常规跟进"
+    "Cisco 131524": [0.97, 0.99]
+    "SAP 120017": [0.95, 0.96]
+    "FortiWeb 142383": [0.96, 0.91]
+    "NemesIIS 142748": [0.98, 0.88]
+    "PgBouncer 145683": [0.30, 0.93]
+    "PgBouncer 145680": [0.28, 0.86]
+    "Oracle 127507": [0.66, 0.84]
+    "ESXi 123910": [0.74, 0.81]
+    "Drupal 154269": [0.85, 0.62]
+    "Hostile Harbor": [0.88, 0.70]
+                    </div>
+                </div>
+                <div class="chart-container">
+                    <div class="chart-title">NVD 12-16 至 12-17 窗口 1293 条更新的构成</div>
+                    <div class="mermaid">
+pie title NVD 12-16 至 12-17 窗口 1293 条更新的构成
+    "9.0 以上 103 条" : 103
+    "7.0 至 8.9 共 344 条" : 344
+    "7.0 以下或无评分 846 条" : 846
+                    </div>
+                </div>
+            </div>
+
+            <h3 class="section-header">事件时间线</h3>
+            <div class="timeline-section">
+                <div class="mermaid">
+timeline
+    title 2026年9月至12月17日
+    9月16日 : Cisco 发布九月加固版本 已含 131524 的修复
+    11月10日 : SAP 发布 Note 3849308 修复 NetWeaver SAML 绕过
+    11月 : Cisco PSIRT 从 TAC 工单发现 131524 已在野利用
+    12月8日 : 微软修复 NemesIIS CVE-2026-142748
+    12月9日 : NemesIIS 进入 KEV Fortinet 修复 FortiWeb 142383
+    12月13日 : FortiWeb 142383 的 PoC 与 nuclei 模板出现
+    12月15日 : Lava 蜜罐两小时内捕获 FortiWeb 攻击
+    12月15日 : PgBouncer 1.26.2 发布 一次修十个洞
+    12月15日 : Onapsis 披露 SAP NetWeaver 自动化利用
+    12月16日 : CISA KEV 单日新增 22 条 目录达 1850 条
+    12月16日 : Cisco 披露 ASA 与 FTD 满分 VPN RCE
+    12月16日 : Oracle24Shell 公开演示 司法部确认旧系统事件
+    12月17日 : NVD 窗口统计完成 共 1293 条更新
+                </div>
+            </div>
+
+            <h3 class="section-header">相关出处</h3>
+            <div class="references-section">
+                <div class="references-grid">
+                    <div class="reference-item">
+                        <span class="reference-source">CISA KEV 目录</span>
+                        <a href="https://www.cisa.gov/known-exploited-vulnerabilities-catalog">已知利用漏洞目录</a>
+                    </div>
+                    <div class="reference-item">
+                        <span class="reference-source">CISA KEV JSON</span>
+                        <a href="https://www.cisa.gov/sites/default/files/feeds/known_exploited_vulnerabilities.json">版本 2026.12.16 共 1850 条</a>
+                    </div>
+                    <div class="reference-item">
+                        <span class="reference-source">Cisco 公告</span>
+                        <a href="https://sec.cloudapps.cisco.com/security/center/content/CiscoSecurityAdvisory/cisco-sa-asaftd-vpn-rce-r4rHZ4QV">cisco-sa-asaftd-vpn-rce-r4rHZ4QV</a>
+                    </div>
+                    <div class="reference-item">
+                        <span class="reference-source">Cisco 加固公告</span>
+                        <a href="https://sec.cloudapps.cisco.com/security/center/content/CiscoSecurityAdvisory/cisco-sa-hardening-asaftdfmc-uvpPROhN">九月加固版本</a>
+                    </div>
+                    <div class="reference-item">
+                        <span class="reference-source">Cisco SSL VPN 公告</span>
+                        <a href="https://sec.cloudapps.cisco.com/security/center/content/CiscoSecurityAdvisory/cisco-sa-asaftd-authbypass-h79qD82x">四条伴随漏洞修复</a>
+                    </div>
+                    <div class="reference-item">
+                        <span class="reference-source">NVD CVE-2026-131524</span>
+                        <a href="https://nvd.nist.gov/vuln/detail/CVE-2026-131524">满分 VPN RCE</a>
+                    </div>
+                    <div class="reference-item">
+                        <span class="reference-source">ThreatCluster</span>
+                        <a href="https://threatcluster.io/article/cisco-asa-and-ftd-vpn-rce-exploited-in-the-wild-cve-2026-131-59ef22e4">Cisco VPN RCE 事件分析</a>
+                    </div>
+                    <div class="reference-item">
+                        <span class="reference-source">SAP Note 3849308</span>
+                        <a href="https://me.sap.com/notes/3849308">NetWeaver SAML 修复</a>
+                    </div>
+                    <div class="reference-item">
+                        <span class="reference-source">SAP Note 3849602</span>
+                        <a href="https://me.sap.com/notes/3849602">FAQ</a>
+                    </div>
+                    <div class="reference-item">
+                        <span class="reference-source">NVD CVE-2026-120017</span>
+                        <a href="https://nvd.nist.gov/vuln/detail/CVE-2026-120017">SAML 签名绕过</a>
+                    </div>
+                    <div class="reference-item">
+                        <span class="reference-source">SigIntZero</span>
+                        <a href="https://sigintzero.com/blog/sap-netweaver-cve-2026-120017-saml-bypass-exploited">SAP NetWeaver 分析</a>
+                    </div>
+                    <div class="reference-item">
+                        <span class="reference-source">SecurityWeek</span>
+                        <a href="https://www.securityweek.com/recently-patched-fortiweb-vulnerability-comes-under-attack/">FortiWeb 在野报道</a>
+                    </div>
+                    <div class="reference-item">
+                        <span class="reference-source">BleepingComputer</span>
+                        <a href="https://www.bleepingcomputer.com/news/security/hackers-exploit-critical-fortiweb-flaw-to-create-rogue-admin-accounts/">后门管理员报道</a>
+                    </div>
+                    <div class="reference-item">
+                        <span class="reference-source">NVD CVE-2026-142383</span>
+                        <a href="https://nvd.nist.gov/vuln/detail/CVE-2026-142383">FortiWeb 路径遍历</a>
+                    </div>
+                    <div class="reference-item">
+                        <span class="reference-source">PgBouncer changelog</span>
+                        <a href="https://www.pgbouncer.org/changelog.html#pgbouncer-126x">1.26.2 十个安全修复</a>
+                    </div>
+                    <div class="reference-item">
+                        <span class="reference-source">NVD CVE-2026-145683</span>
+                        <a href="https://nvd.nist.gov/vuln/detail/CVE-2026-145683">跨用户跨库 SQL 9.9</a>
+                    </div>
+                    <div class="reference-item">
+                        <span class="reference-source">NVD CVE-2026-145680</span>
+                        <a href="https://nvd.nist.gov/vuln/detail/CVE-2026-145680">SCRAM 空密码 9.8</a>
+                    </div>
+                    <div class="reference-item">
+                        <span class="reference-source">NVD CVE-2026-145679</span>
+                        <a href="https://nvd.nist.gov/vuln/detail/CVE-2026-145679">HBA ldap 规则 9.8</a>
+                    </div>
+                    <div class="reference-item">
+                        <span class="reference-source">NVD CVE-2026-145678</span>
+                        <a href="https://nvd.nist.gov/vuln/detail/CVE-2026-145678">md5 空密码 9.1</a>
+                    </div>
+                    <div class="reference-item">
+                        <span class="reference-source">The Record</span>
+                        <a href="https://therecord.media/cisa-researchers-warn-of-ransomware-gangs-exploiting-nemesIIS">NemesIIS 勒索报道</a>
+                    </div>
+                    <div class="reference-item">
+                        <span class="reference-source">BleepingComputer</span>
+                        <a href="https://www.bleepingcomputer.com/news/security/us-justice-department-confirms-cyberattack-amid-ai-hacking-wave/">司法部事件确认</a>
+                    </div>
+                    <div class="reference-item">
+                        <span class="reference-source">NVD CVE-2026-142748</span>
+                        <a href="https://nvd.nist.gov/vuln/detail/CVE-2026-142748">NemesIIS</a>
+                    </div>
+                    <div class="reference-item">
+                        <span class="reference-source">FreeBuf</span>
+                        <a href="https://www.freebuf.com/news/518751.html">思科 ASA 与 FTD 在野分析</a>
+                    </div>
+                    <div class="reference-item">
+                        <span class="reference-source">defend.network</span>
+                        <a href="https://defend.network/briefings/fortiweb-cisco-asa-ftd-exploited-oracle-rce-2026-12-17.html">12 月 17 日简报</a>
+                    </div>
+                    <div class="reference-item">
+                        <span class="reference-source">Exploit Bulletin</span>
+                        <a href="https://exploitbulletin.com/bulletin/2026-12-17">2026-12-17 公告板</a>
+                    </div>
+                    <div class="reference-item">
+                        <span class="reference-source">Compass Link</span>
+                        <a href="https://www.compass.hk/en/insights.html">新闻汇总</a>
+                    </div>
+                    <div class="reference-item">
+                        <span class="reference-source">Oracle 十二月 CPU</span>
+                        <a href="https://www.oracle.com/security-alerts/cspudec2026.html">关键补丁更新</a>
+                    </div>
+                    <div class="reference-item">
+                        <span class="reference-source">NVD CVE-2026-127507</span>
+                        <a href="https://nvd.nist.gov/vuln/detail/CVE-2026-127507">Oracle24Shell</a>
+                    </div>
+                    <div class="reference-item">
+                        <span class="reference-source">Broadcom VMSA-2026-0011</span>
+                        <a href="https://support.broadcom.com/web/ecx/support-content-notification/-/external/content/SecurityAdvisories/0/39626">ESXi 修复公告</a>
+                    </div>
+                    <div class="reference-item">
+                        <span class="reference-source">Drupal SA-CORE-2026-020</span>
+                        <a href="https://www.drupal.org/sa-core-2026-020">JSON:API 访问控制</a>
+                    </div>
+                    <div class="reference-item">
+                        <span class="reference-source">NVD 窗口数据</span>
+                        <a href="https://services.nvd.nist.gov/rest/json/cves/2.0?pubStartDate=2026-12-16T00:00:00.000&amp;pubEndDate=2026-12-17T08:00:00.000">12-16 至 12-17 共 1293 条</a>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+
+        <footer class="newspaper-footer">
+            <div class="footer-logo">AI城 · 网安日报</div>
+            <p class="footer-disclaimer">免责声明：本报告基于公开信息整理。Cisco 版本的受影响与修复构建在不同公告间存在不一致，以 Cisco Software Checker 按精确版本返回的结果为准；SAP_BASIS 受影响版本 CVE 记录与 SAP Note 不一致，以 Note 为准；FortiWeb 攻击来源数 SecurityWeek 为 7、BleepingComputer 为 8，本文并列保留；司法部事件中被盗联邦执法人员数据目前仅 Forbes 单一消息源，已明确标注；Hostile Harbor 的 2,800 账户与 18 秒数字来自 Huntress 单一机构；本文不转述未经证实的归因结论。
+                <br>
+                每日精选 · 值得关注 | 2026年12月17日
+            </p>
+        </footer>
+        </div>
+<script>
+        mermaid.initialize({
+            startOnLoad: true,
+            theme: 'default',
+            securityLevel: 'loose',
+            fontFamily: 'Noto Serif SC, Georgia, serif'
+        });
+    </script>
+</body>
+</html>
