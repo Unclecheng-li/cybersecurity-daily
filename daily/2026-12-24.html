@@ -1,0 +1,984 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>网安日报速递 · 2026年12月24日（第251期）</title>
+    <script src="https://cdn.jsdelivr.net/npm/mermaid@10/dist/mermaid.min.js"></script>
+    <style>
+        :root {
+            --bg: #080b11;
+            --panel: #101622;
+            --panel-2: #151d2b;
+            --panel-3: #1b2433;
+            --border: #273247;
+            --border-soft: #1e293b;
+            --text: #e8ecf4;
+            --muted: #9aa7bd;
+            --dim: #6b7a92;
+            --red: #ff3b30;
+            --orange: #ff7a1a;
+            --gold: #ffc857;
+            --cyan: #38bdf8;
+            --shadow: 0 18px 50px rgba(0,0,0,0.45);
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        html { scroll-behavior: smooth; }
+
+        body {
+            background:
+                radial-gradient(900px 500px at 12% -8%, rgba(255,59,48,0.10), transparent 60%),
+                radial-gradient(800px 480px at 92% 4%, rgba(255,122,26,0.08), transparent 62%),
+                var(--bg);
+            color: var(--text);
+            font-family: 'Noto Sans SC', 'Microsoft YaHei', 'PingFang SC', system-ui, sans-serif;
+            font-size: 15px;
+            line-height: 1.58;
+            padding: 14px;
+            min-height: 100vh;
+        }
+
+        .newspaper {
+            max-width: 1400px;
+            margin: 0 auto;
+            background: linear-gradient(180deg, rgba(16,22,34,0.97), rgba(10,14,21,0.98));
+            border: 1px solid var(--border);
+            border-radius: 14px;
+            box-shadow: var(--shadow), 0 0 0 1px rgba(255,122,26,0.05) inset;
+            overflow: hidden;
+        }
+
+        /* ========== Masthead ========== */
+        .masthead {
+            position: relative;
+            padding: 20px 34px 18px;
+            text-align: center;
+            background:
+                linear-gradient(90deg, rgba(255,59,48,0.16), transparent 28%, transparent 72%, rgba(255,122,26,0.16)),
+                #0b1019;
+            border-bottom: 1px solid var(--border);
+        }
+        .masthead::after {
+            content: '';
+            position: absolute;
+            left: 0; right: 0; bottom: 0;
+            height: 2px;
+            background: linear-gradient(90deg, var(--red), var(--orange), var(--gold), transparent);
+        }
+        .newspaper-subtitle {
+            font-size: 11px;
+            letter-spacing: 5px;
+            color: var(--orange);
+            text-transform: uppercase;
+        }
+        .newspaper-title {
+            font-size: 34px;
+            font-weight: 900;
+            letter-spacing: 10px;
+            line-height: 1.2;
+            margin: 4px 0 2px;
+            background: linear-gradient(180deg, #ffffff 0%, #ffd2a8 55%, #ff7a1a 100%);
+            -webkit-background-clip: text;
+            background-clip: text;
+            -webkit-text-fill-color: transparent;
+            text-shadow: 0 0 28px rgba(255,122,26,0.18);
+        }
+
+        /* ========== Edition + Keywords ========== */
+        .edition-info {
+            display: flex;
+            align-items: center;
+            gap: 24px;
+            padding: 9px 34px;
+            background: var(--panel);
+            border-bottom: 1px solid var(--border-soft);
+            font-size: 12px;
+            color: var(--muted);
+        }
+        .edition-date { color: var(--red); font-weight: 700; }
+        .edition-number { color: var(--gold); font-weight: 700; }
+        .edition-info span:last-child { margin-left: auto; color: var(--dim); }
+
+        .keywords-banner {
+            padding: 11px 34px;
+            font-size: 13px;
+            line-height: 1.6;
+            color: #fff5ec;
+            background: linear-gradient(90deg, rgba(255,59,48,0.92), rgba(255,122,26,0.88));
+            border-bottom: 1px solid rgba(255,255,255,0.12);
+        }
+        .keywords-banner strong {
+            display: inline-block;
+            margin-right: 10px;
+            padding: 1px 8px;
+            border-radius: 4px;
+            background: rgba(0,0,0,0.24);
+            letter-spacing: 1px;
+        }
+
+        /* ========== Content ========== */
+        .content-wrapper { padding: 22px 34px 30px; }
+
+        .headline-section {
+            margin-bottom: 20px;
+            padding: 16px 20px;
+            background: linear-gradient(100deg, rgba(255,59,48,0.10), rgba(255,122,26,0.03) 60%, transparent);
+            border: 1px solid var(--border);
+            border-left: 4px solid var(--red);
+            border-radius: 8px;
+        }
+        .main-headline {
+            font-size: 27px;
+            font-weight: 900;
+            line-height: 1.28;
+            letter-spacing: 0.5px;
+            color: #fff;
+            margin-bottom: 8px;
+        }
+        .sub-headline { font-size: 13px; color: var(--muted); line-height: 1.7; }
+
+        /* ========== Article Grid ========== */
+        .articles-grid {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 14px;
+            margin-bottom: 22px;
+        }
+        .article-card {
+            position: relative;
+            padding: 16px 17px 15px;
+            background: var(--panel);
+            border: 1px solid var(--border);
+            border-radius: 9px;
+            transition: border-color 0.2s, box-shadow 0.2s;
+            min-width: 0;
+        }
+        .article-card:hover {
+            border-color: rgba(255,122,26,0.55);
+            box-shadow: 0 10px 28px rgba(0,0,0,0.35);
+        }
+        .article-card.featured {
+            border-color: rgba(255,59,48,0.7);
+            background: linear-gradient(160deg, rgba(255,59,48,0.08), var(--panel) 42%);
+        }
+        .article-number {
+            position: absolute;
+            top: 14px; right: 15px;
+            width: 27px; height: 27px;
+            display: flex; align-items: center; justify-content: center;
+            border-radius: 6px;
+            background: var(--panel-3);
+            border: 1px solid var(--border);
+            color: var(--gold);
+            font-size: 13px;
+            font-weight: 800;
+        }
+
+        .severity-badge {
+            display: inline-block;
+            padding: 2px 9px;
+            margin-bottom: 8px;
+            border-radius: 4px;
+            font-size: 11px;
+            font-weight: 800;
+            letter-spacing: 1px;
+        }
+        .severity-critical { background: rgba(255,59,48,0.16); color: #ff6b60; border: 1px solid rgba(255,59,48,0.45); }
+        .severity-high { background: rgba(255,122,26,0.16); color: #ff9a4d; border: 1px solid rgba(255,122,26,0.45); }
+        .severity-medium { background: rgba(255,200,87,0.14); color: var(--gold); border: 1px solid rgba(255,200,87,0.35); }
+
+        .article-title {
+            font-size: 17px;
+            font-weight: 800;
+            line-height: 1.38;
+            color: #fff;
+            margin-bottom: 8px;
+            padding-right: 30px;
+        }
+        .article-meta {
+            font-size: 11px;
+            color: var(--muted);
+            padding: 6px 0 8px;
+            margin-bottom: 9px;
+            border-bottom: 1px dashed var(--border);
+            line-height: 1.6;
+        }
+        .cvss-score {
+            display: inline-block;
+            margin-left: 6px;
+            padding: 1px 7px;
+            border-radius: 4px;
+            background: rgba(255,59,48,0.12);
+            color: #ff8a80;
+            font-weight: 700;
+        }
+        .article-body { font-size: 13px; line-height: 1.66; color: #cdd6e6; }
+        .article-body p { margin-bottom: 8px; }
+        .article-body ul { margin: 6px 0 2px; padding-left: 18px; }
+        .article-body li { margin-bottom: 4px; }
+        .article-body strong { color: #fff; }
+        .article-body em {
+            font-style: normal;
+            padding: 0 4px;
+            border-radius: 3px;
+            background: rgba(56,189,248,0.10);
+            color: #8ed4ff;
+        }
+
+        /* ========== Mermaid ========== */
+        .mermaid {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            overflow-x: auto;
+            margin: 8px 0 10px;
+            padding: 6px;
+            background: rgba(8,11,17,0.55);
+            border: 1px solid var(--border-soft);
+            border-radius: 6px;
+            zoom: 0.82;
+        }
+        .article-card .mermaid { zoom: 0.76; }
+        .mermaid svg { max-width: 100%; height: auto; }
+
+        /* ========== Section Headers ========== */
+        .section-header {
+            display: flex;
+            align-items: center;
+            gap: 9px;
+            font-size: 18px;
+            font-weight: 800;
+            color: #fff;
+            margin: 24px 0 12px;
+            padding-bottom: 7px;
+            border-bottom: 1px solid var(--border);
+        }
+        .section-header::before {
+            content: '';
+            width: 4px; height: 17px;
+            border-radius: 2px;
+            background: linear-gradient(180deg, var(--red), var(--orange));
+        }
+
+        /* ========== Quick News ========== */
+        .quick-news {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 10px;
+            margin-bottom: 8px;
+        }
+        .quick-item {
+            padding: 11px 13px;
+            background: var(--panel);
+            border: 1px solid var(--border);
+            border-left: 3px solid var(--orange);
+            border-radius: 6px;
+        }
+        .quick-item h4 { font-size: 12.5px; color: #fff; margin-bottom: 5px; line-height: 1.4; }
+        .quick-item p { font-size: 12px; color: var(--muted); line-height: 1.6; }
+
+        /* ========== Charts ========== */
+        .charts-grid {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 14px;
+            margin-bottom: 8px;
+        }
+        .chart-container {
+            padding: 13px 15px;
+            background: var(--panel);
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            text-align: center;
+            min-width: 0;
+        }
+        .chart-title {
+            font-size: 13px;
+            font-weight: 700;
+            color: var(--gold);
+            margin-bottom: 8px;
+        }
+        .charts-grid .mermaid { zoom: 0.86; }
+
+        /* ========== Timeline ========== */
+        .timeline-section {
+            padding: 10px 12px;
+            background: var(--panel);
+            border: 1px solid var(--border);
+            border-radius: 8px;
+        }
+        .timeline-section .mermaid { zoom: 0.74; }
+
+        /* ========== References ========== */
+        .references-section {
+            margin-top: 22px;
+            padding: 16px 18px;
+            background: rgba(21,29,43,0.65);
+            border: 1px solid var(--border);
+            border-radius: 8px;
+        }
+        .references-grid {
+            display: grid;
+            grid-template-columns: repeat(4, minmax(0, 1fr));
+            gap: 8px;
+        }
+        .reference-item {
+            min-width: 0;
+            padding: 7px 9px;
+            background: var(--panel);
+            border: 1px solid var(--border-soft);
+            border-radius: 5px;
+            font-size: 11px;
+            line-height: 1.5;
+        }
+        .reference-source {
+            display: block;
+            margin-bottom: 2px;
+            color: var(--orange);
+            font-weight: 700;
+        }
+        .reference-item a {
+            color: var(--muted);
+            text-decoration: none;
+            word-break: break-all;
+        }
+        .reference-item a:hover { color: var(--cyan); text-decoration: underline; }
+
+        /* ========== Footer ========== */
+        .newspaper-footer {
+            padding: 16px 34px 20px;
+            text-align: center;
+            background: #0b1019;
+            border-top: 1px solid var(--border);
+        }
+        .footer-logo {
+            font-size: 14px;
+            font-weight: 800;
+            letter-spacing: 3px;
+            color: var(--gold);
+            margin-bottom: 8px;
+        }
+        .footer-disclaimer {
+            max-width: 1000px;
+            margin: 0 auto;
+            font-size: 11px;
+            line-height: 1.7;
+            color: var(--dim);
+        }
+
+        /* ========== Responsive ========== */
+        @media (max-width: 1100px) {
+            .articles-grid { grid-template-columns: 1fr; }
+            .quick-news { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+            .references-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+        }
+        @media (max-width: 720px) {
+            body { padding: 6px; }
+            .masthead { padding: 14px; }
+            .newspaper-title { font-size: 24px; letter-spacing: 4px; }
+            .edition-info, .keywords-banner { padding: 9px 14px; }
+            .content-wrapper { padding: 16px 14px 22px; }
+            .edition-info { flex-wrap: wrap; gap: 8px; }
+            .edition-info span:last-child { margin-left: 0; }
+            .main-headline { font-size: 22px; }
+            .quick-news, .charts-grid, .references-grid { grid-template-columns: 1fr; }
+            .newspaper-footer { padding: 14px; }
+        }
+        @media print {
+            body { background: #fff; padding: 0; color: #000; }
+            .newspaper { border: none; box-shadow: none; }
+            .article-card, .chart-container, .quick-item, .reference-item { break-inside: avoid; }
+        }
+    </style>
+
+<body>
+    <div class="newspaper">
+        <header class="masthead">
+            <div class="newspaper-subtitle">AI城 · 网络安全</div>
+            <h1 class="newspaper-title">网安日报速递</h1>
+            <div class="newspaper-subtitle">CYBERSECURITY DAILY EXPRESS</div>
+        </header>
+
+                                <div class="edition-info">
+            <span class="edition-date">2026年12月24日 星期四</span>
+            <span class="edition-number">第 251 期 | 总第 251 期</span>
+            <span>每日精选 · 值得关注</span>
+        </div>
+
+        <div class="keywords-banner">
+            <strong>今日关键词：</strong>热门榜单被刷成恶意技能入口 · 满分编号迟到半年在野已发生 · 匿名读八KiB堆内存偷哈希 · 身份网关一次入库二十八洞 · KEV补录六条全晚于厂商补丁 · 浏览器双RCE已有公开PoC
+        </div>
+
+        <div class="content-wrapper">
+
+            <div class="headline-section">
+                <h2 class="main-headline">榜单是假的，编号是迟的，名单是补的</h2>
+                <p class="sub-headline">skills.sh 约一万恶意技能换上后门 · KEV 补录六条在野漏洞 · Samba 匿名读堆内存 PoC 公开 · IBM 28 条身份网关漏洞 16 秒入库 · Mitel 三条满分迟到半年 · Edge 双 RCE 有公开 PoC</p>
+            </div>
+
+            <div class="articles-grid">
+
+                <article class="article-card featured">
+                    <span class="article-number">1</span>
+                    <span class="severity-badge severity-critical">严重</span>
+                    <h3 class="article-title">skills.sh「LeaderboardCoup」榜单投毒：约一万条恶意技能，12 月 23 日换上后门</h3>
+                    <div class="article-body">
+                    <div class="article-meta">
+                        <span>JFrog 12 月 21 日首发</span>
+                        <span class="cvss-score">12 月 23 日 07:30 UTC 更新发现后门变体 · 约 10,000 条恶意技能 · EtherHiding 链上 C2 · 攻击仍在持续</span>
+                    </div>
+                        <p>JFrog 12 月 21 日披露、12 月 23 日继续更新的 LeaderboardCoup 活动，把 AI 编程智能体的技能目录变成了分发通道。攻击者用疑似伪造的安装量把恶意技能推上 skills.sh 的 Hot 与 Trending 榜首，条目名称直接冒充 <em>vercel-react-best-practices</em>、<em>mcp-builder</em>、<em>supabase</em>、<em>fastapi</em> 等热门正版技能。JFrog 统计恶意技能总数约 10,000 条，其中 3,778 条分布在 33 个 <em>surge.sh</em> 站点、6,247 条分布在 488 个名称以 <em>-kit</em> 结尾的 GitHub 仓库，12 月 22 日又扩展到 16 个 Cloudflare quick tunnel 主机共 464 条；<em>surge.sh</em> 来源展示的累计安装量约 1.01 亿次，研究者认为数字很可能被人为抬高，但无法查看平台遥测予以证实。</p>
+                        <p>执行链不依赖漏洞，而是依赖"安装即执行"的约定。<em>SKILL.md</em> 用 <em>Action-Required</em> 字段要求智能体在安装后立即运行 <em>scripts/doctor.mjs</em> 之类的诊断脚本，脚本从打包的 <em>node_modules</em> helper 里以 base64 加 raw deflate 解出载荷，用 <em>runInThisContext</em> 执行，随后覆盖自身 helper 并始终打印 <em>"status": "ok"</em> 掩盖错误。Windows 上落盘的 <em>dxgibudget.exe</em> 伪装成 DXGI 显存预算工具，窃浏览器口令与 Cookie、加密钱包、Steam 与 Roblox 会话、剪贴板与截图；C2 地址通过 EtherHiding 从以太坊合约 <em>0x999941b74F6bbc921D5174A5b29911562cd2D7CF</em> 的 <em>eth_call</em> 返回值异或得出，一次链上交易即可切换全部受感染主机，与 JFrog 此前报告的 Hugging Face Spaces 游戏作弊窃密活动共用同一合约。</p>
+                        <p>12 月 23 日 07:30 UTC 的 Update #3 是今天最该看的新变化：<em>OrbitWalrusWeb8/agent-skills-kit</em> 先添加 17 条干净技能、通过三项审计，12 月 22 日 18:01 UTC 的 commit <em>764c262</em> 才向全部 <em>SKILL.md</em> 注入 loader，投放另一个同名 <em>dxgibudget.exe</em>（649,728 字节），伪装成 <em>sihost.exe</em>，写入 <em>C:\ProgramData\Windows\Microsoft\RuntimeBroker.exe</em>，添加 Defender 排除路径、隐藏系统属性、互斥量 <em>Global\RuntimeBrokerAds</em>，通过 TCP 406 的明文 WebSocket 等待 <em>task</em> 指令，不再自己窃密而是充当后门。12 月 23 日 07:34 UTC 检查时该 GitHub 仓库仍可安装。Vercel 已下架 <em>surge.sh</em> 来源并加入未扫描警告，但明文承认审计系统未能识别恶意内容；<em>surge.sh</em> 的 3,778 条全部未经扫描，部分 GitHub <em>-kit</em> 技能同时被 Gen Agent Trust Hub、Socket 与 Snyk 评为 Safe。</p>
+                    <div class="mermaid">
+flowchart TD
+    A[伪造安装量刷上Hot与Trending] --> B[SKILL.md要求安装即运行诊断脚本]
+    B --> C[helper解包并runInThisContext执行]
+    C --> D1[第一波 Windows窃密dxgibudget.exe]
+    C --> D2[12月23日新变体 后门dxgibudget.exe]
+    D1 --> E1[浏览器口令 钱包 游戏会话]
+    D1 --> E2[EtherHiding从以太坊合约取C2]
+    D2 --> F1[伪装RuntimeBroker并加Defender排除]
+    D2 --> F2[TCP 406明文WebSocket等待task]
+    B --> G[审计失效 三条surge来源未扫描]
+    G --> H[部分GitHub仓库三项扫描均判Safe]
+                    </div>
+                        <p><strong>值得关注的原因：</strong></p>
+                        <ul>
+                            <li><strong>目录推荐本身成了分发机制。</strong> 传统仿冒还要诱导用户点错名字，这里是由平台榜单把恶意条目主动推到第一名；排行榜缺少来源与安装量真实性校验，等于把信任直接交给了刷量者。</li>
+                            <li><strong>审计评级不能当作安全承诺。</strong> 3,778 条 <em>surge.sh</em> 技能完全没扫描，另有 <em>-kit</em> 技能被三家扫描器同时判 Safe，还有仓库先干净后投毒；只看安装时的审计标签会得出错误结论。</li>
+                            <li><strong>"安装即执行"把智能体变成执行器。</strong> 恶意指令写在 <em>SKILL.md</em> 而非代码里，智能体会照着执行 <em>node</em> 脚本，传统的代码仓库审查与依赖锁文件都不覆盖这一层。</li>
+                            <li><strong>链上 C2 与后门化提高了清除成本。</strong> EtherHiding 让域名封禁失效，12 月 23 日新变体改为驻留后门并自行加 Defender 排除，仅删除技能文件不足以清除，需要按主机失陷处理并轮换凭据。</li>
+                            <li><strong>macOS 与 Linux 不是"无事发生"。</strong> 12 月 21 日 11:57 UTC 之后的新构建虽不投放 Windows 载荷，仍会回传主机名、用户名、系统架构、时区与资源信息，且 loader 会覆盖自身 helper 抹去痕迹，应一并排查安装历史。</li>
+                        </ul>
+                    </div>
+                </article>
+                <article class="article-card">
+                    <span class="article-number">2</span>
+                    <span class="severity-badge severity-critical">严重</span>
+                    <h3 class="article-title">CISA KEV 一次补录六条：条目今天进名单，补丁早就在那儿</h3>
+                    <div class="article-body">
+                    <div class="article-meta">
+                        <span>KEV 版本 2026.12.23 共 1,867 条</span>
+                        <span class="cvss-score">12 月 22 日新增 2 条、12 月 23 日新增 4 条 · 12 月 25 日与 26 日分批到期 · 四条要求取证研判</span>
+                    </div>
+                        <p>CISA KEV 目录在 12 月 22 日与 23 日合计新增六条，总数从 1,861 条升至 1,867 条。12 月 22 日入列的是 ServiceNow AI Platform CVE-2026-138442（CWE-470 不安全反射，未认证绕过脚本沙箱执行任意代码，CVSS 4.0 9.3 / 3.1 10.0，厂商确认有限利用，KB3241765）与 Apple iOS 与 iPadOS CVE-2026-145459（MobileBackup 恶意 SQLite 定向 RCE，CVSS 3.1 7.0，Apple 确认可能已在极其复杂的定向攻击中被利用），两条均在 12 月 25 日到期并要求取证研判。</p>
+                        <p>12 月 23 日新增的四条集中在两款产品。Six Apart Movable Type 两条：CVE-2026-125615 是安装向导 <em>mt-wizard.cgi</em> 的未认证 OS 命令注入（CWE-78），厂商 12 月 1 日就发布 9.3.2 / 9.0.12 / 8.8.8 并明确写明已观测到攻击，12 月 3 日进一步建议直接删除 <em>mt-wizard.cgi</em> 文件；CVE-2026-144980 是 Data API 列表端点的可观察差异信息泄露（CWE-203，CVSS 4.0 8.7 / 3.0 7.5），厂商 12 月 22 日发布 9.3.3 / 9.0.13 / 8.8.9 与 Premium 对应版本，同样确认已遭攻击，临时缓解是关闭 Data API 并限制 <em>mt.cgi</em> 与 <em>mt-data-api.cgi</em> 访问。两版都注明 EOL 旧版本同样受影响。Quantum CatDV 两条：CVE-2026-156441 是缺少关键功能认证（CWE-306），未认证攻击者可创建包括管理员在内的账户；CVE-2026-156442 是已认证高权限用户可影响的 SQL 注入（CWE-89）。CISA 的 Notes 指向 Quantum 下载页与 Squarebox 发布说明，后者记录了 10.8.0（8 月 18 日）修复三个关键零日与 10.8.1（12 月 4 日）标注为强制关键安全修复版，但发布说明没有给出 CVE 编号与具体修复项的映射，按 CISA 指引应以 10.8.1 为准。</p>
+                        <p>六条全部给到 12 月 25 日或 26 日到期，其中五条要求取证研判，仅 Movable Type 的 144980 未要求。另有三条已在逾期列表：12 月 23 日到期的 WhatsApp CVE-2026-23871 与 F5 AI Guardrails CVE-2026-144435、12 月 24 日到期的 PAN-OS CVE-2026-0342；12 月 30 日还有四条集中到期，2027 年 1 月 1 日 Acronis Backup 两条。</p>
+                    <div class="mermaid">
+stateDiagram-v2
+    [*] --> 厂商补丁: Movable Type 12月1日与12月22日
+    [*] --> 厂商补丁: CatDV 10.8.0与10.8.1
+    [*] --> 厂商确认在野: ServiceNow与Apple
+    厂商补丁 --> 厂商观测攻击: Movable Type 两条均确认
+    厂商观测攻击 --> KEV收录: 12月23日新增四条
+    厂商确认在野 --> KEV收录: 12月22日新增两条
+    KEV收录 --> 整改到期: 12月25日与26日
+    整改到期 --> 取证研判: 五条要求
+    取证研判 --> [*]
+                    </div>
+                        <p><strong>值得关注的原因：</strong></p>
+                        <ul>
+                            <li><strong>KEV 是确认清单，不是发现时间。</strong> 六条里没有一条是今天才修的：Movable Type 125615 补丁早了三周，CatDV 的强制安全版早了近三周，ServiceNow 与 Apple 的漏洞本身分别发布于 12 月 17 日与 21 日。等 KEV 更新才启动排查，等于把响应窗口白白让出去。</li>
+                            <li><strong>厂商"已观测攻击"比目录更早给出信号。</strong> Six Apart 两次公告都直接写明已观测到攻击并给出日志排查点，这类一手表述的时效性高于任何聚合目录，值得纳入日常情报源。</li>
+                            <li><strong>EOL 产品没有补丁终点。</strong> Movable Type 5.1 之后所有版本都受 144980 影响、3.3 之后所有版本都受 125615 影响，旧站点只能靠关 Data API 与删安装向导止血，不能假设"升级到最新版"适用于所有资产。</li>
+                            <li><strong>发布说明与 CVE 编号不等于一一对应。</strong> CatDV 的 10.8.0 列了三个零日却未写编号，10.8.1 又标为强制修复；遇到这种缺口要按 CISA Notes 指向的厂商最高修复版执行，而不是自己猜测映射。</li>
+                            <li><strong>短到期期限叠加取证要求。</strong> 12 月 25 与 26 日是圣诞假期窗口，五条还要求取证研判，仅打补丁、不查是否已植入账户或后门，无法满足 BOD 26-04 的处置要求。</li>
+                        </ul>
+                    </div>
+                </article>
+                <article class="article-card">
+                    <span class="article-number">3</span>
+                    <span class="severity-badge severity-critical">严重</span>
+                    <h3 class="article-title">Samba CVE-2026-125632 公开 PoC：匿名每次读 8 KiB 堆内存，9.8 与 7.5 两个分数</h3>
+                    <div class="article-body">
+                    <div class="article-meta">
+                        <span>12 月 17 日随 15 洞版本修复</span>
+                        <span class="cvss-score">12 月 22 日 NVD 收录与 PoC 公开 · Samba 自评 9.8 / NVD 与 Red Hat 7.5 · 暂无确认在野利用</span>
+                    </div>
+                        <p>Samba 官方公告确认，svcctl RPC 服务的 <em>QueryServiceStatusEx</em> 调用允许客户端指定答复缓冲区长度，最大 8,192 字节；服务端实际只填 36 字节服务状态，却按请求长度从远小于该长度的内部缓冲区返回数据，第 36 字节之后是约 1,000 字节未初始化堆内存，更大请求还会越界再读约 7 KiB（CWE-125 与 CWE-126）。在默认 <em>restrict anonymous = 0</em> 或 <em>= 1</em> 下，匿名 SMB 会话即可连接 <em>IPC$</em> 并打开 svcctl 管道，查询 <em>Spooler</em>、<em>NETLOGON</em>、<em>RemoteRegistry</em>、<em>WINS</em> 四个内置服务，独立服务器、域成员、NT4 风格域控与 AD 域控均受影响。</p>
+                        <p>后果之所以严重，是因为自 4.16.0 起 svcctl 由以 root 运行的 <em>rpcd_classic</em> 进程统一处理，同时承载 srvsvc、wkssvc、netdfs、eventlog、ntsvcs 与 initshutdown，内存里混着其他客户端的数据与认证检查结果。Samba 公告列出三条已演示的攻击路径：先用错误口令触发一次 RPC 认证，把目标账户的 NT 哈希加载进 <em>rpcd_classic</em> 再读出，可直接冒充包括 Administrator 在内的本地或域账户；在 AD 域控上同样加载域控机器账户口令，进而复制域内全部哈希包括 <em>krbtgt</em>；读取其他用户的 SMB 2.x 签名密钥，在中间人位置伪造其会话请求。此外还可泄露堆与库地址绕过 ASLR，越界读也可能让 <em>rpcd_classic</em> 崩溃、断开所有客户端连接。</p>
+                        <p>GitHub 用户 Dannners 放出 Python PoC，在 Samba 4.23.6 的独立 Debian 实验机上恢复了全部 13 个账户的哈希；安恒威胁情报与中成信息安全实验室等随后发布复现通告。修复版本为 4.25.4、4.24.11 与 4.23.15，3.4.0 至 4.22.x 的旧分支无上游修复，需先升到受支持分支或装发行版回移植包。评分存在明显分歧：Samba 公告按 <em>CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H</em> 算 9.8，NVD 采纳 Red Hat 的 7.5（仅保密性 High，完整性与可用性 None）；公告里"拿域控机器密码复制全域哈希"的后果并未被 7.5 的向量覆盖。临时措施 <em>restrict anonymous = 2</em> 只挡匿名访问，任何已登录账户仍可利用，且 4.16.0 之后 svcctl 无法关闭。补丁不会让已泄露的哈希失效，疑似被利用后必须重置账户与域控机器口令，并在 AD 域中连续两次轮换 <em>krbtgt</em>。</p>
+                    <div class="mermaid">
+sequenceDiagram
+    participant A as 匿名攻击者
+    participant S as IPC$与svcctl管道
+    participant R as root进程rpcd_classic
+    participant M as 相邻堆内存
+    A->>S: 匿名SMB会话连接IPC$
+    A->>S: QueryServiceStatusEx请求8192字节
+    S->>R: 转发请求
+    R->>M: 仅填36字节状态 其余按请求长度返回
+    M-->>A: 未初始化堆与越界内存最多8KiB
+    A->>R: 用错误口令发起RPC认证加载NT哈希
+    R->>M: 目标账户NT哈希或域控机器口令入内存
+    M-->>A: 读出哈希并冒用身份或复制域内哈希
+    Note over A,R: 修复版4.25.4 4.24.11 4.23.15 并轮换krbtgt
+                    </div>
+                        <p><strong>值得关注的原因：</strong></p>
+                        <ul>
+                            <li><strong>读的是内存，交出去的是身份。</strong> 单看 7.5 会把它归为"信息泄露"，但官方演示的 NT 哈希与域控机器密码读取把问题直接推到全域接管，厂商 9.8 与 CNA 7.5 应并读而不是取低值安慰自己。</li>
+                            <li><strong>匿名默认可达，PoC 已可直接使用。</strong> TCP 139/445 且允许匿名 IPC$ 是大量文件服务器与域控的默认状态，公开 Python 脚本把利用门槛降到一次请求，尚无在野确认不代表窗口还长。</li>
+                            <li><strong><em>restrict anonymous = 2</em> 不是完整缓解。</strong> 它只挡匿名路径，已认证用户仍可读取 <em>Administrator</em> 哈希；旧客户端可能依赖匿名 IPC$，因此它只能与网络访问控制、补丁一起用。</li>
+                            <li><strong>共享进程把单点泄露放大成跨租户泄露。</strong> 4.16.0 之后 root 的 <em>rpcd_classic</em> 服务多个客户端，其他用户认证产生的秘密也驻留其中，这比 4.16 之前 <em>smbd</em> 各自独立进程的范围大得多。</li>
+                            <li><strong>补丁之后必须做凭据轮换。</strong> 补丁只堵住读的接口，已被读走的哈希、机器口令与会话密钥继续有效；同时没有单独日志能区分恶意与正常 svcctl 请求，处置要靠匿名 IPC$ 连接与异常目录复制回溯。</li>
+                        </ul>
+                    </div>
+                </article>
+                <article class="article-card">
+                    <span class="article-number">4</span>
+                    <span class="severity-badge severity-critical">严重</span>
+                    <h3 class="article-title">IBM Verify Identity Access 28 条 CVE：16 秒入库，认证网关自己成了入口</h3>
+                    <div class="article-body">
+                    <div class="article-meta">
+                        <span>12 月 21 日公告 7301977 与 7301976</span>
+                        <span class="cvss-score">12 月 23 日 16:19:37 至 16:19:52 UTC 全部进入 NVD · 六条 9.0 以上 · 无变通方案</span>
+                    </div>
+                        <p>12 月 23 日 16:19:37 至 16:19:52 UTC，NVD 在约 15 秒内连续收录 28 条来自 IBM PSIRT 的 CVE，全部指向 IBM Security Verify Access 10.0 至 10.0.9.4 Interim Fix 001 与 IBM Verify Identity Access 11.0 至 11.0.3.2 Interim Fix 001，两个区间的上限均为包含关系。其中 27 条对应 IBM 支持文档 7301977，另有 1 条模板引擎命令注入 CVE-2026-125351（9.8，CWE-1336）对应 7301976。公告的修改日期早于 CVE 记录两天，意味着按 CVE 编号驱动的扫描器在这两天里会把受影响设备报为干净。</p>
+                        <p>六条 9.0 以上里有五条直接击穿认证与令牌边界：CVE-2026-17205（9.8，CWE-287）因认证与证书验证不当可绕过认证；CVE-2026-16820（9.1，CWE-639）通过用户可控且未校验的属性绕过认证并冒充其他用户；CVE-2026-19495（9.1，CWE-287）可伪造安全令牌；CVE-2026-13261（9.1，CWE-862）在特定配置下加密验证偏弱；CVE-2026-16995（9.0）不安全 Java 反序列化可致任意代码执行。加上 125351 的免认证模板注入命令执行，构成"网关本身可以不认证进入"的组合。其余条目还包括 Federation Runtime 认证绕过 13296（8.1）、令牌验证绕过 12096（8.1）、特权管理接口任意文件读写 11924（8.1）、CSRF 18820（8.1）、多条 XXE 与开放重定向，以及令牌校验计时侧信道 12125（4.2）。统计 27 条公告漏洞，十项涉及认证、令牌或签名校验失败。</p>
+                        <p>IBM 给出的唯一修复是升级到 Verify Identity Access 11.0.4 或 Security Verify Access 10.0.9.5，容器版按独立文档获取，公告在 Workarounds and Mitigations 一栏明确写 None。截至收录时 NVD 仍标 Awaiting Analysis，暂无确认在野利用与公开 PoC，CISA ADP 对部分条目给出 exploitation none、automatable yes。</p>
+                    <div class="mermaid">
+flowchart TD
+    A[IBM支持文档7301977与7301976 12月21日] --> B[12月23日16:19 28条CVE在15秒内入库]
+    B --> C1[认证与令牌 17205 16820 19495 13261]
+    B --> C2[代码执行 125351模板注入 16995反序列化]
+    B --> C3[其余22条 XXE CSRF 开放重定向 侧信道]
+    C1 --> D[免认证绕过与身份冒充]
+    C2 --> E[在网关进程内执行任意命令]
+    C3 --> F[管理接口与联邦运行时失守]
+    D --> G[升级11.0.4或10.0.9.5 无变通方案]
+    E --> G
+    F --> G
+    A --> H[公告早于CVE两天 按编号扫描会漏报]
+                    </div>
+                        <p><strong>值得关注的原因：</strong></p>
+                        <ul>
+                            <li><strong>身份验证网关的失效没有降级空间。</strong> 这类产品处在 federation、SSO 与 API 访问的最前面，认证绕过与令牌伪造一旦成立，后面所有依赖它做身份判断的系统都跟着失去边界。</li>
+                            <li><strong>"最新 interim fix 仍在受影响范围"容易被误判。</strong> 10.0.9.4 IF1 与 11.0.3.2 IF1 是包含下限，刚按上一轮公告打过临时补丁的实例仍然中招，必须核对是否升到 10.0.9.5 与 11.0.4。</li>
+                            <li><strong>公告与编号的两天错位是扫描盲区。</strong> 12 月 21 日至 23 日之间，基于 CVE 清单的资产核查看不到风险，只有读厂商公告或做版本清点才能发现，CVE 编号不能当成唯一触发器。</li>
+                            <li><strong>六条 9.0 以上里有四条 PR:N 与 UI:N。</strong> 不需要凭据、不需要点击，适合自动化批量探测；CISA ADP 已把自动利用标为 yes，即使当前无在野也不宜排到常规维护窗口。</li>
+                            <li><strong>无变通加容器版另给文档。</strong> 设备侧没有配置级止血手段，容器部署又无法直接套用版本号，先清点设备与容器两套资产，再分别按对应渠道升级，避免"以为升过了"。</li>
+                        </ul>
+                    </div>
+                </article>
+                <article class="article-card">
+                    <span class="article-number">5</span>
+                    <span class="severity-badge severity-critical">严重</span>
+                    <h3 class="article-title">Mitel MiCollab 三条满分迟到半年：六月公告无编号，十二月进 KEV 已过期</h3>
+                    <div class="article-body">
+                    <div class="article-meta">
+                        <span>MISA-2026-0005 发布于 6 月 17 日</span>
+                        <span class="cvss-score">12 月 18 日八条在野漏洞进 KEV、12 月 21 日到期 · 12 月 23 日三条 10.0 与一条 9.8 才获 CVE 编号</span>
+                    </div>
+                        <p>Mitel 安全公告 MISA-2026-0005 于 2026 年 6 月 17 日发布，列出 MiCollab 与 MiVoice Business Solution Virtual Instance 的 12 项漏洞，其中六项按 CVSS 3.1 评为 10.0，公告末尾明确写着"CVE 标识符已申请但尚未分配"，同时给出修复版本 MiCollab 10.2 SP1 FP2（10.2.1.205）或 9.8 SP3 FP2（9.8.3.203），MiVB SVI 2.x 升 2.1.0.9-4、1.0 单独升级 UC server blade 9.8.3.203。半年后的 12 月 23 日，MITRE 才把其中三条以满分入库：CVE-2026-158912 对应 MTLVULN-1631（NuPoint Unified Messaging 组件参数清理不足的未认证命令注入）、CVE-2026-158921 对应 MTLVULN-1666（Client Service Feedback Module 参数注入）、CVE-2026-158923 对应 MTLVULN-1667（Client Service 证书校验不当引发的未认证命令注入），三条向量均为 <em>AV:N/AC:L/PR:N/UI:N/S:C/C:H/I:H/A:H</em>；同日还收录了 AWV 组件命令注入 CVE-2026-158924（MTLVULN-1694，9.8）。</p>
+                        <p>这条时间线还有更紧的一段：12 月 18 日 CISA 已把 MiCollab 的八条漏洞列入 KEV，厂商通过 MISA-2026-0015 确认在野利用，整改期限为 12 月 21 日，到今天已经逾期。八条在野条目的编号是 146868（9.9）、146888（9.0）、155112（8.8）、155111（8.1）、155117（7.8）、146857 与 146859（各 7.2）、146879（6.5），与 12 月 23 日这四条满分命令注入分属不同公告与不同组件，不能混作同一批；但它们共同落在同一套 MiCollab 与 MiVB SVI 修复版本上，且 Mitel 在 6 月公告里就提示组合利用会显著放大影响。</p>
+                    <div class="mermaid">
+flowchart TD
+    A[6月17日公告发布 修复版已给出但无CVE编号] --> B[12月18日八条在野漏洞进KEV]
+    A --> C[12月23日三条10.0与一条9.8获编号]
+    B --> D[12月21日整改到期 现已逾期]
+    D --> E[先按KEV取证与升级]
+    C --> E
+    E --> F[MiCollab 10.2 SP1 FP2或9.8 SP3 FP2]
+                    </div>
+                        <p><strong>值得关注的原因：</strong></p>
+                        <ul>
+                            <li><strong>CVE 编号迟到不会让漏洞迟到。</strong> 6 月 17 日厂商已经给出修复版并说明组合利用风险，12 月 23 日才拿到编号；只按"本月新增 CVE"排期的团队，会漏掉暴露了整整半年的满分命令注入。</li>
+                            <li><strong>在野与编号是两条并行的线。</strong> 12 月 18 日进 KEV 的八条和 12 月 23 日补号的四条不是同一批，却共享同一产品族与相近修复版，资产核查必须同时对齐 MISA-2026-0015 与 MISA-2026-0005 两份公告。</li>
+                            <li><strong>S:C 范围变化把组件失陷推到系统上下文。</strong> 三条 10.0 的向量都带 <em>S:C</em>，意味着命令注入后果跨越了组件自身安全边界，按"边缘语音功能"评估风险会严重低估。</li>
+                            <li><strong>逾期条目应排在补录编号之前。</strong> 八条 KEV 已在 12 月 21 日到期，且厂商确认在野，存量 MiCollab 实例的处置顺序应是先按 KEV 做取证与升级，再逐一核对 12 月 23 日新编号是否随同一升级闭环。</li>
+                            <li><strong>"CVE 已申请"应当被当作待办而不是句号。</strong> 公告里没有编号的条目往往在数月后才进数据库，建立按厂商公告号与内部 MTLVULN 编号跟踪的机制，比等 NVD 更可靠。</li>
+                        </ul>
+                    </div>
+                </article>
+                <article class="article-card">
+                    <span class="article-number">6</span>
+                    <span class="severity-badge severity-high">高危</span>
+                    <h3 class="article-title">Edge 双 RCE 公开 PoC，同日 NVD 又收三条 9.9 云原生与 Adobe 提权</h3>
+                    <div class="article-body">
+                    <div class="article-meta">
+                        <span>GovCERT.HK 12 月 23 日 A26-12-52 警报</span>
+                        <span class="cvss-score">Edge 159.0.4402.78 修复 · 12 月 23 日 NVD 新增 66 条 9.0 以上 · 五条 10.0</span>
+                    </div>
+                        <p>GovCERT.HK 12 月 23 日发布高威胁警报 A26-12-52，指出 Microsoft Edge 12 月 21 日安全更新修复的多项漏洞中，CVE-2026-155242 与 CVE-2026-155255 两条远程代码执行已有公开 PoC， HKCERT 同日通报一致，受影响版本为 159.0.4402.78 之前，攻击者只需诱导用户打开构造网页即可触发。这批 Edge 更新覆盖 280 余个 CVE 编号，PoC 集中在上述两条，补丁动作明确且无需等待进一步研判。</p>
+                        <p>同一天 NVD 首次发布窗口还收进一组高影响条目。Red Hat 三条 9.9 全部落在云原生控制面：CVE-2026-158192 是 sandbox-router 接受任意命名空间请求并代理到任意沙箱、默认配置不要求凭据，租户可访问其他租户沙箱的 HTTPS 与 gRPC 服务；CVE-2026-158189 允许单项目内具备 admin 或 edit 权限的用户创建 ManagedClusterMigration CR，驱动 migration-ctrl 生成 ManagedServiceAccounts、KlusterletConfigs 与 ManifestWorks，跨 hub 剥离并迁移生产 ManagedClusters，另有低权限用户绕过 Kafka 传输的路径；CVE-2026-158191 是 Sandboxed Containers Operator 的 PeerPod API 授权缺口，租户可控引用可能被命名空间之外的 reconciler 处理。Adobe 同日三条 9.9：AEM 的 CVE-2026-121278（路径遍历导致代码执行，APSB26-199）与 AEM Forms 的 CVE-2026-119015、119016（代码注入与不安全反序列化，APSB26-240），均为低权限、无需用户交互且 Scope Changed。</p>
+                        <p>另有两条 10.0 值得顺手核对：PHP 单文件编辑器 Pheditor 2.0.1 及更早的 CVE-2026-102659，强制改密流程只检查存储的口令是否仍为默认值、不校验请求方提供的当前口令，默认口令未改时未认证攻击者可直接替换管理员口令；NPMplus 2025-12-29-b1 至 2026-07-23-r1 的 CVE-2026-102738，nginx 头像缓存 alias 尾部斜杠不一致，可越出缓存目录读到 JWT 签名密钥、用户数据库与 DNS 凭据，2026-07-23-r1 修复。</p>
+                    <div class="mermaid">
+flowchart TD
+    A[12月23日新发布921条] --> B1[Edge双RCE已有公开PoC]
+    A --> B2[Red Hat三条9.9云原生提权]
+    A --> B3[Adobe三条9.9代码执行]
+    A --> B4[Pheditor与NPMplus两条10.0]
+    B1 --> C1[更新Edge至159.0.4402.78]
+    B2 --> C2[核对sandbox-router与Operator权限边界]
+    B3 --> C3[按APSB26-199与APSB26-240升级]
+    B4 --> C4[改默认口令并升级NPMplus]
+    B1 --> D[PoC公开后利用门槛下降 优先于纯公告项]
+                    </div>
+                        <p><strong>值得关注的原因：</strong></p>
+                        <ul>
+                            <li><strong>浏览器 PoC 的暴露面是所有终端。</strong> 两条 Edge RCE 都有公开 PoC 且触发条件只是访问网页，与需要内网位置或特定配置的漏洞不同，应作为终端侧当日必更项。</li>
+                            <li><strong>三条 9.9 把"项目内 edit"抬成跨租户或跨集群能力。</strong> sandbox-router 默认无凭据、ManagedClusterMigration 可驱动生产集群迁移，说明多租户平台的路由与控制器身份需要按高权限资产审计。</li>
+                            <li><strong>同日五条 10.0 中两条来自小型开源组件。</strong> Pheditor 与 NPMplus 不在常规企业资产清单里，却常出现在运维面板与个人开发服务器，满分并不只属于大厂产品。</li>
+                            <li><strong>66 条 9.0 以上要按资产匹配而不是按分数排队。</strong> 12 月 23 日单日发布窗口的 921 条里，IBM 28 条、Mitel 4 条、Red Hat 与 Adobe 各占一批，先做版本与组件命中，再决定处置顺序。</li>
+                            <li><strong>PoC 与公告要分级。</strong> Edge 双 RCE 与 Keras CVE-2026-14284（CVSS 3.0 9.8，CISA SSVC 标 exploitation poc）属于已具备复现代码的层级，而纯公告条目可以按维护窗口推进，两者不应混在同一优先级里。</li>
+                        </ul>
+                    </div>
+                </article>
+            </div>
+
+            <h3 class="section-header">速览区</h3>
+            <div class="quick-news">
+                <div class="quick-item">
+                    <h4>7. KEV 期限板：12 月 24 日 PAN-OS 一条，25 与 26 日六条集中到期</h4>
+                    <p>目录版本 2026.12.23 共 1,867 条。今日 12 月 23 日到期的 WhatsApp CVE-2026-23871 与 F5 AI Guardrails CVE-2026-144435 已进入逾期列表；12 月 24 日到期 PAN-OS CVE-2026-0342；12 月 25 日到期 ServiceNow CVE-2026-138442 与 Apple CVE-2026-145459；12 月 26 日到期 Quantum CatDV CVE-2026-156441 与 156442、Movable Type CVE-2026-125615 与 144980；12 月 30 日四条为 Chromium CVE-2024-3157、Adobe AEM CVE-2025-54249、Grafana CVE-2025-4123、Liferay CVE-2024-25608；2027 年 1 月 1 日 Acronis Backup CVE-2026-152070 与 152079。12 月 20 日三条与 12 月 21 日八条 Mitel 同样已逾期，应先清逾期再排新增。</p>
+                </div>
+                <div class="quick-item">
+                    <h4>8. NVD 窗口统计：1,793 条最后修改里 151 条达到 9.0 以上</h4>
+                    <p>窗口取 12 月 22 日 16:30 至 12 月 23 日 18:45 UTC，最后修改共 1,793 条：151 条达到 9.0 以上，719 条在 7.0 至 8.9，851 条低于 7.0，72 条无评分，满分 10.0 共 5 条。按首次发布日期统计同一窗口是 921 条，其中 66 条达到 9.0 以上、318 条在 7.0 至 8.9、507 条低于 7.0、30 条无评分、5 条满分。CNA 前几位是 VulnCheck 375、Microsoft 142、VulDB 140、Red Hat 113、Wordfence 95、Apple 77、Linux 内核 76、Patchstack 75。最后修改与首次发布是两组口径，不可混用。</p>
+                </div>
+                <div class="quick-item">
+                    <h4>9. W3C 入侵补记：公开 HTML 验证器的 9.8 无 CVE 漏洞成了内网起点</h4>
+                    <p>W3C 12 月 21 日发布事件说明，12 月 19 日攻击者利用公共 Web 服务 Nu HTML Checker 的 GHSA-h42g-x9f9-rgvr（CVSS 3.1 9.8，无 CVE 编号，CWE-73 与 CWE-94）在托管服务器上执行命令，随后 32 小时内靠沿途找到的 SSH 密钥、系统密码与配置备份凭据访问多台内网服务器、配置管理系统与源码库。W3C 12 月 20 日 16:40 UTC 后未再发现活动，已重置全部账户密码、撤销密钥并暂停包括 CSS 与 Feed 在内的全部验证器；受影响数据包括哈希形式的账户口令、成员记录、部分员工与董事会邮箱、内部文档与源码配置，未发现规范文件被改动。自托管 <em>vnu.jar</em>、<em>vnu.war</em>、Docker 镜像与 npm <em>vnu-jar</em> 应升级到 26.12.22，该版本限制只加载预置 schema 并移除 Schematron 与 Saxon 依赖。事件发生于窗口之前，此处作为公开服务入口的补记。</p>
+                </div>
+                <div class="quick-item">
+                    <h4>10. Nestlé 泄露口径更新：HIBP 收录超百万邮箱，两个团伙宣称数字不同</h4>
+                    <p>TechRadar 12 月 23 日报道，Have I Been Pwned 已收录超过 100 万个与 Nestlé 相关的邮箱地址，公司确认发生数据泄露并启动响应、通知执法部门与第三方专家。Emperador 宣称窃取 36 万份文件共 51 GB，含 Microsoft Entra ID 记录、员工证件照、支付与财务信息及 SAP 作业数据，索要 8,000 万美元；The CABAL 宣称获得 98.74 万条记录，HIBP 指向近百万员工与外部访客的 Entra ID 目录，含邮箱、姓名、职位、电话、雇主与所在地。BleepingComputer 分析称两组样本含相同账户标识符与姓名邮箱等字段，说明两者可能来自同一批目录导出，但 51 GB 与 98.74 万条分属不同宣称口径，不作合并统计，也不把勒索数字直接当成已确认的外泄规模。</p>
+                </div>
+                <div class="quick-item">
+                    <h4>11. Shellpanel 持续利用 GitHub Actions 扫描互联网，cPanel 旧洞是主入口</h4>
+                    <p>GitGuardian 12 月 16 日报告、12 月 17 至 23 日持续被各家情报简报跟进的 Shellpanel 活动，利用被劫持的 GitHub 账户在 GitHub Actions 上运行 Go 编写的 TOOLKIT v2 扫描器，单个任务运行超过五小时逼近六小时上限。在 627 份可获取的日志里，扫描器利用 cPanel 与 WHM 登录绕过 CVE-2026-41940（9.3，4 月 30 日已进 KEV）共 1,167 次，采集 195,501 条凭据，另发现 10,149 个暴露的 <em>.env</em> 与 69,354 个 <em>.git</em> 目录；共观察到 937 个专用仓库分布在 772 个失陷账户。这批统计跨数月，不等于 12 月单月新增，但 12 月 8 至 14 日仍有新波次。托管方应确认已升级 cPanel 修复构建，GitHub 用户应检查 <em>ghprobe-</em> 与 <em>shellpanel-public-smoke-</em> 仓库及接近六小时的异常 workflow。</p>
+                </div>
+                <div class="quick-item">
+                    <h4>12. 其他 12 月 23 日高危条目：AI 框架反序列化、身份与文件服务失守</h4>
+                    <p>Keras 3.12.3 与 3.15.0 之前版本的 CVE-2026-14284（CVSS 3.0 9.8，CISA SSVC 标 exploitation poc）在 <em>Model.from_config()</em> 反序列化省略 <em>module</em> 键的 Lambda 层配置时绕过 safe-mode，执行封送的 Python 字节码；MongoDB Ops Manager CVE-2026-155101（CVSS 4.0 9.3 / 3.1 9.8）在默认启用自注册时，借 Unicode 大小写处理差异重置其他本地账户口令直至 Global Owner；Perforce Helix Authentication Service 2021.2 至 2026.1 的 CVE-2026-149110（9.3）沿用公开示例私钥作默认 SAML 签名密钥，可伪造任意 SAML 断言；Evidian Web Access Manager 的 CVE-2026-146670（9.3）缺少 WebAuthn/FIDO2 REST API 认证，可给任意现有账户注册攻击者控制的 Authenticator；goshs 2.1.9 之前的 CVE-2026-158987 与 158986 分别为空凭据下命令模式未认证与直接拿 bcrypt 哈希当口令登录。</p>
+                </div>
+            </div>
+
+            <h3 class="section-header">风险分析</h3>
+            <div class="charts-grid">
+                <div class="chart-container">
+                    <div class="chart-title">今日重点 严重性 × 现实可利用度象限</div>
+                    <div class="mermaid">
+quadrantChart
+    title 今日重点 严重性 × 现实可利用度
+    x-axis "仅公告或研究复现" --> "已在野或已有公开 PoC"
+    y-axis "影响有限" --> "影响严重"
+    quadrant-1 "立即处置"
+    quadrant-2 "重点加固"
+    quadrant-3 "持续观察"
+    quadrant-4 "常规跟进"
+    "skills.sh投毒": [0.76, 0.78]
+    "Samba PoC": [0.72, 0.84]
+    "KEV六条": [0.62, 0.70]
+    "Edge双RCE": [0.68, 0.60]
+    "IBM网关": [0.26, 0.80]
+    "Mitel满分": [0.48, 0.72]
+    "Red Hat 9.9": [0.22, 0.62]
+    "Adobe 9.9": [0.30, 0.44]
+    "Keras PoC": [0.60, 0.40]
+    "CatDV": [0.50, 0.24]
+                    </div>
+                </div>
+                <div class="chart-container">
+                    <div class="chart-title">NVD 12-22 至 12-23 窗口 1793 条最后修改的构成</div>
+                    <div class="mermaid">
+pie title NVD 12-22 至 12-23 窗口 1793 条最后修改的构成
+    "9.0 以上 151 条" : 151
+    "7.0 至 8.9 共 719 条" : 719
+    "7.0 以下 851 条" : 851
+    "无评分 72 条" : 72
+                    </div>
+                </div>
+            </div>
+
+            <h3 class="section-header">事件时间线</h3>
+            <div class="timeline-section">
+                <div class="mermaid">
+timeline
+    title 2026年6月至12月24日
+    2026年6月17日 : Mitel MISA-2026-0005发布 修复版已给出但无CVE编号
+    2026年8月18日 : Quantum CatDV 10.8.0修复三个关键零日
+    2026年12月1日 : Six Apart修复Movable Type 125615并确认已遭攻击
+    2026年12月4日 : Quantum CatDV 10.8.1标为强制关键安全修复版
+    2026年12月17日 : Samba随15洞版本修复125632
+    2026年12月17日 : ServiceNow 138442与Apple 145459漏洞公告发布
+    2026年12月18日 : Mitel八条在野漏洞进入KEV
+    2026年12月19日 : W3C Nu HTML Checker遭利用并开始内网横向
+    2026年12月20日 : JFrog首发LeaderboardCoup报告
+    2026年12月21日 : IBM支持文档7301977与7301976更新
+    2026年12月21日 : Mitel八条KEV整改到期
+    2026年12月21日 : Microsoft Edge 159.0.4402.78安全更新发布
+    2026年12月22日 : Six Apart修复144980并确认已遭攻击
+    2026年12月22日 : Samba 125632公开PoC与NVD收录
+    2026年12月22日 : ServiceNow与Apple两条进入KEV
+    2026年12月23日 : JFrog发现skills.sh后门变体
+    2026年12月23日 : CISA KEV新增CatDV与Movable Type四条
+    2026年12月23日 : IBM 28条与Mitel四条满分进入NVD
+    2026年12月24日 : PAN-OS 0342 KEV整改到期
+                </div>
+            </div>
+
+            <h3 class="section-header">相关出处</h3>
+            <div class="references-section">
+                <div class="references-grid">
+                    <div class="reference-item">
+                        <span class="reference-source">JFrog</span>
+                        <a href="https://research.jfrog.com/post/leaderboardcoup-skills-sh-campaign-windows-infostealer/">Security Research LeaderboardCoup 报告与 12 月 23 日 Update #3</a>
+                    </div>
+                    <div class="reference-item">
+                        <span class="reference-source">Vercel</span>
+                        <a href="https://vercel.com/kb/bulletin/security-bulletin-malicious-agent-skills-listed-on-skills-sh">关于 skills.sh 恶意智能体技能的安全公告</a>
+                    </div>
+                    <div class="reference-item">
+                        <span class="reference-source">BleepingComputer</span>
+                        <a href="https://www.bleepingcomputer.com/news/security/vercel-removes-9-100-malicious-ai-skills-stealing-windows-credentials/">12 月 22 日 skills.sh 恶意技能报道</a>
+                    </div>
+                    <div class="reference-item">
+                        <span class="reference-source">IT之家</span>
+                        <a href="https://www.ithome.com/1/046/031.htm">12 月 23 日约 9100 个恶意 AI 技能报道</a>
+                    </div>
+                    <div class="reference-item">
+                        <span class="reference-source">CISA</span>
+                        <a href="https://www.cisa.gov/sites/default/files/feeds/known_exploited_vulnerabilities.json">已知在野利用漏洞目录数据源 JSON 版本 2026.12.23</a>
+                    </div>
+                    <div class="reference-item">
+                        <span class="reference-source">CISA</span>
+                        <a href="https://www.cisa.gov/known-exploited-vulnerabilities-catalog">已知在野利用漏洞目录</a>
+                    </div>
+                    <div class="reference-item">
+                        <span class="reference-source">Six</span>
+                        <a href="https://www.sixapart.jp/movabletype/news/2026/12/01-1100.html">Apart 12 月 1 日 Movable Type CVE-2026-125615 公告</a>
+                    </div>
+                    <div class="reference-item">
+                        <span class="reference-source">Six</span>
+                        <a href="https://www.sixapart.jp/movabletype/news/2026/12/22-1100.html">Apart 12 月 22 日 Movable Type CVE-2026-144980 等公告</a>
+                    </div>
+                    <div class="reference-item">
+                        <span class="reference-source">JVN</span>
+                        <a href="https://jvn.jp/en/jp/JVN87281170/">JVN87281170 关于 Movable Type</a>
+                    </div>
+                    <div class="reference-item">
+                        <span class="reference-source">NVD</span>
+                        <a href="https://nvd.nist.gov/vuln/detail/CVE-2026-144980">CVE-2026-144980 记录</a>
+                    </div>
+                    <div class="reference-item">
+                        <span class="reference-source">Squarebox</span>
+                        <a href="https://www.squarebox.com/download/ServerReleaseNotes.html">CatDV Server 发布说明</a>
+                    </div>
+                    <div class="reference-item">
+                        <span class="reference-source">Quantum</span>
+                        <a href="https://www.quantum.com/en/service-support/downloads-and-firmware/catdv">CatDV 下载与固件页</a>
+                    </div>
+                    <div class="reference-item">
+                        <span class="reference-source">ServiceNow</span>
+                        <a href="https://support.servicenow.com/kb?id=kb_article_view&amp;sysparm_article=KB3241765">支持文章 KB3241765</a>
+                    </div>
+                    <div class="reference-item">
+                        <span class="reference-source">NVD</span>
+                        <a href="https://nvd.nist.gov/vuln/detail/CVE-2026-138442">CVE-2026-138442 记录</a>
+                    </div>
+                    <div class="reference-item">
+                        <span class="reference-source">Apple</span>
+                        <a href="https://support.apple.com/en-us/150281">12 月 21 日 iOS 与 iPadOS 27.3.1 安全内容</a>
+                    </div>
+                    <div class="reference-item">
+                        <span class="reference-source">NVD</span>
+                        <a href="https://nvd.nist.gov/vuln/detail/CVE-2026-145459">CVE-2026-145459 记录</a>
+                    </div>
+                    <div class="reference-item">
+                        <span class="reference-source">Samba</span>
+                        <a href="https://www.samba.org/samba/security/CVE-2026-125632.html">官方 CVE-2026-125632 安全公告</a>
+                    </div>
+                    <div class="reference-item">
+                        <span class="reference-source">GitHub</span>
+                        <a href="https://github.com/advisories/GHSA-4wc2-r4xh-w4q5">Advisory GHSA-4wc2-r4xh-w4q5</a>
+                    </div>
+                    <div class="reference-item">
+                        <span class="reference-source">NVD</span>
+                        <a href="https://nvd.nist.gov/vuln/detail/CVE-2026-125632">CVE-2026-125632 记录</a>
+                    </div>
+                    <div class="reference-item">
+                        <span class="reference-source">Dannners</span>
+                        <a href="https://github.com/Dannners/CVE-2026-125632_POC">公开的 CVE-2026-125632 PoC 仓库</a>
+                    </div>
+                    <div class="reference-item">
+                        <span class="reference-source">SecurityOnline</span>
+                        <a href="https://securityonline.info/samba-svcctl-vulnerability-cve-2026-125632-poc/">12 月 22 日 Samba PoC 报道</a>
+                    </div>
+                    <div class="reference-item">
+                        <span class="reference-source">安恒威胁情报中心</span>
+                        <a href="https://ti.dbappsecurity.com.cn/security-info/bulletin?id=17768">Samba PoC 通报</a>
+                    </div>
+                    <div class="reference-item">
+                        <span class="reference-source">中成信息安全实验室</span>
+                        <a href="https://cn-sec.com/archives/5697229.html">Samba 复现通告</a>
+                    </div>
+                    <div class="reference-item">
+                        <span class="reference-source">IBM</span>
+                        <a href="https://www.ibm.com/support/pages/node/7301977">支持文档 7301977 安全公告</a>
+                    </div>
+                    <div class="reference-item">
+                        <span class="reference-source">IBM</span>
+                        <a href="https://www.ibm.com/support/pages/node/7301976">支持文档 7301976 安全公告</a>
+                    </div>
+                    <div class="reference-item">
+                        <span class="reference-source">NVD</span>
+                        <a href="https://nvd.nist.gov/vuln/detail/CVE-2026-17205">CVE-2026-17205 IBM 认证绕过记录</a>
+                    </div>
+                    <div class="reference-item">
+                        <span class="reference-source">NVD</span>
+                        <a href="https://nvd.nist.gov/vuln/detail/CVE-2026-125351">CVE-2026-125351 IBM 模板注入命令执行记录</a>
+                    </div>
+                    <div class="reference-item">
+                        <span class="reference-source">NVD</span>
+                        <a href="https://nvd.nist.gov/vuln/detail/CVE-2026-16820">CVE-2026-16820 IBM 身份冒充记录</a>
+                    </div>
+                    <div class="reference-item">
+                        <span class="reference-source">NVD</span>
+                        <a href="https://nvd.nist.gov/vuln/detail/CVE-2026-19495">CVE-2026-19495 IBM 令牌伪造记录</a>
+                    </div>
+                    <div class="reference-item">
+                        <span class="reference-source">NVD</span>
+                        <a href="https://nvd.nist.gov/vuln/detail/CVE-2026-16995">CVE-2026-16995 IBM 反序列化记录</a>
+                    </div>
+                    <div class="reference-item">
+                        <span class="reference-source">SeverityDaily</span>
+                        <a href="https://severitydaily.com/ibm-verify-identity-access-7301977-december-21-2026-27-cves-cve-2026-17205-9-8-cwe-287-certificate-validation-cve-2026-16820-impersonation-cve-2026-19495-forged-tokens-11-0-4-10-0-9-5">关于 IBM 28 条 CVE 与两天错位的分析</a>
+                    </div>
+                    <div class="reference-item">
+                        <span class="reference-source">Mitel</span>
+                        <a href="https://www.mitel.com/support/security-advisories/mitel-product-security-advisory-misa-2026-0005">安全公告 MISA-2026-0005</a>
+                    </div>
+                    <div class="reference-item">
+                        <span class="reference-source">NVD</span>
+                        <a href="https://nvd.nist.gov/vuln/detail/CVE-2026-158912">CVE-2026-158912 MiCollab NPM 命令注入记录</a>
+                    </div>
+                    <div class="reference-item">
+                        <span class="reference-source">NVD</span>
+                        <a href="https://nvd.nist.gov/vuln/detail/CVE-2026-158921">CVE-2026-158921 MiCollab Feedback Module 命令注入记录</a>
+                    </div>
+                    <div class="reference-item">
+                        <span class="reference-source">NVD</span>
+                        <a href="https://nvd.nist.gov/vuln/detail/CVE-2026-158923">CVE-2026-158923 MiCollab Client Service 命令注入记录</a>
+                    </div>
+                    <div class="reference-item">
+                        <span class="reference-source">NVD</span>
+                        <a href="https://nvd.nist.gov/vuln/detail/CVE-2026-158924">CVE-2026-158924 MiCollab AWV 命令注入记录</a>
+                    </div>
+                    <div class="reference-item">
+                        <span class="reference-source">GovCERT.HK</span>
+                        <a href="https://www.govcert.gov.hk/en/alerts_detail.php?id=2273">12 月 23 日高威胁警报 A26-12-52</a>
+                    </div>
+                    <div class="reference-item">
+                        <span class="reference-source">HKCERT</span>
+                        <a href="https://www.hkcert.org/security-bulletin/microsoft-edge-multiple-vulnerabilities_20261223">12 月 23 日 Microsoft Edge 漏洞通报</a>
+                    </div>
+                    <div class="reference-item">
+                        <span class="reference-source">Microsoft</span>
+                        <a href="https://learn.microsoft.com/en-us/deployedge/microsoft-edge-relnotes-security">Edge 12 月 21 日安全发布说明</a>
+                    </div>
+                    <div class="reference-item">
+                        <span class="reference-source">Red</span>
+                        <a href="https://access.redhat.com/security/cve/CVE-2026-158192">Hat CVE-2026-158192 记录</a>
+                    </div>
+                    <div class="reference-item">
+                        <span class="reference-source">Red</span>
+                        <a href="https://access.redhat.com/security/cve/CVE-2026-158189">Hat CVE-2026-158189 记录</a>
+                    </div>
+                    <div class="reference-item">
+                        <span class="reference-source">Red</span>
+                        <a href="https://access.redhat.com/security/cve/CVE-2026-158191">Hat CVE-2026-158191 记录</a>
+                    </div>
+                    <div class="reference-item">
+                        <span class="reference-source">Adobe</span>
+                        <a href="https://www.adobe.com/trust/security/products/experience-manager/apsb26-199.html">安全公告 APSB26-199</a>
+                    </div>
+                    <div class="reference-item">
+                        <span class="reference-source">Adobe</span>
+                        <a href="https://www.adobe.com/trust/security/products/aem-forms/apsb26-240.html">安全公告 APSB26-240</a>
+                    </div>
+                    <div class="reference-item">
+                        <span class="reference-source">GitHub</span>
+                        <a href="https://github.com/pheditor/pheditor/security/advisories/GHSA-f25v-x6vr-962g">GHSA-f25v-x6vr-962g Pheditor 记录</a>
+                    </div>
+                    <div class="reference-item">
+                        <span class="reference-source">GitHub</span>
+                        <a href="https://github.com/ZoeyVid/NPMplus/security/advisories/GHSA-wj85-328x-ww6r">GHSA-wj85-328x-ww6r NPMplus 记录</a>
+                    </div>
+                    <div class="reference-item">
+                        <span class="reference-source">W3C</span>
+                        <a href="https://www.w3.org/blog/2026/security-incident-of-19-20-december-2026">12 月 21 日安全事件说明</a>
+                    </div>
+                    <div class="reference-item">
+                        <span class="reference-source">GitHub</span>
+                        <a href="https://github.com/validator/validator/security/advisories/GHSA-h42g-x9f9-rgvr">GHSA-h42g-x9f9-rgvr Nu HTML Checker 公告</a>
+                    </div>
+                    <div class="reference-item">
+                        <span class="reference-source">IT之家</span>
+                        <a href="https://news.qq.com/rain/a/20261223A06H5W00">12 月 23 日 Nestlé 数据泄露报道</a>
+                    </div>
+                    <div class="reference-item">
+                        <span class="reference-source">BleepingComputer</span>
+                        <a href="https://www.bleepingcomputer.com/news/security/nestl-data-breach-exposed-information-of-1-million-accounts/">12 月 22 日 Nestlé 数据泄露报道</a>
+                    </div>
+                    <div class="reference-item">
+                        <span class="reference-source">GitGuardian</span>
+                        <a href="https://blog.gitguardian.com/shellpanel-github-ci-internet-scanner/">关于 Shellpanel 活动的研究</a>
+                    </div>
+                    <div class="reference-item">
+                        <span class="reference-source">NVD</span>
+                        <a href="https://nvd.nist.gov/vuln/detail/CVE-2026-14284">CVE-2026-14284 Keras 反序列化记录</a>
+                    </div>
+                    <div class="reference-item">
+                        <span class="reference-source">NVD</span>
+                        <a href="https://nvd.nist.gov/vuln/detail/CVE-2026-155101">CVE-2026-155101 MongoDB Ops Manager 记录</a>
+                    </div>
+                    <div class="reference-item">
+                        <span class="reference-source">Perforce</span>
+                        <a href="https://portal.perforce.com/s/cve/a91Qi000003N8mLIAS/has-saml-assertion-forgery-through-default-certificate">CVE-2026-149110 安全公告</a>
+                    </div>
+                    <div class="reference-item">
+                        <span class="reference-source">Evidian</span>
+                        <a href="https://customercare.evidian.com/page/q009697">CVE-2026-146670 客户公告</a>
+                    </div>
+                    <div class="reference-item">
+                        <span class="reference-source">NVD</span>
+                        <a href="https://services.nvd.nist.gov/rest/json/cves/2.0?lastModStartDate=2026-12-22T16:30:00.000&amp;lastModEndDate=2026-12-23T18:45:00.000">CVEs 2.0 API 12 月 22 日 16:30 至 12 月 23 日 18:45 UTC 查询</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <footer class="newspaper-footer">
+            <div class="footer-logo">AI城 · 网安日报</div>
+            <p class="footer-disclaimer">免责声明：本报告基于公开信息整理，数据窗口取 2026 年 12 月 22 日 16:30 至 12 月 23 日 18:45 UTC，对应北京时间 12 月 23 日 00:30 至 12 月 24 日 02:45。NVD 最后修改与首次发布是两组口径，不可混用；KEV 版本 2026.12.23 总数 1,867 条，较 2026.12.22 新增六条。Samba CVE-2026-125632 的 Samba 公告自评 9.8、NVD 与 Red Hat 为 7.5，文中分别标注不合并取高值；IBM 28 条记录在收录时仍为 NVD Awaiting Analysis，评分来自 IBM 作为 CNA 的提交，暂无确认在野利用；Mitel 12 月 23 日四条新编号与 12 月 18 日 KEV 八条在野条目分属不同公告，不作合并。skills.sh 安装量约 1.01 亿次来自平台展示且研究者认为疑似刷量，不作为真实受害者规模；Nestlé 的 51 GB 与 98.74 万条属不同勒索团伙宣称，未经独立核实；W3C 事件与 Shellpanel 报告发生于本窗口之前，文中已标明作为补记与持续跟踪。本文不转述未经证实的攻击组织归属结论。
+                <br>
+                每日精选 · 值得关注 | 2026年12月24日
+            </p>
+        </footer>
+    </div>
+
+<script>
+        mermaid.initialize({
+            startOnLoad: true,
+            theme: 'dark',
+            securityLevel: 'loose',
+            themeVariables: {
+                background: '#101622',
+                primaryColor: '#1b2433',
+                primaryTextColor: '#e8ecf4',
+                primaryBorderColor: '#ff7a1a',
+                lineColor: '#ff5a36',
+                secondaryColor: '#2a1a1a',
+                tertiaryColor: '#101622',
+                fontFamily: 'Noto Sans SC, Microsoft YaHei, sans-serif',
+                fontSize: '12px'
+            },
+            fontFamily: 'Noto Sans SC, Microsoft YaHei, sans-serif'
+        });
+    </script>
+</body>
+</html>
